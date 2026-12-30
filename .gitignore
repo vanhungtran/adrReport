@@ -10,3 +10,19 @@ reports/
 example_report.html
 docs/llms.txt
 .github/workflows/pkgdown.yaml
+
+# Keep R package source, styling, and pkgdown build config local only;
+# deploy pre-rendered docs/ to GitHub Pages
+R/
+man/
+inst/
+tests/
+vignettes/
+pkgdown/
+_pkgdown.yml
+DESCRIPTION
+NAMESPACE
+LICENSE
+NEWS.md
+*.Rproj
+*.scss
