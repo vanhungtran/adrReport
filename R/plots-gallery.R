@@ -653,6 +653,129 @@ phv_bcpnn_tto_ggplot <- function(signals, tto, title = NULL) {
     )
 }
 
+#' World geographic choropleth map of reported cases
+#'
+#' Renders a world map shaded by unique case count (\code{log10(cases + 1)}
+#' scale) using \code{ggplot2::map_data("world")} (requires the \pkg{maps}
+#' package). Automatically uses country-level counts when a country column
+#' (\code{reporter_country}, \code{occr_country}, or \code{country}) is
+#' present, or shades countries by macro-region (\code{Americas},
+#' \code{Europe}, \code{Asia}, \code{Other}) when only a \code{region} column
+#' is available.
+#'
+#' @param data Case-level \code{data.frame}.
+#' @param drugs Optional character vector of drugs to restrict to.
+#' @param country_col Optional column name holding country codes/names
+#'   (auto-detected from \code{reporter_country}, \code{occr_country},
+#'   \code{country} when \code{NULL}).
+#' @param region_col Column name holding macro-region labels (default
+#'   \code{"region"}).
+#' @param drug_col Column name holding drug names (default \code{"drugname"}).
+#' @param title Optional plot title.
+#'
+#' @return A \code{ggplot} object.
+#' @export
+#'
+#' @examples
+#' if (requireNamespace("maps", quietly = TRUE)) {
+#'   demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
+#'   d <- read.csv(demo, stringsAsFactors = FALSE)
+#'   phv_geo_map_ggplot(d, drugs = c("aspirin", "ibuprofen"))
+#' }
+phv_geo_map_ggplot <- function(data, drugs = NULL, country_col = NULL,
+                               region_col = "region", drug_col = "drugname",
+                               title = NULL) {
+  if (!requireNamespace("maps", quietly = TRUE)) {
+    stop("The 'maps' package is required for phv_geo_map_ggplot(). ",
+         "Install it with install.packages('maps').", call. = FALSE)
+  }
+  d <- data
+  if (!is.null(drugs) && drug_col %in% names(d)) {
+    drugs_l <- unique(tolower(trimws(drugs)))
+    d <- d[tolower(trimws(as.character(d[[drug_col]]))) %in% drugs_l, , drop = FALSE]
+  }
+  if ("primaryid" %in% names(d)) {
+    d <- d[!duplicated(as.character(d$primaryid)), , drop = FALSE]
+  }
+  if (nrow(d) == 0) stop("No cases available for geographic map.", call. = FALSE)
+
+  world <- ggplot2::map_data("world")
+  world <- world[world$region != "Antarctica", , drop = FALSE]
+
+  if (is.null(country_col)) {
+    country_col <- .pick_col(d, c("reporter_country", "occr_country", "country"))
+  }
+
+  use_country <- !is.na(country_col) && country_col %in% names(d) &&
+    any(!is.na(d[[country_col]]) & nzchar(trimws(as.character(d[[country_col]]))))
+
+  if (use_country) {
+    raw_c <- toupper(trimws(as.character(d[[country_col]])))
+    iso_map <- c(
+      US = "USA", USA = "USA", "UNITED STATES" = "USA", "UNITED STATES OF AMERICA" = "USA",
+      GB = "UK", UK = "UK", "UNITED KINGDOM" = "UK", "GREAT BRITAIN" = "UK", ENGLAND = "UK",
+      CA = "Canada", CANADA = "Canada", JP = "Japan", JAPAN = "Japan",
+      DE = "Germany", GERMANY = "Germany", FR = "France", FRANCE = "France",
+      IT = "Italy", ITALY = "Italy", ES = "Spain", SPAIN = "Spain",
+      CN = "China", CHINA = "China", KR = "South Korea", "SOUTH KOREA" = "South Korea",
+      BR = "Brazil", BRAZIL = "Brazil", AU = "Australia", AUSTRALIA = "Australia",
+      NL = "Netherlands", NETHERLANDS = "Netherlands", CH = "Switzerland", SWITZERLAND = "Switzerland",
+      SE = "Sweden", SWEDEN = "Sweden", BE = "Belgium", BELGIUM = "Belgium",
+      AT = "Austria", AUSTRIA = "Austria", PL = "Poland", POLAND = "Poland",
+      IN = "India", INDIA = "India", MX = "Mexico", MEXICO = "Mexico",
+      RU = "Russia", RUSSIA = "Russia", TW = "Taiwan", TAIWAN = "Taiwan",
+      DK = "Denmark", DENMARK = "Denmark", NO = "Norway", NORWAY = "Norway",
+      FI = "Finland", FINLAND = "Finland", IE = "Ireland", IRELAND = "Ireland",
+      PT = "Portugal", PORTUGAL = "Portugal", GR = "Greece", GREECE = "Greece"
+    )
+    mapped <- unname(iso_map[raw_c])
+    # Fallback: title-case country name match against world$region
+    world_lu <- stats::setNames(unique(world$region), toupper(unique(world$region)))
+    miss <- is.na(mapped) & !is.na(raw_c)
+    mapped[miss] <- unname(world_lu[raw_c[miss]])
+    cnt <- as.data.frame(table(region = mapped[!is.na(mapped)]), stringsAsFactors = FALSE)
+    names(cnt)[2] <- "cases"
+    map_df <- merge(world, cnt, by = "region", all.x = TRUE, sort = FALSE)
+    sub_lbl <- "Country-level unique case counts"
+  } else if (region_col %in% names(d)) {
+    # Map world countries to macro-regions (Americas, Europe, Asia, Other)
+    w_reg <- .map_region(world$region)
+    w_reg[is.na(w_reg)] <- "Other"
+    world$macro_region <- w_reg
+    cnt <- as.data.frame(table(macro_region = as.character(d[[region_col]])),
+                         stringsAsFactors = FALSE)
+    names(cnt)[2] <- "cases"
+    map_df <- merge(world, cnt, by = "macro_region", all.x = TRUE, sort = FALSE)
+    sub_lbl <- "Macro-region unique case counts (Americas, Europe, Asia, Other)"
+  } else {
+    stop("Data must contain a country column or `", region_col, "` for phv_geo_map_ggplot().",
+         call. = FALSE)
+  }
+
+  map_df <- map_df[order(map_df$order), , drop = FALSE]
+  map_df$cases[is.na(map_df$cases)] <- 0
+
+  ggplot2::ggplot(map_df, ggplot2::aes(x = long, y = lat, group = group, fill = cases)) +
+    ggplot2::geom_polygon(colour = "white", linewidth = 0.15) +
+    ggplot2::coord_quickmap(ylim = c(-55, 82)) +
+    ggplot2::scale_fill_gradientn(
+      colours = c("#EFF3F8", "#9ECAE1", "#2969B0", "#103F6F"),
+      trans = "log1p",
+      name = "Cases"
+    ) +
+    ggplot2::labs(
+      title = title %||% "Global geographic distribution of ADR reports",
+      subtitle = sub_lbl,
+      x = NULL, y = NULL
+    ) +
+    ggplot2::theme_void(base_size = 12) +
+    ggplot2::theme(
+      legend.position = "bottom",
+      plot.title = ggplot2::element_text(face = "bold", hjust = 0.02),
+      plot.subtitle = ggplot2::element_text(hjust = 0.02, colour = "grey35")
+    )
+}
+
 #' Multi-panel executive summary composite figure
 #'
 #' Combines four complementary views from a \code{\link{phv_analysis}} result
@@ -726,6 +849,7 @@ phv_plot_gallery <- function(res, metric = "ror") {
     seriousness         = safe(phv_seriousness_ggplot(res$data, drugs = res$drugs)),
     sex_age             = safe(phv_sex_age_ggplot(res$data, drugs = res$drugs)),
     region              = if ("region" %in% names(res$data)) safe(phv_region_ggplot(res$data, drugs = res$drugs)) else NULL,
+    geo_map             = safe(phv_geo_map_ggplot(res$data, drugs = res$drugs)),
     route               = if ("route" %in% names(res$data)) safe(phv_route_ggplot(res$data, drugs = res$drugs)) else NULL,
     domain_heatmap      = if (!is.null(res$group_signals)) safe(phv_class_domain_heatmap_ggplot(res$group_signals, metric = metric)) else NULL,
     adjusted_forest     = if (!is.null(res$adjusted_signals)) safe(phv_adjusted_ggplot(res$adjusted_signals)) else NULL,

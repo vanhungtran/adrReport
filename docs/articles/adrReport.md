@@ -392,39 +392,186 @@ phv_concordance_ggplot(res_all$cross_database)
 ### Full publication plot gallery (`phv_plot_gallery()`)
 
 [`phv_plot_gallery()`](https://vanhungtran.github.io/adrReport/reference/phv_plot_gallery.md)
-builds all applicable figures for any
+builds every applicable figure for a
 [`phv_analysis()`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)
-result in one call — including volcano plots
-([`phv_volcano_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_volcano_ggplot.md)),
-drug × adverse-event-domain heatmaps
-([`phv_class_domain_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_class_domain_heatmap_ggplot.md)),
-adjustment-shift dumbbells
-([`phv_adjustment_shift_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_adjustment_shift_ggplot.md)),
-age-sex pyramids
-([`phv_sex_age_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_sex_age_ggplot.md)),
-and seriousness/outcome breakdowns
-([`phv_seriousness_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_seriousness_ggplot.md)):
+result in one call (up to 23 distinct plot types). Below is a complete
+visual tour across every plot family in `adrReport`:
 
 ``` r
 
-phv_sex_age_ggplot(d, drugs = c("aspirin", "ibuprofen"))
+# 1. Cohort selection flow & cumulative reporting timeline
+phv_flow_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"),
+                disease = "Gastrointestinal haemorrhage")
 ```
 
 ![](adrReport_files/figure-html/gallery-demo-1.png)
 
 ``` r
 
-phv_seriousness_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+phv_cumulative_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 ```
 
 ![](adrReport_files/figure-html/gallery-demo-2.png)
 
 ``` r
 
-phv_adjustment_shift_ggplot(adj)
+
+# 2. Case counts & top reported adverse events
+phv_count_ggplot(res_all$summary, disease = "Gastrointestinal haemorrhage")
 ```
 
 ![](adrReport_files/figure-html/gallery-demo-3.png)
+
+``` r
+
+phv_top_events_bar_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n = 10)
+```
+
+![](adrReport_files/figure-html/gallery-demo-4.png)
+
+``` r
+
+phv_event_mix_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n_events = 8)
+```
+
+![](adrReport_files/figure-html/gallery-demo-5.png)
+
+``` r
+
+phv_bubble_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n_events = 8)
+```
+
+![](adrReport_files/figure-html/gallery-demo-6.png)
+
+``` r
+
+
+# 3. Baseline demographics, seriousness, geographic region, world map & route mix
+phv_sex_age_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+```
+
+![](adrReport_files/figure-html/gallery-demo-7.png)
+
+``` r
+
+phv_seriousness_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+```
+
+![](adrReport_files/figure-html/gallery-demo-8.png)
+
+``` r
+
+phv_region_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+```
+
+![](adrReport_files/figure-html/gallery-demo-9.png)
+
+``` r
+
+if (requireNamespace("maps", quietly = TRUE)) {
+  phv_geo_map_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+}
+```
+
+![](adrReport_files/figure-html/gallery-demo-10.png)
+
+``` r
+
+
+# 4. Drug x adverse event domain atlas & volcano plot
+res_dom <- phv_analysis(
+  ae_domain = c("gastrointestinal", "cardiovascular", "hematologic", "neurologic"),
+  drugs = c("aspirin", "ibuprofen", "warfarin", "clopidogrel"),
+  data = d
+)
+phv_class_domain_heatmap_ggplot(res_dom$group_signals, metric = "ror")
+```
+
+![](adrReport_files/figure-html/gallery-demo-11.png)
+
+``` r
+
+phv_volcano_ggplot(res_dom$group_signals, metric = "ror")
+```
+
+![](adrReport_files/figure-html/gallery-demo-12.png)
+
+``` r
+
+
+# 5. Paired classical vs. active-comparator heatmap & adjustment-shift dumbbell
+phv_paired_heatmap_ggplot(cmp_modes, metric = "ror")
+```
+
+![](adrReport_files/figure-html/gallery-demo-13.png)
+
+``` r
+
+phv_adjustment_shift_ggplot(adj)
+```
+
+![](adrReport_files/figure-html/gallery-demo-14.png)
+
+``` r
+
+
+# 6. Calendar-year trajectory
+cal <- calendar_year_signals(d, c("aspirin", "ibuprofen", "warfarin"),
+                             "Gastrointestinal haemorrhage", min_cases = 2)
+if (nrow(cal) > 0 && length(unique(cal$report_year)) > 1) {
+  phv_calendar_ggplot(cal, metric = "ror", warning_date = "2021-09-01")
+}
+```
+
+![](adrReport_files/figure-html/gallery-demo-15.png)
+
+``` r
+
+
+# 7. Stratified ROR forest (by severity)
+ss_sev <- stratified_signal(d, c("aspirin", "ibuprofen", "warfarin"),
+                            "Gastrointestinal haemorrhage", "severity", min_cases = 2)
+phv_stratum_forest_ggplot(ss_sev, "ror", title = "Stratified ROR by severity")
+```
+
+![](adrReport_files/figure-html/gallery-demo-16.png)
+
+``` r
+
+
+# 8. Time-to-onset (buckets, boxplot, and BCPNN IC + TTO paired composite)
+d_tto <- d[d$drugname %in% c("aspirin", "ibuprofen", "warfarin"), , drop = FALSE]
+d_tto$start_dt <- "20210101"
+d_tto$event_dt <- rep(c("20210115", "20210220", "20210610", "20220315"),
+                      length.out = nrow(d_tto))
+tto_demo <- compute_time_to_onset(d_tto, drugs = c("aspirin", "ibuprofen", "warfarin"))
+phv_tto_ggplot(tto_demo, type = "buckets")
+```
+
+![](adrReport_files/figure-html/gallery-demo-17.png)
+
+``` r
+
+phv_tto_ggplot(tto_demo, type = "boxplot")
+```
+
+![](adrReport_files/figure-html/gallery-demo-18.png)
+
+``` r
+
+phv_bcpnn_tto_ggplot(res_all$signals, tto_demo)
+```
+
+![](adrReport_files/figure-html/gallery-demo-19.png)
+
+``` r
+
+
+# 9. Multi-panel 2x2 executive summary composite
+phv_summary_composite_ggplot(res_all)
+```
+
+![](adrReport_files/figure-html/gallery-demo-20.png)
 
 ### Multi-database download and cleaning
 
@@ -487,6 +634,13 @@ phv_sensitivity_ggplot(sens, metric = "ror")
 
 ![](adrReport_files/figure-html/paper-modules-1.png)
 
+``` r
+
+phv_cascade_ggplot(sens)
+```
+
+![](adrReport_files/figure-html/paper-modules-2.png)
+
 ## Report generation
 
 ``` r
@@ -536,15 +690,16 @@ sessionInfo()
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] gtable_0.3.6       jsonlite_2.0.0     dplyr_1.2.1        compiler_4.6.1    
-##  [5] tidyselect_1.2.1   stringr_1.6.0      jquerylib_0.1.4    systemfonts_1.3.2 
-##  [9] scales_1.4.0       textshaping_1.0.5  yaml_2.3.12        fastmap_1.2.0     
-## [13] ggplot2_4.0.3      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
-## [17] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       desc_1.4.3        
-## [21] bslib_0.12.0       pillar_1.11.1      RColorBrewer_1.1-3 rlang_1.3.0       
-## [25] stringi_1.8.9      cachem_1.1.0       xfun_0.60          fs_2.1.0          
-## [29] sass_0.4.10        S7_0.2.2           otel_0.2.0         cli_3.6.6         
-## [33] pkgdown_2.2.1      withr_3.0.3        magrittr_2.0.5     digest_0.6.39     
-## [37] grid_4.6.1         lifecycle_1.0.5    vctrs_0.7.3        evaluate_1.0.5    
-## [41] glue_1.8.1         farver_2.1.2       ragg_1.5.2         rmarkdown_2.31    
-## [45] tools_4.6.1        pkgconfig_2.0.3    htmltools_0.5.9
+##  [5] maps_3.4.3         tidyselect_1.2.1   stringr_1.6.0      tidyr_1.3.2       
+##  [9] jquerylib_0.1.4    systemfonts_1.3.2  scales_1.4.0       textshaping_1.0.5 
+## [13] yaml_2.3.12        fastmap_1.2.0      ggplot2_4.0.3      R6_2.6.1          
+## [17] patchwork_1.3.2    labeling_0.4.3     generics_0.1.4     knitr_1.51        
+## [21] htmlwidgets_1.6.4  tibble_3.3.1       desc_1.4.3         bslib_0.12.0      
+## [25] pillar_1.11.1      RColorBrewer_1.1-3 rlang_1.3.0        stringi_1.8.9     
+## [29] cachem_1.1.0       xfun_0.60          fs_2.1.0           sass_0.4.10       
+## [33] S7_0.2.2           otel_0.2.0         cli_3.6.6          pkgdown_2.2.1     
+## [37] withr_3.0.3        magrittr_2.0.5     digest_0.6.39      grid_4.6.1        
+## [41] lifecycle_1.0.5    vctrs_0.7.3        evaluate_1.0.5     glue_1.8.1        
+## [45] farver_2.1.2       ragg_1.5.2         purrr_1.2.2        rmarkdown_2.31    
+## [49] tools_4.6.1        pkgconfig_2.0.3    htmltools_0.5.9
 ```

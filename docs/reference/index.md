@@ -219,6 +219,9 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
   : Build a complete gallery of all applicable plots for a
   phv_analysis() result
 
+- [`phv_summary_composite_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_summary_composite_ggplot.md)
+  : Multi-panel executive summary composite figure
+
 - [`phv_report_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_report_ggplot.md)
   :
 
@@ -230,6 +233,10 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
 - [`phv_ror_modes_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_ror_modes_ggplot.md)
   : Forest plot comparing classical (all-drugs) vs. active-comparator
   ROR
+
+- [`phv_paired_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_paired_heatmap_ggplot.md)
+  : Paired heatmap comparing two ROR backgrounds or registries
+  side-by-side
 
 - [`phv_crossdb_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_crossdb_ggplot.md)
   : Cross-database signal comparison forest plot
@@ -247,11 +254,27 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
   : Adjustment-shift dumbbell plot (Crude ROR -\> Covariate-adjusted
   ROR)
 
+- [`phv_cascade_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_cascade_ggplot.md)
+  : Cohort filtering and ROR cascade plot
+
+- [`phv_bcpnn_tto_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_bcpnn_tto_ggplot.md)
+  : Combined BCPNN Information Component (IC) and Time-to-Onset paired
+  panel
+
 - [`phv_sex_age_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_sex_age_ggplot.md)
   : Age-group x sex population pyramid by drug
 
 - [`phv_seriousness_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_seriousness_ggplot.md)
   : Seriousness and clinical outcome composition stacked bar chart
+
+- [`phv_region_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_region_ggplot.md)
+  : Geographic / regional reporting distribution plot
+
+- [`phv_geo_map_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_geo_map_ggplot.md)
+  : World geographic choropleth map of reported cases
+
+- [`phv_top_events_bar_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_top_events_bar_ggplot.md)
+  : Top adverse events (preferred terms) horizontal bar chart
 
 - [`phv_count_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_count_ggplot.md)
   : Bar chart of case counts by drug for the disease of interest

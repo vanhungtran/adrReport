@@ -254,10 +254,13 @@ phv_top_events_bar_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n = 
 phv_event_mix_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n_events = 8)
 phv_bubble_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n_events = 8)
 
-# 3. Baseline demographics, seriousness, geographic region & route mix
+# 3. Baseline demographics, seriousness, geographic region, world map & route mix
 phv_sex_age_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 phv_seriousness_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 phv_region_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+if (requireNamespace("maps", quietly = TRUE)) {
+  phv_geo_map_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+}
 
 # 4. Drug x adverse event domain atlas & volcano plot
 res_dom <- phv_analysis(

@@ -49,6 +49,9 @@ test_that("extended paper-style plot gallery builds all 8 figure families cleanl
   expect_s3_class(phv_seriousness_ggplot(d, drugs = c("aspirin", "ibuprofen")), "ggplot")
   expect_s3_class(phv_top_events_bar_ggplot(d, drugs = c("aspirin", "ibuprofen")), "ggplot")
   expect_s3_class(phv_region_ggplot(d, drugs = c("aspirin", "ibuprofen")), "ggplot")
+  if (requireNamespace("maps", quietly = TRUE)) {
+    expect_s3_class(phv_geo_map_ggplot(d, drugs = c("aspirin", "ibuprofen")), "ggplot")
+  }
   expect_s3_class(phv_cascade_ggplot(res$sensitivity), "ggplot")
   expect_s3_class(phv_paired_heatmap_ggplot(res$ror_comparison, "ror"), "ggplot")
   expect_s3_class(phv_summary_composite_ggplot(res), "ggplot")

@@ -145,6 +145,7 @@ reference:
   - phv_sex_age_ggplot
   - phv_seriousness_ggplot
   - phv_region_ggplot
+  - phv_geo_map_ggplot
   - phv_top_events_bar_ggplot
   - phv_count_ggplot
   - phv_sensitivity_ggplot

@@ -67,8 +67,10 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_adjustment_shift_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_analysis.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_baseline_gglist.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_bcpnn_tto_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_bubble_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_calendar_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_cascade_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_case_flow.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_class_domain_heatmap_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_composition_ggplot.html</loc></url>
@@ -80,7 +82,10 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_event_mix_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_flow_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_geo_map_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_paired_heatmap_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_plot_gallery.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_region_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_report_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_resolve_drugs.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_ror_heatmap_ggplot.html</loc></url>
@@ -94,7 +99,9 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_stacked_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_stratified_counts.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_stratum_forest_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_summary_composite_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_top_events.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_top_events_bar_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_tto_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_volcano_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pipe.html</loc></url>

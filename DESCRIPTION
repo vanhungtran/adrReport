@@ -46,6 +46,7 @@ Suggests:
     pkgdown,
     arrow,
     yaml,
+    maps,
     igraph,
     ggraph
 VignetteBuilder: knitr

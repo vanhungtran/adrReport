@@ -3,11 +3,13 @@
 Automatically constructs every applicable `ggplot2` figure from the
 output of
 [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)
-(forest, volcano, case counts, seriousness mix, age-sex pyramid, route
-mix, domain heatmap, sensitivity, calendar trend, time-to-onset,
-adjustment shift, classical vs. comparator, cross-database forest,
-cross-database heatmap, and concordance) and returns them as a named
-list.
+(forest, volcano, case counts, top-AE bars, cohort flow, seriousness
+mix, age-sex pyramid, region distribution, route mix, domain heatmap,
+sensitivity forest, filtering cascade, calendar trend, time-to-onset,
+BCPNN+TTO paired panel, adjustment forest & shift, classical vs.
+comparator forest & paired heatmap, cross-database forest,
+cross-database heatmap, concordance, and 2x2 executive composite) and
+returns them as a named list.
 
 ## Usage
 
@@ -39,6 +41,8 @@ d <- read.csv(demo, stringsAsFactors = FALSE)
 res <- phv_analysis("Gastrointestinal haemorrhage", c("aspirin", "ibuprofen"), data = d)
 gal <- phv_plot_gallery(res)
 names(gal)
-#> [1] "counts"      "forest"      "volcano"     "flow"        "seriousness"
-#> [6] "sex_age"     "route"      
+#>  [1] "summary_composite" "counts"            "top_events_bar"   
+#>  [4] "forest"            "volcano"           "flow"             
+#>  [7] "seriousness"       "sex_age"           "region"           
+#> [10] "geo_map"           "route"            
 ```

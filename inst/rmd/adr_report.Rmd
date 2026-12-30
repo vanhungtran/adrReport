@@ -261,6 +261,8 @@ tryCatch(print(phv_sex_age_ggplot(res$data, drugs = params$drugs)),
          error = function(e) NULL)
 tryCatch(print(phv_seriousness_ggplot(res$data, drugs = params$drugs)),
          error = function(e) NULL)
+tryCatch(print(phv_geo_map_ggplot(res$data, drugs = params$drugs)),
+         error = function(e) NULL)
 ```
 
 Sex, age group, seriousness, reporter type, region, and route mix for the
