@@ -55,8 +55,15 @@ test_that("extended paper-style plot gallery builds all 8 figure families cleanl
   expect_s3_class(phv_cascade_ggplot(res$sensitivity), "ggplot")
   expect_s3_class(phv_paired_heatmap_ggplot(res$ror_comparison, "ror"), "ggplot")
   expect_s3_class(phv_summary_composite_ggplot(res), "ggplot")
+  expect_s3_class(phv_multimetric_forest_ggplot(res$group_signals), "ggplot")
+  expect_s3_class(phv_bubble_matrix_ggplot(res$group_signals), "ggplot")
+  expect_s3_class(phv_circular_atlas_ggplot(res$group_signals), "ggplot")
+  expect_s3_class(phv_baseline_dashboard_ggplot(d, drugs = c("aspirin", "ibuprofen")), "ggplot")
+  expect_s3_class(phv_resolution_bar_ggplot(data.frame(
+    label = c("aspirin", "ibuprofen"), before = c(60, 45), after = c(20, 15)
+  )), "ggplot")
 
   gal <- phv_plot_gallery(res)
-  expect_true(length(gal) >= 14)
+  expect_true(length(gal) >= 16)
   expect_true(all(vapply(gal, inherits, logical(1), "ggplot")))
 })

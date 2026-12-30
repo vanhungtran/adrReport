@@ -41,8 +41,9 @@ d <- read.csv(demo, stringsAsFactors = FALSE)
 res <- phv_analysis("Gastrointestinal haemorrhage", c("aspirin", "ibuprofen"), data = d)
 gal <- phv_plot_gallery(res)
 names(gal)
-#>  [1] "summary_composite" "counts"            "top_events_bar"   
-#>  [4] "forest"            "volcano"           "flow"             
-#>  [7] "seriousness"       "sex_age"           "region"           
-#> [10] "geo_map"           "route"            
+#>  [1] "summary_composite"  "baseline_dashboard" "multimetric_forest"
+#>  [4] "counts"             "top_events_bar"     "forest"            
+#>  [7] "volcano"            "flow"               "seriousness"       
+#> [10] "sex_age"            "region"             "geo_map"           
+#> [13] "route"             
 ```

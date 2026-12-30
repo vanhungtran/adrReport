@@ -219,8 +219,26 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
   : Build a complete gallery of all applicable plots for a
   phv_analysis() result
 
+- [`phv_baseline_dashboard_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_baseline_dashboard_ggplot.md)
+  : Multi-panel baseline characteristics dashboard (donuts, pyramid,
+  year-sex, map)
+
 - [`phv_summary_composite_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_summary_composite_ggplot.md)
   : Multi-panel executive summary composite figure
+
+- [`phv_multimetric_forest_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_multimetric_forest_ggplot.md)
+  : Multi-metric forest plot with aligned ROR / PRR / EBGM / BCPNN tile
+  strip
+
+- [`phv_bubble_matrix_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_bubble_matrix_ggplot.md)
+  : Publication-style reporting-flag bubble matrix grouped by drug
+  category
+
+- [`phv_circular_atlas_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_circular_atlas_ggplot.md)
+  : Circular bipartite reporting-flag atlas (drugs \<-\> adverse events)
+
+- [`phv_resolution_bar_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_resolution_bar_ggplot.md)
+  : Before-vs-after overlaid resolution bar chart
 
 - [`phv_report_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_report_ggplot.md)
   :

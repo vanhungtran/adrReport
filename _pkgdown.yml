@@ -130,7 +130,12 @@ reference:
 - title: Plotting
   contents:
   - phv_plot_gallery
+  - phv_baseline_dashboard_ggplot
   - phv_summary_composite_ggplot
+  - phv_multimetric_forest_ggplot
+  - phv_bubble_matrix_ggplot
+  - phv_circular_atlas_ggplot
+  - phv_resolution_bar_ggplot
   - phv_report_ggplot
   - phv_volcano_ggplot
   - phv_ror_modes_ggplot

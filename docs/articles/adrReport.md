@@ -578,11 +578,54 @@ phv_bcpnn_tto_ggplot(res_all$signals, tto_demo)
 ``` r
 
 
-# 9. Multi-panel 2x2 executive summary composite
-phv_summary_composite_ggplot(res_all)
+# 9. Publication-grade multi-metric forest, bubble matrix, circular atlas & resolution bars
+phv_multimetric_forest_ggplot(res_dom$group_signals)
 ```
 
 ![](adrReport_files/figure-html/gallery-demo-20.png)
+
+``` r
+
+phv_bubble_matrix_ggplot(res_dom$group_signals)
+```
+
+![](adrReport_files/figure-html/gallery-demo-21.png)
+
+``` r
+
+phv_circular_atlas_ggplot(res_dom$group_signals)
+```
+
+![](adrReport_files/figure-html/gallery-demo-22.png)
+
+``` r
+
+res_df <- data.frame(
+  label = c("aspirin", "ibuprofen", "warfarin", "clopidogrel", "dupilumab"),
+  before = c(68, 61, 54, 49, 42),
+  after  = c(18, 22, 15, 19, 9),
+  stringsAsFactors = FALSE
+)
+phv_resolution_bar_ggplot(res_df)
+```
+
+![](adrReport_files/figure-html/gallery-demo-23.png)
+
+``` r
+
+
+# 10. Multi-panel baseline dashboard & 2x2 executive summary composite
+phv_baseline_dashboard_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+```
+
+![](adrReport_files/figure-html/gallery-demo-24.png)
+
+``` r
+
+phv_summary_composite_ggplot(res_all)
+```
+
+![](adrReport_files/figure-html/gallery-demo-25.png)
 
 ### Multi-database download and cleaning
 

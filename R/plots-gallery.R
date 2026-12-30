@@ -276,35 +276,42 @@ phv_class_domain_heatmap_ggplot <- function(group_signals,
   if (metric != "ic") d <- d[d$val > 0, , drop = FALSE]
   if (nrow(d) == 0) stop("No positive rows for domain heatmap.", call. = FALSE)
 
+  if (!"drug_category" %in% names(d) || all(is.na(d$drug_category))) {
+    cmap <- .drug_category_map()
+    d$drug_category <- unname(cmap[tolower(trimws(d$drug))])
+    d$drug_category[is.na(d$drug_category)] <- "Other"
+  }
   d$fill_val <- if (metric == "ic") d$val else log2(d$val)
   d$fill_val <- pmax(pmin(d$fill_val, 4), -4)
-  sig_mark <- if ("robust" %in% names(d)) {
-    ifelse(isTRUE_vec(d$robust), "*", "")
-  } else if ("signal" %in% names(d)) {
-    ifelse(isTRUE_vec(d$signal), "*", "")
-  } else ""
-  d$lbl <- sprintf("%.2f%s\n(n=%d)", d$val, sig_mark, as.integer(d$a))
+  d$lbl <- ifelse(d$val >= 10, sprintf("%.1f", d$val), sprintf("%.2f", d$val))
+  d$f_face <- ifelse(!is.na(d$a) & d$a < 10, "italic", "plain")
   d$drug <- factor(d$drug, levels = rev(unique(d$drug)))
   d$event <- factor(d$event, levels = unique(d$event))
 
   ggplot2::ggplot(d, ggplot2::aes(x = event, y = drug, fill = fill_val)) +
-    ggplot2::geom_tile(colour = "white", linewidth = 0.6) +
-    ggplot2::geom_text(ggplot2::aes(label = lbl), size = 3.0, lineheight = 0.9) +
+    ggplot2::geom_tile(colour = "white", linewidth = 1.0) +
+    ggplot2::geom_text(ggplot2::aes(label = lbl, fontface = f_face),
+                       size = 3.1, colour = "#1F2937") +
+    ggplot2::scale_x_discrete(position = "top") +
     ggplot2::scale_fill_gradient2(
-      low = "#2166AC", mid = "#F7F7F7", high = "#B2182B",
+      low = "#3B6FB6", mid = "#F7F7F7", high = "#B93B32",
       midpoint = 0, limits = c(-4, 4),
       name = if (metric == "ic") "IC" else paste0("log2(", toupper(metric), ")")
     ) +
+    ggplot2::facet_grid(drug_category ~ ., scales = "free_y", space = "free_y", switch = "y") +
     ggplot2::labs(
-      x = "Adverse event domain", y = NULL,
-      title = title %||% paste("Drug x adverse event domain", toupper(metric), "atlas"),
-      subtitle = "Cell labels show estimate and exposed case count (a); * = flagged signal"
+      x = NULL, y = NULL,
+      title = title %||% paste("Reporting odds ratio by drug, grouped by therapeutic category"),
+      subtitle = "Darker red = higher ROR, darker blue = lower. Italic values: a < 10 exposed cases."
     ) +
-    ggplot2::theme_bw(base_size = 12) +
+    ggplot2::theme_minimal(base_size = 11) +
     ggplot2::theme(
-      axis.text.x = ggplot2::element_text(angle = 25, hjust = 1),
+      axis.text.x.top = ggplot2::element_text(face = "bold", colour = "#103F6F", angle = 20, hjust = 0),
+      strip.placement = "outside",
+      strip.text.y.left = ggplot2::element_text(angle = 0, face = "bold", colour = "#103F6F"),
       panel.grid = ggplot2::element_blank(),
-      plot.title = ggplot2::element_text(face = "bold")
+      plot.title = ggplot2::element_text(face = "bold", colour = "#103F6F", size = 12.5),
+      plot.subtitle = ggplot2::element_text(colour = "#4B5563", size = 9.5)
     )
 }
 
@@ -644,12 +651,71 @@ phv_paired_heatmap_ggplot <- function(ror_modes,
 #' @return A \pkg{patchwork} \code{ggplot} composite.
 #' @export
 phv_bcpnn_tto_ggplot <- function(signals, tto, title = NULL) {
-  p_ic <- phv_report_ggplot(signals, "ic", title = "A. BCPNN Information Component (IC)")
-  p_tto <- phv_tto_ggplot(tto, type = "buckets", title = "B. Time-to-onset distribution")
-  patchwork::wrap_plots(p_ic, p_tto, ncol = 2) +
+  sd <- signals
+  sd <- sd[is.finite(sd$ic) & is.finite(sd$ic025), , drop = FALSE]
+  if (nrow(sd) == 0) stop("No valid BCPNN IC rows.", call. = FALSE)
+  sd <- sd[order(sd$drug, -sd$ic), , drop = FALSE]
+  sd <- sd[!duplicated(sd$drug), , drop = FALSE]
+  cmap <- .drug_category_map()
+  if (!"drug_category" %in% names(sd) || all(is.na(sd$drug_category))) {
+    sd$drug_category <- unname(cmap[tolower(trimws(sd$drug))])
+    sd$drug_category[is.na(sd$drug_category)] <- "Other"
+  }
+  sd$drug_f <- factor(sd$drug, levels = sd$drug[order(sd$ic)])
+  sd$ev_lbl <- if ("event" %in% names(sd)) as.character(sd$event) else ""
+
+  p_ic <- ggplot2::ggplot(sd, ggplot2::aes(x = ic, y = drug_f, fill = drug_category)) +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey40", linewidth = 0.4) +
+    ggplot2::geom_col(width = 0.65) +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = ic025, xmax = ic975),
+                           width = 0.2, orientation = "y", colour = "#1F2937") +
+    ggplot2::geom_text(ggplot2::aes(x = pmax(ic, ic975, na.rm = TRUE), label = ev_lbl),
+                       hjust = -0.15, size = 3.0, colour = "#374151") +
+    ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(0.05, 0.3))) +
+    ggplot2::labs(
+      title = "A. Drugs ranked by BCPNN information component (IC)",
+      subtitle = "95% credibility interval shown; label = adverse event",
+      x = "BCPNN information component (IC)", y = NULL, fill = "Drug category"
+    ) +
+    ggplot2::theme_minimal(base_size = 11) +
+    ggplot2::theme(
+      legend.position = "bottom",
+      plot.title = ggplot2::element_text(face = "bold", colour = "#103F6F", size = 11.5),
+      plot.subtitle = ggplot2::element_text(colour = "#4B5563", size = 9)
+    )
+
+  ts <- tto$summary
+  if (is.null(ts) || nrow(ts) == 0) stop("No time-to-onset summary rows.", call. = FALSE)
+  ts$drug_category <- unname(cmap[tolower(trimws(ts$drug))])
+  ts$drug_category[is.na(ts$drug_category)] <- "Other"
+  ts$drug_f <- factor(ts$drug, levels = ts$drug[order(-ts$median_days)])
+  ts$shape_code <- ifelse(ts$n < 10, 1L, 16L)
+
+  p_tto <- ggplot2::ggplot(ts, ggplot2::aes(y = drug_f, colour = drug_category)) +
+    ggplot2::geom_segment(
+      ggplot2::aes(x = pmax(q25_days, 0.5), xend = pmax(q75_days, 0.5), yend = drug_f),
+      linewidth = 1.0
+    ) +
+    ggplot2::geom_point(ggplot2::aes(x = pmax(median_days, 0.5), shape = factor(n >= 10)),
+                        size = 3.0, stroke = 1.0) +
+    ggplot2::scale_shape_manual(values = c("FALSE" = 1, "TRUE" = 16), guide = "none") +
+    ggplot2::scale_x_log10(breaks = c(1, 10, 30, 100, 300, 1000)) +
+    ggplot2::labs(
+      title = "B. Median time to onset (Q1-Q3, log scale)",
+      subtitle = "Days from therapy start to event; open circle = n < 10",
+      x = "Days from therapy start to onset (log scale)", y = NULL, colour = "Drug category"
+    ) +
+    ggplot2::theme_minimal(base_size = 11) +
+    ggplot2::theme(
+      legend.position = "none",
+      plot.title = ggplot2::element_text(face = "bold", colour = "#103F6F", size = 11.5),
+      plot.subtitle = ggplot2::element_text(colour = "#4B5563", size = 9)
+    )
+
+  patchwork::wrap_plots(p_ic, p_tto, ncol = 1) +
     patchwork::plot_annotation(
-      title = title %||% "Signal strength (BCPNN IC) and time-to-onset profile",
-      theme = ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", size = 13))
+      title = title,
+      theme = ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", colour = "#103F6F", size = 13))
     )
 }
 
@@ -883,6 +949,8 @@ phv_plot_gallery <- function(res, metric = "ror") {
   safe <- function(expr) tryCatch(expr, error = function(e) NULL)
   plots <- list(
     summary_composite   = safe(phv_summary_composite_ggplot(res)),
+    baseline_dashboard  = safe(phv_baseline_dashboard_ggplot(res$data, drugs = res$drugs)),
+    multimetric_forest  = safe(phv_multimetric_forest_ggplot(res$signals)),
     counts              = safe(phv_count_ggplot(res$summary, disease = res$disease)),
     top_events_bar      = safe(phv_top_events_bar_ggplot(res$data, drugs = res$drugs)),
     forest              = safe(phv_report_ggplot(res$signals, metric = metric)),
@@ -894,6 +962,8 @@ phv_plot_gallery <- function(res, metric = "ror") {
     geo_map             = safe(phv_geo_map_ggplot(res$data, drugs = res$drugs)),
     route               = if ("route" %in% names(res$data)) safe(phv_route_ggplot(res$data, drugs = res$drugs)) else NULL,
     domain_heatmap      = if (!is.null(res$group_signals)) safe(phv_class_domain_heatmap_ggplot(res$group_signals, metric = metric)) else NULL,
+    bubble_matrix       = if (!is.null(res$group_signals)) safe(phv_bubble_matrix_ggplot(res$group_signals)) else NULL,
+    circular_atlas      = if (!is.null(res$group_signals)) safe(phv_circular_atlas_ggplot(res$group_signals)) else NULL,
     adjusted_forest     = if (!is.null(res$adjusted_signals)) safe(phv_adjusted_ggplot(res$adjusted_signals)) else NULL,
     adjustment_shift    = if (!is.null(res$adjusted_signals)) safe(phv_adjustment_shift_ggplot(res$adjusted_signals)) else NULL,
     ror_modes           = if (!is.null(res$ror_comparison)) safe(phv_ror_modes_ggplot(res$ror_comparison, metric = metric)) else NULL,

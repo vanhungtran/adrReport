@@ -24,7 +24,11 @@ utils::globalVariables(c(
   "direction", "sym", "label", "crude_ror", "adj_ror", "shift_dir",
   "log2_r", "neg_log10_p", "status", "a", "show_lbl", "event",
   "signed_n", "age_group", "sex", "tier", "n", "reg", "step",
-  "ror", "ror_lower", "ror_upper", "long", "lat", "group", "cases", "cases_pos"
+  "ror", "ror_lower", "ror_upper", "long", "lat", "group", "cases", "cases_pos",
+  "drug_f", "ymin", "ymax", "cat", "inline_lbl", "metric", "norm_v",
+  "drug_lbl", "pct_vol", "pct_lbl", "txt_col", "x", "y", "edge_id", "weight",
+  "tot", "lx", "ly", "value", "stage", "year", "outcome", "f_face",
+  "ic", "ic025", "ic975", "ev_lbl", "drug_category", "q25_days", "q75_days", "median_days"
 ))
 
 .onAttach <- function(libname, pkgname) {

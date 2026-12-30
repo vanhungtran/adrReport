@@ -308,7 +308,20 @@ phv_tto_ggplot(tto_demo, type = "buckets")
 phv_tto_ggplot(tto_demo, type = "boxplot")
 phv_bcpnn_tto_ggplot(res_all$signals, tto_demo)
 
-# 9. Multi-panel 2x2 executive summary composite
+# 9. Publication-grade multi-metric forest, bubble matrix, circular atlas & resolution bars
+phv_multimetric_forest_ggplot(res_dom$group_signals)
+phv_bubble_matrix_ggplot(res_dom$group_signals)
+phv_circular_atlas_ggplot(res_dom$group_signals)
+res_df <- data.frame(
+  label = c("aspirin", "ibuprofen", "warfarin", "clopidogrel", "dupilumab"),
+  before = c(68, 61, 54, 49, 42),
+  after  = c(18, 22, 15, 19, 9),
+  stringsAsFactors = FALSE
+)
+phv_resolution_bar_ggplot(res_df)
+
+# 10. Multi-panel baseline dashboard & 2x2 executive summary composite
+phv_baseline_dashboard_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 phv_summary_composite_ggplot(res_all)
 ```
 

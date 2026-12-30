@@ -525,9 +525,32 @@ types). Below is a complete visual tour across every plot family in
 <p><img src="adrReport_files/figure-html/gallery-demo-19.png" class="r-plt" alt="" width="768"></p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
-<span><span class="co"># 9. Multi-panel 2x2 executive summary composite</span></span>
-<span><span class="fu"><a href="../reference/phv_summary_composite_ggplot.html">phv_summary_composite_ggplot</a></span><span class="op">(</span><span class="va">res_all</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># 9. Publication-grade multi-metric forest, bubble matrix, circular atlas &amp; resolution bars</span></span>
+<span><span class="fu"><a href="../reference/phv_multimetric_forest_ggplot.html">phv_multimetric_forest_ggplot</a></span><span class="op">(</span><span class="va">res_dom</span><span class="op">$</span><span class="va">group_signals</span><span class="op">)</span></span></code></pre></div>
 <p><img src="adrReport_files/figure-html/gallery-demo-20.png" class="r-plt" alt="" width="768"></p>
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/phv_bubble_matrix_ggplot.html">phv_bubble_matrix_ggplot</a></span><span class="op">(</span><span class="va">res_dom</span><span class="op">$</span><span class="va">group_signals</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/gallery-demo-21.png" class="r-plt" alt="" width="768"></p>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/phv_circular_atlas_ggplot.html">phv_circular_atlas_ggplot</a></span><span class="op">(</span><span class="va">res_dom</span><span class="op">$</span><span class="va">group_signals</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/gallery-demo-22.png" class="r-plt" alt="" width="768"></p>
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">res_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span>, <span class="st">"warfarin"</span>, <span class="st">"clopidogrel"</span>, <span class="st">"dupilumab"</span><span class="op">)</span>,</span>
+<span>  before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">68</span>, <span class="fl">61</span>, <span class="fl">54</span>, <span class="fl">49</span>, <span class="fl">42</span><span class="op">)</span>,</span>
+<span>  after  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">18</span>, <span class="fl">22</span>, <span class="fl">15</span>, <span class="fl">19</span>, <span class="fl">9</span><span class="op">)</span>,</span>
+<span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/phv_resolution_bar_ggplot.html">phv_resolution_bar_ggplot</a></span><span class="op">(</span><span class="va">res_df</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/gallery-demo-23.png" class="r-plt" alt="" width="768"></p>
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="co"># 10. Multi-panel baseline dashboard &amp; 2x2 executive summary composite</span></span>
+<span><span class="fu"><a href="../reference/phv_baseline_dashboard_ggplot.html">phv_baseline_dashboard_ggplot</a></span><span class="op">(</span><span class="va">d</span>, drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span>, <span class="st">"warfarin"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/gallery-demo-24.png" class="r-plt" alt="" width="768"></p>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/phv_summary_composite_ggplot.html">phv_summary_composite_ggplot</a></span><span class="op">(</span><span class="va">res_all</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/gallery-demo-25.png" class="r-plt" alt="" width="768"></p>
 </div>
 <div class="section level3">
 <h3 id="multi-database-download-and-cleaning">Multi-database download and cleaning<a class="anchor" aria-label="anchor" href="#multi-database-download-and-cleaning"></a>
@@ -535,7 +558,7 @@ types). Below is a complete visual tour across every plot family in
 <p><code>adrReport</code> supports downloading, cleaning, and
 harmonizing four major spontaneous-reporting databases into the same
 case-level schema:</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># FDA FAERS: download quarterly ASCII zips, remove FDA deleted cases,</span></span>
 <span><span class="co"># deduplicate across quarters, and write Parquet tables</span></span>
 <span><span class="fu"><a href="../reference/pv_download_database.html">pv_download_database</a></span><span class="op">(</span><span class="st">"faers"</span>, dir <span class="op">=</span> <span class="st">"./faers_raw"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
@@ -564,7 +587,7 @@ screens curated clinical event domains,
 severity/outcome/indication/role definitions, and
 <code><a href="../reference/calendar_year_signals.html">calendar_year_signals()</a></code> /
 <code><a href="../reference/warning_period_signals.html">warning_period_signals()</a></code> track reporting over time:</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sens</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/phv_sensitivity_analysis.html">phv_sensitivity_analysis</a></span><span class="op">(</span></span>
 <span>  <span class="va">d</span>,</span>
 <span>  drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"upadacitinib"</span>, <span class="st">"abrocitinib"</span><span class="op">)</span>,</span>
@@ -581,7 +604,7 @@ severity/outcome/indication/role definitions, and
 <span><span class="co">## 6 serious_only  abrocitinib  4  4.964904  1.734157  14.21455   TRUE</span></span>
 <span><span class="fu"><a href="../reference/phv_sensitivity_ggplot.html">phv_sensitivity_ggplot</a></span><span class="op">(</span><span class="va">sens</span>, metric <span class="op">=</span> <span class="st">"ror"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="adrReport_files/figure-html/paper-modules-1.png" class="r-plt" alt="" width="672"></p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/phv_cascade_ggplot.html">phv_cascade_ggplot</a></span><span class="op">(</span><span class="va">sens</span><span class="op">)</span></span></code></pre></div>
 <p><img src="adrReport_files/figure-html/paper-modules-2.png" class="r-plt" alt="" width="672"></p>
 </div>
@@ -589,7 +612,7 @@ severity/outcome/indication/role definitions, and
 <div class="section level2">
 <h2 id="report-generation">Report generation<a class="anchor" aria-label="anchor" href="#report-generation"></a>
 </h2>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
 <span>  disease <span class="op">=</span> <span class="st">"Atopic dermatitis"</span>,</span>
 <span>  drugs   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"tralokinumab"</span><span class="op">)</span>,</span>
@@ -601,13 +624,13 @@ severity/outcome/indication/role definitions, and
 <h2 id="dashboard">Dashboard<a class="anchor" aria-label="anchor" href="#dashboard"></a>
 </h2>
 <p>Launch the interactive dashboard with:</p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="session-info">Session info<a class="anchor" aria-label="anchor" href="#session-info"></a>
 </h2>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">## R version 4.6.1 (2026-06-24 ucrt)</span></span>
 <span><span class="co">## Platform: x86_64-w64-mingw32/x64</span></span>
