@@ -78,7 +78,8 @@ and the automatic report.</p>
 <span>  ae_domain <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  describe_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  adjust_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  adjust_method <span class="op">=</span> <span class="st">"logistic"</span></span>
+<span>  adjust_method <span class="op">=</span> <span class="st">"logistic"</span>,</span>
+<span>  ror_mode <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -238,6 +239,15 @@ to <code><a href="adjusted_signal_detection.html">adjusted_signal_detection</a><
 <dd><p>Adjustment method (<code>"logistic"</code> or <code>"mh"</code>)
 passed to <code><a href="adjusted_signal_detection.html">adjusted_signal_detection</a></code>. Default
 <code>"logistic"</code>.</p></dd>
+
+
+<dt id="arg-ror-mode">ror_mode<a class="anchor" aria-label="anchor" href="#arg-ror-mode"></a></dt>
+<dd><p>One of <code>"classical"</code> (whole-database all-drugs
+background), <code>"comparator"</code> (active-comparator background), or
+<code>"both"</code> (runs both side-by-side via <code><a href="compare_ror_modes.html">compare_ror_modes</a></code>
+and stores the unified comparison in <code>res$ror_comparison</code>). Defaults
+to <code>"classical"</code> when <code>comparator</code> is <code>NULL</code>, or
+<code>"comparator"</code> when <code>comparator</code> is supplied.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -233,3 +233,28 @@ test_that("exclude_multi_target_cases removes cases exposed to multiple target d
   expect_equal(attr(clean, "n_multi_target_cases_removed"), 1L)
   expect_setequal(clean$primaryid, c("2", "3"))
 })
+
+test_that("compare_ror_modes runs classical (all drugs) vs active comparator side-by-side", {
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
+  d <- read.csv(demo, stringsAsFactors = FALSE)
+
+  cmp <- compare_ror_modes(
+    d, drugs = c("aspirin", "ibuprofen"),
+    events = "Gastrointestinal haemorrhage",
+    comparator = c("atorvastatin", "metformin"),
+    mode = "both", adjust_by = c("sex", "age_group")
+  )
+  expect_setequal(unique(cmp$ror_mode), c("Classical (all drugs)", "Active comparator"))
+  expect_equal(nrow(cmp), 4)
+  expect_true("adj_ror" %in% names(cmp))
+  expect_s3_class(phv_ror_modes_ggplot(cmp, "ror"), "ggplot")
+
+  res <- phv_analysis(
+    "Gastrointestinal haemorrhage", c("aspirin", "ibuprofen"),
+    data = d, comparator = c("atorvastatin", "metformin"),
+    ror_mode = "both"
+  )
+  expect_true(!is.null(res$ror_comparison))
+  expect_setequal(unique(res$ror_comparison$ror_mode),
+                  c("Classical (all drugs)", "Active comparator"))
+})

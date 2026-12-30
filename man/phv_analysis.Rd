@@ -33,7 +33,8 @@ phv_analysis(
   ae_domain = NULL,
   describe_by = NULL,
   adjust_by = NULL,
-  adjust_method = "logistic"
+  adjust_method = "logistic",
+  ror_mode = NULL
 )
 }
 \arguments{
@@ -136,6 +137,13 @@ to \code{\link{adjusted_signal_detection}} (e.g. \code{c("sex",
 \item{adjust_method}{Adjustment method (\code{"logistic"} or \code{"mh"})
 passed to \code{\link{adjusted_signal_detection}}. Default
 \code{"logistic"}.}
+
+\item{ror_mode}{One of \code{"classical"} (whole-database all-drugs
+background), \code{"comparator"} (active-comparator background), or
+\code{"both"} (runs both side-by-side via \code{\link{compare_ror_modes}}
+and stores the unified comparison in \code{res$ror_comparison}). Defaults
+to \code{"classical"} when \code{comparator} is \code{NULL}, or
+\code{"comparator"} when \code{comparator} is supplied.}
 }
 \value{
 A list with components:

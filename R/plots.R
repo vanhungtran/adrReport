@@ -343,3 +343,62 @@ phv_crossdb_ggplot <- function(cross_signals,
     ggplot2::theme(legend.position = "bottom",
                    plot.title = ggplot2::element_text(face = "bold"))
 }
+
+#' Forest plot comparing classical (all-drugs) vs. active-comparator ROR
+#'
+#' Visualizes output from \code{\link{compare_ror_modes}} as a dodged
+#' horizontal forest plot contrasting whole-database classical ROR against
+#' active-comparator ROR (with 95% CI).
+#'
+#' @param ror_modes Output of \code{\link{compare_ror_modes}}.
+#' @param metric One of \code{"ror"}, \code{"prr"}, \code{"ic"}, \code{"ebgm"}.
+#' @param title Optional plot title.
+#'
+#' @return A \code{ggplot} object.
+#' @export
+phv_ror_modes_ggplot <- function(ror_modes,
+                                 metric = c("ror", "prr", "ic", "ebgm"),
+                                 title = NULL) {
+  metric <- match.arg(metric)
+  cols <- switch(metric,
+                 ror  = c(pt = "ror", lower = "ror_lower", upper = "ror_upper"),
+                 prr  = c(pt = "prr", lower = "prr_lower", upper = "prr_upper"),
+                 ic   = c(pt = "ic",  lower = "ic025",     upper = "ic975"),
+                 ebgm = c(pt = "ebgm", lower = "eb05",     upper = "eb95"))
+  nullv <- if (metric == "ic") 0 else 1
+  is_log <- metric != "ic"
+
+  d <- ror_modes[, c("ror_mode", "drug", "event", cols), drop = FALSE]
+  names(d) <- c("ror_mode", "drug", "event", "pt", "lower", "upper")
+  d <- d[stats::complete.cases(d), , drop = FALSE]
+  if (is_log) d <- d[d$pt > 0 & d$lower > 0 & d$upper > 0, , drop = FALSE]
+  if (nrow(d) == 0) {
+    stop("No complete rows for ROR mode comparison plot (metric = '", metric, "').",
+         call. = FALSE)
+  }
+  d$drug <- factor(d$drug, levels = rev(unique(d$drug)))
+  d$ror_mode <- factor(d$ror_mode, levels = unique(d$ror_mode))
+
+  pd <- ggplot2::position_dodge(width = 0.5)
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = pt, y = drug, colour = ror_mode)) +
+    ggplot2::geom_vline(xintercept = nullv, linetype = 2, colour = "grey50") +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = lower, xmax = upper),
+                           width = 0.18, orientation = "y", position = pd) +
+    ggplot2::geom_point(size = 2.5, position = pd) +
+    ggplot2::scale_colour_manual(values = c(
+      "Classical (all drugs)" = "#103F6F",
+      "Active comparator" = "#C8631E"
+    ))
+  if (is_log) p <- p + ggplot2::scale_x_log10()
+  if (length(unique(d$event)) > 1) {
+    p <- p + ggplot2::facet_wrap(~ event, scales = "free_x")
+  }
+  p +
+    ggplot2::labs(
+      x = toupper(metric), y = NULL, colour = "Background",
+      title = title %||% paste("Classical vs. active-comparator", toupper(metric))
+    ) +
+    ggplot2::theme_bw(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom",
+                   plot.title = ggplot2::element_text(face = "bold"))
+}

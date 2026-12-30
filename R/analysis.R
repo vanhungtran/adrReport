@@ -30,6 +30,12 @@
 #' @param adjust_method Adjustment method (\code{"logistic"} or \code{"mh"})
 #'   passed to \code{\link{adjusted_signal_detection}}. Default
 #'   \code{"logistic"}.
+#' @param ror_mode One of \code{"classical"} (whole-database all-drugs
+#'   background), \code{"comparator"} (active-comparator background), or
+#'   \code{"both"} (runs both side-by-side via \code{\link{compare_ror_modes}}
+#'   and stores the unified comparison in \code{res$ror_comparison}). Defaults
+#'   to \code{"classical"} when \code{comparator} is \code{NULL}, or
+#'   \code{"comparator"} when \code{comparator} is supplied.
 #' @param year,quarters Period of interest (see \code{\link{faers_load_data}}).
 #' @param data Optional pre-loaded case-level data.frame; if given, \code{year}
 #'   and \code{quarters} are ignored.
@@ -131,7 +137,8 @@ phv_analysis <- function(disease = NULL, drugs = NULL,
                          databases = "faers", db_dirs = NULL,
                          drug_category = NULL, ae_domain = NULL,
                          describe_by = NULL, adjust_by = NULL,
-                         adjust_method = "logistic") {
+                         adjust_method = "logistic",
+                         ror_mode = NULL) {
   # Resolve drug_category -> drugs and ae_domain -> event_groups
   if (!is.null(drug_category) && length(drug_category) > 0) {
     cat_drugs <- drug_names(drug_category)
@@ -368,6 +375,21 @@ phv_analysis <- function(disease = NULL, drugs = NULL,
     )
   } else NULL
 
+  ror_comparison <- if (!is.null(ror_mode) && identical(tolower(ror_mode), "both")) {
+    tryCatch(
+      compare_ror_modes(
+        data, drugs = drugs_l,
+        events = if (is.null(event_groups)) disease else NULL,
+        event_groups = event_groups,
+        comparator = comparator_m, reference_drug = reference_drug,
+        mode = "both", min_cases = min_cases,
+        drug_col = drug_col, event_col = event_col, methods = methods,
+        adjust_by = adjust_by, adjust_method = adjust_method
+      ),
+      error = function(e) NULL
+    )
+  } else NULL
+
   out <- list(
     data = data,
     disease = disease,
@@ -389,6 +411,7 @@ phv_analysis <- function(disease = NULL, drugs = NULL,
   if (!is.null(time_to_onset)) out$time_to_onset <- time_to_onset
   if (!is.null(covariate_table)) out$covariate_table <- covariate_table
   if (!is.null(adjusted_signals)) out$adjusted_signals <- adjusted_signals
+  if (!is.null(ror_comparison)) out$ror_comparison <- ror_comparison
   if (!is.null(cross_database)) {
     out$databases <- unique(stats::na.omit(as.character(data$source_db)))
     out$cross_database <- cross_database

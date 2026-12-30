@@ -40,6 +40,7 @@ params:
   describe_by: "drug"
   adjust_by: NULL
   adjust_method: "logistic"
+  ror_mode: NULL
   bilan_root: NULL
 ---
 
@@ -173,7 +174,8 @@ res <- phv_analysis(
   ae_domain = params$ae_domain,
   describe_by = params$describe_by,
   adjust_by = params$adjust_by,
-  adjust_method = params$adjust_method
+  adjust_method = params$adjust_method,
+  ror_mode = params$ror_mode
 )
 ```
 
@@ -492,6 +494,23 @@ if (!is.null(res$adjusted_signals) && nrow(res$adjusted_signals) > 0) {
                caption = "Crude and covariate-adjusted reporting odds ratios.")
 } else {
   cat("No covariate adjustment requested (`adjust_by = NULL`).\n")
+}
+```
+
+### 4.1c Classical (all-drugs) vs. active-comparator ROR
+
+```{r ror-modes, fig.height=4.8, fig.cap="Classical whole-database vs. active-comparator ROR"}
+if (!is.null(res$ror_comparison) && nrow(res$ror_comparison) > 0) {
+  tryCatch(
+    print(phv_ror_modes_ggplot(res$ror_comparison, metric = "ror")),
+    error = function(e) cat("ROR mode comparison plot unavailable: ", conditionMessage(e), "\n")
+  )
+  mcols <- intersect(c("ror_mode", "comparator_label", "drug", "event",
+                       "a", "b", "c", "d", "ror", "ror_lower", "ror_upper",
+                       "ror_q", "signal", "adj_ror", "adj_lower", "adj_upper"),
+                     names(res$ror_comparison))
+  knitr::kable(res$ror_comparison[, mcols], digits = 2, format = "html", align = "c",
+               caption = "Side-by-side classical (all drugs) vs. active-comparator disproportionality.")
 }
 ```
 

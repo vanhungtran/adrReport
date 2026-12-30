@@ -20,6 +20,9 @@
 #' @param adjust_by Optional character vector of covariates to adjust ROR for
 #'   (\code{\link{adjusted_signal_detection}}).
 #' @param adjust_method Adjustment method (\code{"logistic"} or \code{"mh"}).
+#' @param ror_mode Optional ROR background mode (\code{"classical"},
+#'   \code{"comparator"}, or \code{"both"}) forwarded to
+#'   \code{\link{phv_analysis}}.
 #' @param year,quarters Period of interest (see \code{\link{faers_load_data}}).
 #' @param data Optional pre-loaded case-level data.frame; if given, \code{year}
 #'   and \code{quarters} are ignored.
@@ -87,7 +90,7 @@ generate_report <- function(disease = NULL, drugs = NULL,
                             databases = "faers", db_dirs = NULL,
                             drug_category = NULL, ae_domain = NULL,
                             describe_by = "drug", adjust_by = NULL,
-                            adjust_method = "logistic",
+                            adjust_method = "logistic", ror_mode = NULL,
                             bilan_root = NULL,
                             quiet = TRUE, ...) {
   template <- system.file("rmd", "adr_report.Rmd", package = "adrReport")
@@ -149,6 +152,7 @@ generate_report <- function(disease = NULL, drugs = NULL,
     describe_by = describe_by,
     adjust_by = adjust_by,
     adjust_method = adjust_method,
+    ror_mode = ror_mode,
     bilan_root = bilan_root
   )
 

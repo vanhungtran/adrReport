@@ -30,6 +30,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/canada_clean_database.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/canada_download.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/compare_ror_modes.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/contingency_table.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/cross_database_signals.html</loc></url>
@@ -78,6 +79,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_report_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_resolve_drugs.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_ror_heatmap_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_ror_modes_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_route_counts.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_route_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.html</loc></url>

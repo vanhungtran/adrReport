@@ -40,6 +40,8 @@ analyses.
   domains)
 - [`active_comparator_signals()`](https://vanhungtran.github.io/adrReport/reference/active_comparator_signals.md)
   : Structured active-comparator disproportionality analysis
+- [`compare_ror_modes()`](https://vanhungtran.github.io/adrReport/reference/compare_ror_modes.md)
+  : Compare classical (all-drugs) and active-comparator ROR analyses
 - [`phv_sensitivity_analysis()`](https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.md)
   : Structured pharmacovigilance sensitivity analyses
 - [`calendar_year_signals()`](https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.md)
@@ -217,6 +219,10 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
   :
 
   Forest plot of a signal metric from `signal_detection`
+
+- [`phv_ror_modes_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_ror_modes_ggplot.md)
+  : Forest plot comparing classical (all-drugs) vs. active-comparator
+  ROR
 
 - [`phv_crossdb_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_crossdb_ggplot.md)
   : Cross-database signal comparison forest plot

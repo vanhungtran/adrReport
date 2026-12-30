@@ -35,6 +35,7 @@ generate_report(
   describe_by = "drug",
   adjust_by = NULL,
   adjust_method = "logistic",
+  ror_mode = NULL,
   bilan_root = NULL,
   quiet = TRUE,
   ...
@@ -112,6 +113,10 @@ paths forwarded to \code{\link{phv_analysis}}.}
 (\code{\link{adjusted_signal_detection}}).}
 
 \item{adjust_method}{Adjustment method (\code{"logistic"} or \code{"mh"}).}
+
+\item{ror_mode}{Optional ROR background mode (\code{"classical"},
+\code{"comparator"}, or \code{"both"}) forwarded to
+\code{\link{phv_analysis}}.}
 
 \item{bilan_root}{Optional path to an ideaB/BILAN analysis repository. When
 provided, manuscript-style figures are regenerated via

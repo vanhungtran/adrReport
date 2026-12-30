@@ -65,6 +65,16 @@ ui <- page_sidebar(
         selectizeInput("drugs", "Drugs (multi-select)", choices = .drug_choices(),
                        selected = c("aspirin", "ibuprofen", "clopidogrel", "warfarin"),
                        multiple = TRUE, options = list(create = TRUE)),
+        selectInput("ror_mode", "ROR background mode",
+                    choices = pv_list_options()$ror_modes,
+                    selected = "classical"),
+        conditionalPanel(
+          "input.ror_mode != 'classical'",
+          selectizeInput("comparator_drugs", "Comparator drug(s)",
+                         choices = .drug_choices(),
+                         selected = c("atorvastatin", "metformin"),
+                         multiple = TRUE, options = list(create = TRUE))
+        ),
         selectInput("stratify", "Stratify by covariate",
                     choices = c("None", names(faers_covariates())),
                     selected = "None"),
@@ -245,12 +255,18 @@ server <- function(input, output, session) {
   run_analysis <- function() {
     req(input$disease, input$drugs)
     res <- tryCatch(
+      cmp_arg <- if (!identical(input$ror_mode, "classical") &&
+                     length(input$comparator_drugs) > 0) {
+        input$comparator_drugs
+      } else NULL
       phv_analysis(
         disease = input$disease,
         drugs = input$drugs,
         data = data_rv(),
         methods = input$methods,
         min_cases = input$min_cases,
+        comparator = cmp_arg,
+        ror_mode = input$ror_mode,
         ae_domain = if (length(input$ae_domains)) input$ae_domains else NULL
       ),
       error = function(e) {
@@ -460,11 +476,17 @@ server <- function(input, output, session) {
     pd <- period()
     showNotification("Generating report...", type = "message")
     out <- tryCatch(
+      cmp_arg <- if (!identical(input$ror_mode, "classical") &&
+                     length(input$comparator_drugs) > 0) {
+        input$comparator_drugs
+      } else NULL
       generate_report(
         disease = input$disease, drugs = input$drugs,
         year = pd$year, quarters = pd$quarters,
         data = data_rv(), methods = input$methods,
         min_cases = input$min_cases,
+        comparator = cmp_arg,
+        ror_mode = input$ror_mode,
         databases = if (length(input$databases)) input$databases else "all",
         ae_domain = if (length(input$ae_domains)) input$ae_domains else NULL,
         output_dir = tempdir(), quiet = TRUE

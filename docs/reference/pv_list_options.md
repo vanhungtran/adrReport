@@ -27,4 +27,5 @@ names(opts)
 #>  [4] "drug_categories"    "drug_names"         "drug_catalog"      
 #>  [7] "methods"            "covariates"         "role_codes"        
 #> [10] "routes"             "sensitivity_modes"  "adjustment_methods"
+#> [13] "ror_modes"         
 ```

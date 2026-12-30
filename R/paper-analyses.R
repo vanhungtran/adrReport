@@ -758,3 +758,133 @@ compute_time_to_onset <- function(data, drugs = NULL, disease = NULL,
 
   list(cases = cases, summary = summary_df, buckets = buckets_df)
 }
+
+#' Compare classical (all-drugs) and active-comparator ROR analyses
+#'
+#' Runs disproportionality signal detection under two complementary
+#' backgrounds:
+#' \enumerate{
+#'   \item \code{"classical"}: each target drug compared against all other
+#'         drugs in the database (whole-database background).
+#'   \item \code{"comparator"}: each target drug compared against a selected
+#'         active comparator (named comparator drug(s), a \code{reference_drug}
+#'         such as \code{"dupilumab"}, a \code{drug_classes} list, or a custom
+#'         logical background restriction).
+#' }
+#' Set \code{mode = "both"} (default) to compute and return both side-by-side
+#' in one table for direct comparison via \code{\link{phv_ror_modes_ggplot}}.
+#'
+#' @inheritParams signal_detection
+#' @param events Character vector of preferred terms (used when
+#'   \code{event_groups} is \code{NULL}).
+#' @param event_groups Optional clinical event group dictionary passed to
+#'   \code{\link{signal_detection_groups}}.
+#' @param comparator Optional comparator specification (\code{character} vector
+#'   of comparator drugs or \code{logical} background vector).
+#' @param reference_drug Optional single reference drug (e.g.
+#'   \code{"dupilumab"}) used when \code{comparator} is \code{NULL} to compare
+#'   each target drug against that reference drug.
+#' @param mode One of \code{"both"} (default), \code{"classical"}, or
+#'   \code{"comparator"}.
+#' @param adjust_by Optional character vector of covariate columns for
+#'   covariate-adjusted ROR (\code{\link{adjusted_signal_detection}}) within
+#'   each mode.
+#' @param adjust_method \code{"logistic"} (default) or \code{"mh"}.
+#'
+#' @return A \code{data.frame} with leading columns \code{ror_mode}
+#'   (\code{"Classical (all drugs)"} or \code{"Active comparator"}),
+#'   \code{comparator_label}, \code{drug}, \code{event}, counts, and signal
+#'   metrics (plus \code{adj_ror}, \code{adj_lower}, \code{adj_upper},
+#'   \code{adj_p} when \code{adjust_by} is supplied).
+#' @export
+#'
+#' @examples
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
+#' d <- read.csv(demo, stringsAsFactors = FALSE)
+#' cmp <- compare_ror_modes(
+#'   d, drugs = c("aspirin", "ibuprofen"),
+#'   events = "Gastrointestinal haemorrhage",
+#'   comparator = c("atorvastatin", "metformin"),
+#'   mode = "both"
+#' )
+#' cmp[, c("ror_mode", "drug", "a", "ror", "ror_lower", "ror_upper", "signal")]
+compare_ror_modes <- function(data, drugs, events = NULL, event_groups = NULL,
+                              comparator = NULL, reference_drug = NULL,
+                              mode = c("both", "classical", "comparator"),
+                              min_cases = 3,
+                              drug_col = "drugname", event_col = "pt",
+                              methods = c("ROR", "PRR", "BCPNN", "EBGM"),
+                              drug_dictionary = NULL,
+                              adjust_by = NULL, adjust_method = "logistic") {
+  mode <- match.arg(mode)
+  if (is.null(events) && is.null(event_groups)) {
+    stop("Provide either `events` or `event_groups`.", call. = FALSE)
+  }
+
+  run_bg <- function(bg_arg, mode_label, cmp_label) {
+    sig <- if (!is.null(event_groups)) {
+      signal_detection_groups(
+        data, drugs = drugs, event_groups = event_groups,
+        min_cases = min_cases, drug_col = drug_col, event_col = event_col,
+        methods = methods, drug_dictionary = drug_dictionary,
+        comparator = bg_arg
+      )
+    } else {
+      signal_detection(
+        data, drugs = drugs, events = events,
+        min_cases = min_cases, drug_col = drug_col, event_col = event_col,
+        methods = methods, drug_dictionary = drug_dictionary,
+        comparator = bg_arg
+      )
+    }
+    if (!is.null(adjust_by) && length(adjust_by) > 0 && is.null(event_groups)) {
+      adj <- tryCatch(
+        adjusted_signal_detection(
+          data, drugs = drugs, events = events,
+          adjust_by = adjust_by, method = adjust_method,
+          min_cases = min_cases, drug_col = drug_col, event_col = event_col,
+          drug_dictionary = drug_dictionary, comparator = bg_arg
+        ),
+        error = function(e) NULL
+      )
+      if (!is.null(adj) && nrow(adj) > 0) {
+        sig <- merge(
+          sig,
+          adj[, c("drug", "event", "adj_ror", "adj_lower", "adj_upper",
+                  "adj_p", "adj_q", "adj_signal", "adjusted_for"), drop = FALSE],
+          by = c("drug", "event"), all.x = TRUE, sort = FALSE
+        )
+      }
+    }
+    sig$ror_mode <- mode_label
+    sig$comparator_label <- cmp_label
+    sig
+  }
+
+  parts <- list()
+  if (mode %in% c("classical", "both")) {
+    parts[[length(parts) + 1]] <- run_bg(NULL, "Classical (all drugs)", "All drugs in database")
+  }
+  if (mode %in% c("comparator", "both")) {
+    cmp_arg <- if (!is.null(comparator)) comparator else reference_drug
+    if (is.null(cmp_arg)) {
+      if (mode == "comparator") {
+        stop("Provide `comparator` or `reference_drug` when mode = 'comparator'.",
+             call. = FALSE)
+      }
+    } else {
+      cmp_lbl <- if (is.logical(cmp_arg)) {
+        "Custom cohort restriction"
+      } else {
+        paste(cmp_arg, collapse = ", ")
+      }
+      parts[[length(parts) + 1]] <- run_bg(cmp_arg, "Active comparator", cmp_lbl)
+    }
+  }
+
+  if (length(parts) == 0) return(data.frame())
+  res <- do.call(rbind, parts)
+  rownames(res) <- NULL
+  front <- c("ror_mode", "comparator_label", "drug", "event")
+  res[, c(front, setdiff(names(res), front)), drop = FALSE]
+}

@@ -319,6 +319,11 @@ pv_list_options <- function() {
     adjustment_methods = c(
       "Multivariable logistic regression (adjusted ROR)" = "logistic",
       "Mantel-Haenszel stratified ROR" = "mh"
+    ),
+    ror_modes = c(
+      "Classical (all drugs in database)" = "classical",
+      "Active comparator" = "comparator",
+      "Both (classical vs. active comparator)" = "both"
     )
   )
 }

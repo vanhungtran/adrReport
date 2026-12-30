@@ -38,7 +38,8 @@ phv_analysis(
   ae_domain = NULL,
   describe_by = NULL,
   adjust_by = NULL,
-  adjust_method = "logistic"
+  adjust_method = "logistic",
+  ror_mode = NULL
 )
 ```
 
@@ -207,6 +208,16 @@ phv_analysis(
   Adjustment method (`"logistic"` or `"mh"`) passed to
   [`adjusted_signal_detection`](https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.md).
   Default `"logistic"`.
+
+- ror_mode:
+
+  One of `"classical"` (whole-database all-drugs background),
+  `"comparator"` (active-comparator background), or `"both"` (runs both
+  side-by-side via
+  [`compare_ror_modes`](https://vanhungtran.github.io/adrReport/reference/compare_ror_modes.md)
+  and stores the unified comparison in `res$ror_comparison`). Defaults
+  to `"classical"` when `comparator` is `NULL`, or `"comparator"` when
+  `comparator` is supplied.
 
 ## Value
 

@@ -40,6 +40,7 @@ reference:
   - signal_detection
   - signal_detection_groups
   - active_comparator_signals
+  - compare_ror_modes
   - phv_sensitivity_analysis
   - calendar_year_signals
   - warning_period_signals
@@ -129,6 +130,7 @@ reference:
 - title: Plotting
   contents:
   - phv_report_ggplot
+  - phv_ror_modes_ggplot
   - phv_crossdb_ggplot
   - phv_count_ggplot
   - phv_sensitivity_ggplot

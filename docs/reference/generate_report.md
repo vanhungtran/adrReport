@@ -39,6 +39,7 @@ generate_report(
   describe_by = "drug",
   adjust_by = NULL,
   adjust_method = "logistic",
+  ror_mode = NULL,
   bilan_root = NULL,
   quiet = TRUE,
   ...
@@ -175,6 +176,12 @@ generate_report(
 - adjust_method:
 
   Adjustment method (`"logistic"` or `"mh"`).
+
+- ror_mode:
+
+  Optional ROR background mode (`"classical"`, `"comparator"`, or
+  `"both"`) forwarded to
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
 
 - bilan_root:
 
