@@ -28,6 +28,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/canada_download.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/contingency_table.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/cross_database_signals.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/drug_catalog.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/drug_categories.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/drug_dictionary_template.html</loc></url>
@@ -63,6 +64,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_case_flow.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_composition_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_count_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_crossdb_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_cumulative_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_event_mix_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_flow_ggplot.html</loc></url>
@@ -81,7 +83,9 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pipe.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/prr_signal.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pv_clean_database.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/pv_databases.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pv_download_database.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/pv_load_databases.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/read_event_dictionary.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/ror_signal.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/run_dashboard.html</loc></url>

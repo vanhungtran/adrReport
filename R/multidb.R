@@ -875,3 +875,307 @@ pv_clean_database <- function(db = c("faers", "canada", "jader", "eudravigilance
     eudravigilance = eudravigilance_clean_database(...)
   )
 }
+
+#' Available spontaneous-reporting pharmacovigilance databases
+#'
+#' Returns the supported database identifiers with human-readable labels for
+#' use in \code{\link{pv_load_databases}}, \code{\link{phv_analysis}},
+#' \code{\link{generate_report}}, and the Shiny dashboard.
+#'
+#' @return A named character vector (\code{label = key}).
+#' @export
+#'
+#' @examples
+#' pv_databases()
+pv_databases <- function() {
+  c(
+    "FDA FAERS" = "faers",
+    "Canada Vigilance (CVARD)" = "canada",
+    "Japan PMDA JADER" = "jader",
+    "Europe EMA EudraVigilance" = "eudravigilance"
+  )
+}
+
+# Build a multi-database demo slice from the bundled demo CSV so users can
+# explore multi-database selection and cross-DB comparisons out of the box
+# when local raw archives for a given registry are not yet present.
+.demo_slice_for_db <- function(db, year = NULL, quarters = NULL) {
+  demo_path <- system.file("extdata", "faers_demo.csv", package = "adrReport")
+  if (!nzchar(demo_path)) {
+    stop("No bundled demo dataset found; install adrReport from source.", call. = FALSE)
+  }
+  d <- utils::read.csv(demo_path, stringsAsFactors = FALSE)
+  if (!is.null(year) && "year" %in% names(d)) {
+    sub_y <- d[d$year %in% year, , drop = FALSE]
+    if (nrow(sub_y) > 0) d <- sub_y
+  }
+  if (!is.null(quarters) && "quarter" %in% names(d)) {
+    sub_q <- d[tolower(d$quarter) %in% tolower(quarters), , drop = FALSE]
+    if (nrow(sub_q) > 0) d <- sub_q
+  }
+  db_label <- switch(
+    db,
+    faers = "FAERS",
+    canada = "CVARD",
+    jader = "JADER",
+    eudravigilance = "EudraVigilance",
+    toupper(db)
+  )
+  # Partition by region where possible so each database has realistic
+  # regional composition while preserving enough cases for signal detection
+  reg <- if ("region" %in% names(d)) tolower(as.character(d$region)) else rep("", nrow(d))
+  keep <- switch(
+    db,
+    faers = rep(TRUE, nrow(d)),
+    canada = reg == "americas" | (seq_len(nrow(d)) %% 3L == 0L),
+    jader = reg == "asia" | (seq_len(nrow(d)) %% 4L == 0L),
+    eudravigilance = reg == "europe" | (seq_len(nrow(d)) %% 3L == 1L),
+    rep(TRUE, nrow(d))
+  )
+  out <- d[keep, , drop = FALSE]
+  if (nrow(out) == 0) out <- d
+  out$source_db <- db_label
+  out
+}
+
+#' Load and harmonize one, several, or all pharmacovigilance databases
+#'
+#' Loads any subset of \code{c("faers", "canada", "jader", "eudravigilance")}
+#' (or \code{"all"}) and harmonizes them into one case-level
+#' \code{data.frame} with a \code{source_db} column (\code{"FAERS"},
+#' \code{"CVARD"}, \code{"JADER"}, \code{"EudraVigilance"}). When local raw
+#' data for a requested database is provided via \code{dirs}, it is cleaned
+#' and loaded via the corresponding database cleaner; otherwise a labeled
+#' multi-database demo slice is returned so cross-database workflows run out
+#' of the box.
+#'
+#' @param databases Character vector of database keys (any subset of
+#'   \code{\link{pv_databases}}) or \code{"all"}.
+#' @param dirs Optional named list mapping database keys
+#'   (\code{faers}, \code{canada}, \code{jader}, \code{eudravigilance}) to
+#'   local directories or archive paths.
+#' @param year,quarters Period passed to \code{\link{faers_load_data}} (and
+#'   optional year/quarter filter for demo fallback).
+#' @param role_codes Role codes for FAERS ingestion (default \code{"PS"}).
+#' @param download Logical; if \code{TRUE}, attempt automated download for
+#'   databases that support it (\code{"faers"} and \code{"canada"}) when local
+#'   files are absent. Default \code{FALSE}.
+#' @param derive_covariates Logical; derive covariates for FAERS (default
+#'   \code{TRUE}).
+#'
+#' @return A harmonized \code{data.frame} with a \code{source_db} column.
+#'   When more than one database is combined, \code{primaryid} is prefixed
+#'   with \code{source_db} (\code{"FAERS:..."}, \code{"CVARD:..."}) so case
+#'   identifiers never collide across registries.
+#' @export
+#'
+#' @examples
+#' d_all <- pv_load_databases("all", year = 2021)
+#' table(d_all$source_db)
+pv_load_databases <- function(databases = "all", dirs = NULL,
+                              year = 2021, quarters = NULL,
+                              role_codes = "PS", download = FALSE,
+                              derive_covariates = TRUE) {
+  valid <- unname(pv_databases())
+  dbs <- tolower(trimws(as.character(databases)))
+  if (length(dbs) == 0 || any(dbs == "all")) {
+    dbs <- valid
+  } else {
+    bad <- setdiff(dbs, valid)
+    if (length(bad) > 0) {
+      stop("Unknown database(s): ", paste(bad, collapse = ", "),
+           ". Expected 'all' or a subset of: ", paste(valid, collapse = ", "),
+           call. = FALSE)
+    }
+    dbs <- unique(dbs)
+  }
+
+  get_dir <- function(key) {
+    if (is.list(dirs) && !is.null(dirs[[key]])) dirs[[key]] else NULL
+  }
+
+  parts <- lapply(dbs, function(db) {
+    p <- get_dir(db)
+    if (db == "faers") {
+      d <- faers_load_data(
+        year = year, quarters = quarters,
+        dir = if (!is.null(p)) p else tempdir(),
+        derive_covariates = derive_covariates,
+        role_codes = role_codes, download = download
+      )
+      d$source_db <- "FAERS"
+      return(d)
+    }
+    if (db == "canada") {
+      if (!is.null(p) && (file.exists(p) || dir.exists(p))) {
+        z <- if (dir.exists(p)) file.path(p, "extract_extrait.zip") else p
+        if (isTRUE(download) && dir.exists(p) && !file.exists(z)) {
+          canada_download(dir = p)
+        }
+        has_cv <- file.exists(z) ||
+          (dir.exists(p) && length(list.files(p, pattern = "reports\\.txt$",
+                                              recursive = TRUE, ignore.case = TRUE)) > 0)
+        if (has_cv) return(canada_clean_database(if (file.exists(z)) z else p))
+      }
+      message("adrReport: no local Canada Vigilance archive provided - using demo CVARD slice.")
+      return(.demo_slice_for_db("canada", year = year, quarters = quarters))
+    }
+    if (db == "jader") {
+      if (!is.null(p) && (file.exists(p) || dir.exists(p))) {
+        has_jd <- (!dir.exists(p) && grepl("\\.zip$", p, ignore.case = TRUE)) ||
+          (dir.exists(p) && length(list.files(p, pattern = "^demo.*\\.csv$",
+                                              recursive = TRUE, ignore.case = TRUE)) > 0)
+        if (has_jd) return(jader_clean_database(p))
+      }
+      message("adrReport: no local JADER files provided - using demo JADER slice.")
+      return(.demo_slice_for_db("jader", year = year, quarters = quarters))
+    }
+    if (db == "eudravigilance") {
+      if (!is.null(p) && (file.exists(p) || dir.exists(p))) {
+        has_ev <- (!dir.exists(p) && grepl("\\.csv$", p, ignore.case = TRUE)) ||
+          (dir.exists(p) && length(list.files(p, pattern = "\\.csv$",
+                                              recursive = TRUE, ignore.case = TRUE)) > 0)
+        if (has_ev) return(eudravigilance_clean_database(p))
+      }
+      message("adrReport: no local EudraVigilance CSVs provided - using demo EudraVigilance slice.")
+      return(.demo_slice_for_db("eudravigilance", year = year, quarters = quarters))
+    }
+    NULL
+  })
+
+  parts <- Filter(function(x) !is.null(x) && nrow(x) > 0, parts)
+  if (length(parts) == 0) stop("No data loaded for requested databases.", call. = FALSE)
+
+  if (length(parts) == 1) return(parts[[1]])
+
+  # Prefix primaryid with source_db to prevent cross-registry ID collisions
+  parts <- lapply(parts, function(df) {
+    if ("primaryid" %in% names(df)) {
+      df$primaryid <- paste0(df$source_db, ":", as.character(df$primaryid))
+    }
+    df
+  })
+  as.data.frame(dplyr::bind_rows(parts))
+}
+
+#' Cross-database disproportionality signal detection and concordance
+#'
+#' Runs signal detection separately within each database present in
+#' \code{data[[db_col]]} (e.g. \code{FAERS}, \code{CVARD}, \code{JADER},
+#' \code{EudraVigilance}) and summarizes cross-database concordance per
+#' drug-event pair.
+#'
+#' @param data Combined multi-database \code{data.frame} (e.g. from
+#'   \code{\link{pv_load_databases}}).
+#' @param drugs Character vector of target drugs.
+#' @param events Character vector of preferred terms (used when
+#'   \code{event_groups} is \code{NULL}).
+#' @param event_groups Optional clinical event group dictionary passed to
+#'   \code{\link{signal_detection_groups}}.
+#' @param db_col Column name identifying the source database (default
+#'   \code{"source_db"}).
+#' @param min_cases Minimum count \code{a} required to compute metrics.
+#' @param drug_col,event_col Column names for drug and event.
+#' @param methods Disproportionality methods.
+#' @param drug_dictionary Optional drug dictionary passed to
+#'   \code{\link{match_drug_names}}.
+#' @param comparator Optional comparator/background.
+#'
+#' @return A list with:
+#'   \item{signals}{Per-database signal \code{data.frame} with leading
+#'     \code{database} column.}
+#'   \item{concordance}{Cross-database summary \code{data.frame} with
+#'     \code{drug}, \code{event}, \code{n_databases}, \code{n_signaling},
+#'     \code{databases_signaling}, \code{concordance} (\code{"All"},
+#'     \code{"Partial"}, \code{"None"}), and \code{median_ror}.}
+#' @export
+#'
+#' @examples
+#' d_all <- pv_load_databases("all", year = 2021)
+#' xdb <- cross_database_signals(d_all, c("aspirin", "warfarin"),
+#'                               "Gastrointestinal haemorrhage")
+#' xdb$concordance
+cross_database_signals <- function(data, drugs, events = NULL,
+                                   event_groups = NULL,
+                                   db_col = "source_db",
+                                   min_cases = 3,
+                                   drug_col = "drugname", event_col = "pt",
+                                   methods = c("ROR", "PRR", "BCPNN", "EBGM"),
+                                   drug_dictionary = NULL, comparator = NULL) {
+  if (!db_col %in% names(data)) {
+    stop("Database column '", db_col, "' not found in data.", call. = FALSE)
+  }
+  if (is.null(events) && is.null(event_groups)) {
+    stop("Provide either `events` or `event_groups`.", call. = FALSE)
+  }
+
+  dbs <- unique(as.character(data[[db_col]]))
+  dbs <- dbs[!is.na(dbs) & nzchar(dbs)]
+  out <- list()
+  for (db in dbs) {
+    idx <- as.character(data[[db_col]]) == db
+    sub <- data[idx, , drop = FALSE]
+    cmp_sub <- if (is.logical(comparator) && length(comparator) == nrow(data)) {
+      comparator[idx]
+    } else {
+      comparator
+    }
+    sig <- tryCatch({
+      if (!is.null(event_groups)) {
+        signal_detection_groups(
+          sub, drugs = drugs, event_groups = event_groups,
+          min_cases = min_cases, drug_col = drug_col, event_col = event_col,
+          methods = methods, drug_dictionary = drug_dictionary,
+          comparator = cmp_sub
+        )
+      } else {
+        signal_detection(
+          sub, drugs = drugs, events = events,
+          min_cases = min_cases, drug_col = drug_col, event_col = event_col,
+          methods = methods, drug_dictionary = drug_dictionary,
+          comparator = cmp_sub
+        )
+      }
+    }, error = function(e) NULL)
+    if (!is.null(sig) && nrow(sig) > 0) {
+      sig$database <- db
+      out[[length(out) + 1]] <- sig
+    }
+  }
+
+  if (length(out) == 0) {
+    return(list(signals = data.frame(), concordance = data.frame()))
+  }
+  per_db <- do.call(rbind, out)
+  rownames(per_db) <- NULL
+  front <- c("database", "drug", "event")
+  per_db <- per_db[, c(front, setdiff(names(per_db), front)), drop = FALSE]
+
+  # Build concordance summary per drug x event
+  pairs <- unique(per_db[, c("drug", "event"), drop = FALSE])
+  conc_rows <- lapply(seq_len(nrow(pairs)), function(i) {
+    dr <- pairs$drug[i]; ev <- pairs$event[i]
+    sub <- per_db[per_db$drug == dr & per_db$event == ev, , drop = FALSE]
+    n_db <- nrow(sub)
+    sig_dbs <- sub$database[isTRUE_vec(sub$signal)]
+    n_sig <- length(sig_dbs)
+    conc <- if (n_sig == 0L) "None" else if (n_sig == n_db) "All" else "Partial"
+    med_ror <- if ("ror" %in% names(sub) && any(!is.na(sub$ror))) {
+      stats::median(sub$ror, na.rm = TRUE)
+    } else NA_real_
+    data.frame(
+      drug = dr,
+      event = ev,
+      n_databases = n_db,
+      n_signaling = n_sig,
+      databases_signaling = if (n_sig > 0) paste(sig_dbs, collapse = ", ") else "None",
+      concordance = conc,
+      median_ror = round(med_ror, 2),
+      stringsAsFactors = FALSE
+    )
+  })
+  conc_df <- do.call(rbind, conc_rows)
+  rownames(conc_df) <- NULL
+
+  list(signals = per_db, concordance = conc_df)
+}

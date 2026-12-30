@@ -71,7 +71,9 @@ and the automatic report.</p>
 <span>  warning_date <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  role_codes <span class="op">=</span> <span class="st">"PS"</span>,</span>
 <span>  download <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  run_sensitivity <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  run_sensitivity <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  databases <span class="op">=</span> <span class="st">"faers"</span>,</span>
+<span>  db_dirs <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -183,6 +185,18 @@ download missing FDA ASCII zips automatically. Default <code>FALSE</code>.</p></
 <code><a href="warning_period_signals.html">warning_period_signals</a></code> (when <code>warning_date</code> is set),
 and <code><a href="compute_time_to_onset.html">compute_time_to_onset</a></code> (when date columns are present).
 Default <code>FALSE</code>.</p></dd>
+
+
+<dt id="arg-databases">databases<a class="anchor" aria-label="anchor" href="#arg-databases"></a></dt>
+<dd><p>Character vector of databases to load when <code>data</code> is
+<code>NULL</code>: any subset of <code>c("faers", "canada", "jader",
+"eudravigilance")</code> or <code>"all"</code>. Default <code>"faers"</code> preserves
+single-database behavior.</p></dd>
+
+
+<dt id="arg-db-dirs">db_dirs<a class="anchor" aria-label="anchor" href="#arg-db-dirs"></a></dt>
+<dd><p>Optional named list of per-database directories or archive
+paths passed to <code><a href="pv_load_databases.html">pv_load_databases</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

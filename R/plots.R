@@ -273,3 +273,73 @@ phv_tto_ggplot <- function(tto, type = c("buckets", "boxplot"), title = NULL) {
       ggplot2::theme(plot.title = ggplot2::element_text(face = "bold"))
   }
 }
+
+#' Cross-database signal comparison forest plot
+#'
+#' Visualizes per-database signal estimates with 95% confidence intervals from
+#' \code{\link{cross_database_signals}} across FAERS, Canada Vigilance
+#' (CVARD), JADER, and EudraVigilance.
+#'
+#' @param cross_signals Output of \code{\link{cross_database_signals}} (either
+#'   the full list or its \code{$signals} data.frame).
+#' @param metric One of \code{"ror"}, \code{"prr"}, \code{"ic"}, \code{"ebgm"}.
+#' @param title Optional plot title.
+#'
+#' @return A \code{ggplot} object.
+#' @export
+phv_crossdb_ggplot <- function(cross_signals,
+                               metric = c("ror", "prr", "ic", "ebgm"),
+                               title = NULL) {
+  metric <- match.arg(metric)
+  df <- if (is.list(cross_signals) && !is.data.frame(cross_signals) &&
+            "signals" %in% names(cross_signals)) {
+    cross_signals$signals
+  } else {
+    cross_signals
+  }
+  cols <- switch(metric,
+                 ror  = c(pt = "ror", lower = "ror_lower", upper = "ror_upper"),
+                 prr  = c(pt = "prr", lower = "prr_lower", upper = "prr_upper"),
+                 ic   = c(pt = "ic",  lower = "ic025",     upper = "ic975"),
+                 ebgm = c(pt = "ebgm", lower = "eb05",     upper = "eb95"))
+  nullv <- if (metric == "ic") 0 else 1
+  is_log <- metric != "ic"
+
+  d <- df[, c("database", "drug", "event", cols), drop = FALSE]
+  names(d) <- c("database", "drug", "event", "pt", "lower", "upper")
+  d <- d[stats::complete.cases(d), , drop = FALSE]
+  if (is_log) d <- d[d$pt > 0 & d$lower > 0 & d$upper > 0, , drop = FALSE]
+  if (nrow(d) == 0) {
+    stop("No complete rows for cross-database forest plot (metric = '", metric, "').",
+         call. = FALSE)
+  }
+
+  d$drug <- factor(d$drug, levels = rev(unique(d$drug)))
+  d$database <- factor(d$database, levels = unique(d$database))
+  db_pal <- c(
+    "FAERS" = "#103F6F",
+    "CVARD" = "#009E73",
+    "JADER" = "#D95F02",
+    "EudraVigilance" = "#7B3294"
+  )
+
+  pd <- ggplot2::position_dodge(width = 0.55)
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = pt, y = drug, colour = database)) +
+    ggplot2::geom_vline(xintercept = nullv, linetype = 2, colour = "grey50") +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = lower, xmax = upper),
+                           width = 0.2, orientation = "y", position = pd) +
+    ggplot2::geom_point(size = 2.5, position = pd) +
+    ggplot2::scale_colour_manual(values = db_pal, na.value = "#444444")
+  if (is_log) p <- p + ggplot2::scale_x_log10()
+  if (length(unique(d$event)) > 1) {
+    p <- p + ggplot2::facet_wrap(~ event, scales = "free_x")
+  }
+  p +
+    ggplot2::labs(
+      x = toupper(metric), y = NULL, colour = "Database",
+      title = title %||% paste("Cross-database comparison:", toupper(metric))
+    ) +
+    ggplot2::theme_bw(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom",
+                   plot.title = ggplot2::element_text(face = "bold"))
+}

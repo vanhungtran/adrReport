@@ -19,7 +19,8 @@
 utils::globalVariables(c(
   ".", "primaryid", "role_cod", "pt", "indi_pt",
   "start_raw", "start_int", "drug", "n_drugs", "report_year",
-  "lower", "upper", "sensitivity", "pct", "onset_bucket", "tto_days"
+  "lower", "upper", "sensitivity", "pct", "onset_bucket", "tto_days",
+  "database"
 ))
 
 .onAttach <- function(libname, pkgname) {

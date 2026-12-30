@@ -28,6 +28,8 @@ generate_report(
   role_codes = "PS",
   download = FALSE,
   run_sensitivity = TRUE,
+  databases = "faers",
+  db_dirs = NULL,
   bilan_root = NULL,
   quiet = TRUE,
   ...
@@ -82,6 +84,13 @@ forwarded to \code{\link{phv_analysis}}.}
 \item{run_sensitivity}{Logical; include sensitivity, calendar-year, and
 time-to-onset sections when supported by the loaded data. Default
 \code{TRUE}.}
+
+\item{databases}{Character vector of databases to include: any subset of
+\code{c("faers", "canada", "jader", "eudravigilance")} or \code{"all"}.
+Default \code{"faers"}.}
+
+\item{db_dirs}{Optional named list of per-database directories or archive
+paths forwarded to \code{\link{phv_analysis}}.}
 
 \item{bilan_root}{Optional path to an ideaB/BILAN analysis repository. When
 provided, manuscript-style figures are regenerated via

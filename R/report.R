@@ -33,6 +33,11 @@
 #'   arguments forwarded to \code{\link{phv_analysis}}.
 #' @param warning_date Optional regulatory warning date (\code{"YYYY-MM-DD"})
 #'   forwarded to \code{\link{phv_analysis}}.
+#' @param databases Character vector of databases to include: any subset of
+#'   \code{c("faers", "canada", "jader", "eudravigilance")} or \code{"all"}.
+#'   Default \code{"faers"}.
+#' @param db_dirs Optional named list of per-database directories or archive
+#'   paths forwarded to \code{\link{phv_analysis}}.
 #' @param role_codes,download Optional data-loading arguments forwarded to
 #'   \code{\link{phv_analysis}}.
 #' @param run_sensitivity Logical; include sensitivity, calendar-year, and
@@ -68,6 +73,7 @@ generate_report <- function(disease, drugs,
                             drug_classes = NULL, reference_drug = NULL,
                             warning_date = NULL, role_codes = "PS",
                             download = FALSE, run_sensitivity = TRUE,
+                            databases = "faers", db_dirs = NULL,
                             bilan_root = NULL,
                             quiet = TRUE, ...) {
   template <- system.file("rmd", "adr_report.Rmd", package = "adrReport")
@@ -106,6 +112,8 @@ generate_report <- function(disease, drugs,
     role_codes = role_codes,
     download = download,
     run_sensitivity = run_sensitivity,
+    databases = databases,
+    db_dirs = db_dirs,
     bilan_root = bilan_root
   )
 

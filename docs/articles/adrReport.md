@@ -210,6 +210,47 @@ runs (other strata, other comparators). Every report from
 states this, along with three other caveats, in its own “Limitations and
 interpretation caveats” section.
 
+### Selecting one, several, or all databases
+
+Use
+[`pv_databases()`](https://vanhungtran.github.io/adrReport/reference/pv_databases.md)
+and
+[`pv_load_databases()`](https://vanhungtran.github.io/adrReport/reference/pv_load_databases.md)
+(or `databases = "all"` in
+[`phv_analysis()`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)
+/
+[`generate_report()`](https://vanhungtran.github.io/adrReport/reference/generate_report.md))
+to run and compare signals across any subset of **FDA FAERS**, **Canada
+Vigilance (CVARD)**, **Japan PMDA JADER**, and **EMA EudraVigilance**:
+
+``` r
+
+pv_databases()
+##                 FDA FAERS  Canada Vigilance (CVARD)          Japan PMDA JADER 
+##                   "faers"                  "canada"                   "jader" 
+## Europe EMA EudraVigilance 
+##          "eudravigilance"
+
+res_all <- phv_analysis(
+  disease = "Gastrointestinal haemorrhage",
+  drugs = c("aspirin", "ibuprofen", "warfarin"),
+  databases = "all",
+  year = 2021
+)
+res_all$cross_database$concordance
+##        drug                        event n_databases n_signaling
+## 1   aspirin gastrointestinal haemorrhage           4           0
+## 2 ibuprofen gastrointestinal haemorrhage           4           0
+## 3  warfarin gastrointestinal haemorrhage           4           3
+##   databases_signaling concordance median_ror
+## 1                None        None         NA
+## 2                None        None         NA
+## 3 FAERS, CVARD, JADER     Partial      25.81
+phv_crossdb_ggplot(res_all$cross_database, metric = "ror")
+```
+
+![](adrReport_files/figure-html/crossdb-live-1.png)
+
 ### Multi-database download and cleaning
 
 `adrReport` supports downloading, cleaning, and harmonizing four major

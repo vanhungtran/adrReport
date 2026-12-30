@@ -35,14 +35,23 @@ suppressPackageStartupMessages({
 # --- UI -------------------------------------------------------------------
 ui <- page_sidebar(
   title = tags$span(
-    tags$strong("FAERS Pharmacovigilance Dashboard"),
-    tags$span("disproportionality signal detection", style = "font-size:0.8em; color:#888;")
+    tags$strong("adrReport Multi-Database Pharmacovigilance Dashboard"),
+    tags$span("FAERS · Canada Vigilance · JADER · EudraVigilance", style = "font-size:0.8em; color:#888;")
   ),
   theme = bs_theme(version = 5, bootswatch = "flatly", primary = "#2c3e50"),
   sidebar = sidebar(
-    width = 340,
+    width = 350,
     accordion(
-      open = c("Analysis", "Options"),
+      open = c("Databases", "Analysis", "Options"),
+      accordion_panel(
+        "Databases",
+        checkboxInput("all_databases", "Select all databases", value = TRUE),
+        checkboxGroupInput(
+          "databases", "Pharmacovigilance registries",
+          choices = pv_databases(),
+          selected = unname(pv_databases())
+        )
+      ),
       accordion_panel(
         "Analysis",
         selectInput("disease", "Disease / adverse event (MedDRA PT)",
@@ -136,6 +145,15 @@ ui <- page_sidebar(
       )
     ),
     nav_panel(
+      "Cross-Database",
+      card(card_header("Cross-database ROR comparison"),
+           plotOutput("crossdb_plot", height = 420)),
+      card(card_header("Cross-database concordance"),
+           DTOutput("crossdb_concordance")),
+      card(card_header("Per-database signals"),
+           DTOutput("crossdb_table"))
+    ),
+    nav_panel(
       "Stratified",
       card(card_header("Stacked bar plots by covariate"),
            plotlyOutput("stacked_plot", height = 420)),
@@ -191,23 +209,32 @@ server <- function(input, output, session) {
     }
   })
 
+  observeEvent(input$all_databases, {
+    if (isTRUE(input$all_databases)) {
+      updateCheckboxGroupInput(session, "databases", selected = unname(pv_databases()))
+    }
+  }, ignoreInit = TRUE)
+
   load_data <- function() {
     if (!is.null(input$csv)) {
       d <- read.csv(input$csv$datapath, stringsAsFactors = FALSE)
       return(d)
     }
     pd <- period()
-    faers_load_data(
+    dbs <- input$databases
+    if (is.null(dbs) || length(dbs) == 0) dbs <- "faers"
+    pv_load_databases(
+      databases = dbs,
+      dirs = list(faers = file.path(tempdir(), "adrReport_data")),
       year = pd$year,
-      quarters = pd$quarters,
-      dir = file.path(tempdir(), "adrReport_data")
+      quarters = pd$quarters
     )
   }
 
-  # pre-load demo data on start (so UI shows numbers immediately)
+  # pre-load multi-database demo data on start (so UI shows numbers immediately)
   observe({
     if (is.null(data_rv())) {
-      demo <- read.csv(.demo_data(), stringsAsFactors = FALSE)
+      demo <- pv_load_databases("all", year = 2021)
       data_rv(demo)
     }
   })
@@ -316,6 +343,36 @@ server <- function(input, output, session) {
   output$forest_ebgm <- renderPlot(forest("ebgm", "Empirical Bayes Geometric Mean (EBGM)"))
   output$forest_ic <- renderPlot(forest("ic", "BCPNN Information Component (IC)"))
 
+  output$crossdb_plot <- renderPlot({
+    a <- analysis()
+    if (is.null(a) || is.null(a$cross_database) || nrow(a$cross_database$signals) == 0) {
+      plot.new()
+      title("Select 2 or more databases to compare across registries")
+      return(invisible(NULL))
+    }
+    tryCatch(
+      phv_crossdb_ggplot(a$cross_database, metric = "ror"),
+      error = function(e) { plot.new(); title(conditionMessage(e)); NULL }
+    )
+  })
+
+  output$crossdb_concordance <- renderDT({
+    a <- analysis()
+    if (is.null(a) || is.null(a$cross_database)) return(NULL)
+    datatable(a$cross_database$concordance, options = list(pageLength = 10))
+  })
+
+  output$crossdb_table <- renderDT({
+    a <- analysis()
+    if (is.null(a) || is.null(a$cross_database)) return(NULL)
+    s <- a$cross_database$signals
+    keep <- intersect(c("database", "drug", "event", "a", "b", "c", "d",
+                        "ror", "ror_lower", "ror_upper", "ror_q", "signal"), names(s))
+    s <- s[, keep, drop = FALSE]
+    s[] <- lapply(s, function(x) if (is.numeric(x)) round(x, 2) else x)
+    datatable(s, options = list(pageLength = 15))
+  })
+
   # stacked bar plot stratified by the selected covariate -------------------
   selected_covariate <- reactive({
     if (is.null(input$stratify) || input$stratify == "None") return(NULL)
@@ -404,6 +461,7 @@ server <- function(input, output, session) {
         year = pd$year, quarters = pd$quarters,
         data = data_rv(), methods = input$methods,
         min_cases = input$min_cases,
+        databases = if (length(input$databases)) input$databases else "all",
         output_dir = tempdir(), quiet = TRUE
       ),
       error = function(e) {

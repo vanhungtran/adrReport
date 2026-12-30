@@ -44,6 +44,12 @@
 #'   contrasts.
 #' @param warning_date Optional regulatory warning date (\code{"YYYY-MM-DD"})
 #'   for pre/post-warning analysis (\code{\link{warning_period_signals}}).
+#' @param databases Character vector of databases to load when \code{data} is
+#'   \code{NULL}: any subset of \code{c("faers", "canada", "jader",
+#'   "eudravigilance")} or \code{"all"}. Default \code{"faers"} preserves
+#'   single-database behavior.
+#' @param db_dirs Optional named list of per-database directories or archive
+#'   paths passed to \code{\link{pv_load_databases}}.
 #' @param role_codes Optional FAERS role codes passed to
 #'   \code{\link{faers_load_data}} (e.g. \code{"PS"} or \code{c("PS", "SS")}).
 #' @param download Logical; passed to \code{\link{faers_load_data}} to
@@ -100,10 +106,19 @@ phv_analysis <- function(disease, drugs,
                          exclude_indication = NULL, event_groups = NULL,
                          drug_classes = NULL, reference_drug = NULL,
                          warning_date = NULL, role_codes = "PS",
-                         download = FALSE, run_sensitivity = FALSE) {
+                         download = FALSE, run_sensitivity = FALSE,
+                         databases = "faers", db_dirs = NULL) {
   if (is.null(data)) {
-    data <- faers_load_data(year, quarters, dir = dir,
-                            role_codes = role_codes, download = download)
+    use_multi <- !identical(tolower(databases), "faers") || !is.null(db_dirs)
+    if (use_multi) {
+      if (is.null(db_dirs)) db_dirs <- list(faers = dir)
+      data <- pv_load_databases(databases = databases, dirs = db_dirs,
+                                year = year, quarters = quarters,
+                                role_codes = role_codes, download = download)
+    } else {
+      data <- faers_load_data(year, quarters, dir = dir,
+                              role_codes = role_codes, download = download)
+    }
   }
   if (is.null(data) || nrow(data) == 0) {
     stop("No data available for analysis.")
@@ -267,6 +282,20 @@ phv_analysis <- function(disease, drugs,
     )
   } else NULL
 
+  cross_database <- if ("source_db" %in% names(data) &&
+                        length(unique(stats::na.omit(data$source_db))) > 1L) {
+    tryCatch(
+      cross_database_signals(
+        data, drugs = drugs_l,
+        events = if (is.null(event_groups)) disease else NULL,
+        event_groups = event_groups,
+        min_cases = min_cases, drug_col = drug_col, event_col = event_col,
+        methods = methods, comparator = bg
+      ),
+      error = function(e) NULL
+    )
+  } else NULL
+
   out <- list(
     data = data,
     disease = disease,
@@ -286,6 +315,10 @@ phv_analysis <- function(disease, drugs,
   if (!is.null(group_signals)) out$group_signals <- group_signals
   if (!is.null(active_comparator)) out$active_comparator <- active_comparator
   if (!is.null(time_to_onset)) out$time_to_onset <- time_to_onset
+  if (!is.null(cross_database)) {
+    out$databases <- unique(stats::na.omit(as.character(data$source_db)))
+    out$cross_database <- cross_database
+  }
   out
 }
 

@@ -26,7 +26,9 @@ phv_analysis(
   warning_date = NULL,
   role_codes = "PS",
   download = FALSE,
-  run_sensitivity = FALSE
+  run_sensitivity = FALSE,
+  databases = "faers",
+  db_dirs = NULL
 )
 }
 \arguments{
@@ -95,6 +97,14 @@ download missing FDA ASCII zips automatically. Default \code{FALSE}.}
 \code{\link{warning_period_signals}} (when \code{warning_date} is set),
 and \code{\link{compute_time_to_onset}} (when date columns are present).
 Default \code{FALSE}.}
+
+\item{databases}{Character vector of databases to load when \code{data} is
+\code{NULL}: any subset of \code{c("faers", "canada", "jader",
+"eudravigilance")} or \code{"all"}. Default \code{"faers"} preserves
+single-database behavior.}
+
+\item{db_dirs}{Optional named list of per-database directories or archive
+paths passed to \code{\link{pv_load_databases}}.}
 }
 \value{
 A list with components:

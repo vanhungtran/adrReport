@@ -150,6 +150,26 @@ strata, other comparators). Every report from `generate_report()` states
 this, along with three other caveats, in its own "Limitations and
 interpretation caveats" section.
 
+## Selecting one, several, or all databases
+
+Use `pv_databases()` and `pv_load_databases()` (or `databases = "all"` in
+`phv_analysis()` / `generate_report()`) to run and compare signals across any
+subset of **FDA FAERS**, **Canada Vigilance (CVARD)**, **Japan PMDA JADER**,
+and **EMA EudraVigilance**:
+
+```{r crossdb-live, fig.width=7, fig.height=4.5}
+pv_databases()
+
+res_all <- phv_analysis(
+  disease = "Gastrointestinal haemorrhage",
+  drugs = c("aspirin", "ibuprofen", "warfarin"),
+  databases = "all",
+  year = 2021
+)
+res_all$cross_database$concordance
+phv_crossdb_ggplot(res_all$cross_database, metric = "ror")
+```
+
 ## Multi-database download and cleaning
 
 `adrReport` supports downloading, cleaning, and harmonizing four major

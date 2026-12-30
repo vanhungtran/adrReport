@@ -75,15 +75,21 @@ reporter type.
 
 ## Data loading & multi-database ETL
 
-Download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD),
-Japan PMDA JADER, and EMA EudraVigilance.
+Select, download, clean, and harmonize FDA FAERS, Canada Vigilance
+(CVARD), Japan PMDA JADER, and EMA EudraVigilance.
 
+- [`pv_databases()`](https://vanhungtran.github.io/adrReport/reference/pv_databases.md)
+  : Available spontaneous-reporting pharmacovigilance databases
+- [`pv_load_databases()`](https://vanhungtran.github.io/adrReport/reference/pv_load_databases.md)
+  : Load and harmonize one, several, or all pharmacovigilance databases
 - [`pv_download_database()`](https://vanhungtran.github.io/adrReport/reference/pv_download_database.md)
   : Download (or print portal instructions for) a pharmacovigilance
   database
 - [`pv_clean_database()`](https://vanhungtran.github.io/adrReport/reference/pv_clean_database.md)
   : Clean and harmonize a pharmacovigilance database into the adrReport
   schema
+- [`cross_database_signals()`](https://vanhungtran.github.io/adrReport/reference/cross_database_signals.md)
+  : Cross-database disproportionality signal detection and concordance
 - [`faers_download_ascii()`](https://vanhungtran.github.io/adrReport/reference/faers_download_ascii.md)
   : Download FDA FAERS ASCII quarterly zip archives
 - [`faers_ascii_urls()`](https://vanhungtran.github.io/adrReport/reference/faers_ascii_urls.md)
@@ -189,6 +195,9 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
   :
 
   Forest plot of a signal metric from `signal_detection`
+
+- [`phv_crossdb_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_crossdb_ggplot.md)
+  : Cross-database signal comparison forest plot
 
 - [`phv_count_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_count_ggplot.md)
   : Bar chart of case counts by drug for the disease of interest

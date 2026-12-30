@@ -200,3 +200,26 @@ test_that("eudravigilance_clean_database parses Level 1 CSVs and deduplicates ac
   expect_equal(unique(clean$severity), "Serious")
   expect_equal(unique(clean$year), 2022L)
 })
+
+test_that("pv_load_databases selects single, subset, or all databases and compares signals", {
+  dbs <- pv_databases()
+  expect_setequal(unname(dbs), c("faers", "canada", "jader", "eudravigilance"))
+
+  d_sub <- pv_load_databases(c("faers", "canada"), year = 2021)
+  expect_setequal(unique(d_sub$source_db), c("FAERS", "CVARD"))
+
+  d_all <- pv_load_databases("all", year = 2021)
+  expect_setequal(unique(d_all$source_db), c("FAERS", "CVARD", "JADER", "EudraVigilance"))
+
+  xdb <- cross_database_signals(d_all, c("aspirin", "warfarin"),
+                                "Gastrointestinal haemorrhage", min_cases = 3)
+  expect_equal(nrow(xdb$concordance), 2)
+  expect_true(all(c("FAERS", "CVARD", "JADER", "EudraVigilance") %in% xdb$signals$database))
+  expect_s3_class(phv_crossdb_ggplot(xdb, "ror"), "ggplot")
+
+  res_all <- phv_analysis("Gastrointestinal haemorrhage", c("aspirin", "warfarin"),
+                          databases = "all", year = 2021)
+  expect_setequal(res_all$databases, c("FAERS", "CVARD", "JADER", "EudraVigilance"))
+  expect_true(!is.null(res_all$cross_database))
+  expect_equal(nrow(res_all$cross_database$concordance), 2)
+})

@@ -31,7 +31,9 @@ phv_analysis(
   warning_date = NULL,
   role_codes = "PS",
   download = FALSE,
-  run_sensitivity = FALSE
+  run_sensitivity = FALSE,
+  databases = "faers",
+  db_dirs = NULL
 )
 ```
 
@@ -149,6 +151,18 @@ phv_analysis(
   (when `warning_date` is set), and
   [`compute_time_to_onset`](https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.md)
   (when date columns are present). Default `FALSE`.
+
+- databases:
+
+  Character vector of databases to load when `data` is `NULL`: any
+  subset of `c("faers", "canada", "jader", "eudravigilance")` or
+  `"all"`. Default `"faers"` preserves single-database behavior.
+
+- db_dirs:
+
+  Optional named list of per-database directories or archive paths
+  passed to
+  [`pv_load_databases`](https://vanhungtran.github.io/adrReport/reference/pv_load_databases.md).
 
 ## Value
 

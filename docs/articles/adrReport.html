@@ -253,12 +253,46 @@ this, along with three other caveats, in its own “Limitations and
 interpretation caveats” section.</p>
 </div>
 <div class="section level3">
+<h3 id="selecting-one-several-or-all-databases">Selecting one, several, or all databases<a class="anchor" aria-label="anchor" href="#selecting-one-several-or-all-databases"></a>
+</h3>
+<p>Use <code><a href="../reference/pv_databases.html">pv_databases()</a></code> and <code><a href="../reference/pv_load_databases.html">pv_load_databases()</a></code>
+(or <code>databases = "all"</code> in <code><a href="../reference/phv_analysis.html">phv_analysis()</a></code> /
+<code><a href="../reference/generate_report.html">generate_report()</a></code>) to run and compare signals across any
+subset of <strong>FDA FAERS</strong>, <strong>Canada Vigilance
+(CVARD)</strong>, <strong>Japan PMDA JADER</strong>, and <strong>EMA
+EudraVigilance</strong>:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pv_databases.html">pv_databases</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">##                 FDA FAERS  Canada Vigilance (CVARD)          Japan PMDA JADER </span></span>
+<span><span class="co">##                   "faers"                  "canada"                   "jader" </span></span>
+<span><span class="co">## Europe EMA EudraVigilance </span></span>
+<span><span class="co">##          "eudravigilance"</span></span>
+<span></span>
+<span><span class="va">res_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/phv_analysis.html">phv_analysis</a></span><span class="op">(</span></span>
+<span>  disease <span class="op">=</span> <span class="st">"Gastrointestinal haemorrhage"</span>,</span>
+<span>  drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span>, <span class="st">"warfarin"</span><span class="op">)</span>,</span>
+<span>  databases <span class="op">=</span> <span class="st">"all"</span>,</span>
+<span>  year <span class="op">=</span> <span class="fl">2021</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">res_all</span><span class="op">$</span><span class="va">cross_database</span><span class="op">$</span><span class="va">concordance</span></span>
+<span><span class="co">##        drug                        event n_databases n_signaling</span></span>
+<span><span class="co">## 1   aspirin gastrointestinal haemorrhage           4           0</span></span>
+<span><span class="co">## 2 ibuprofen gastrointestinal haemorrhage           4           0</span></span>
+<span><span class="co">## 3  warfarin gastrointestinal haemorrhage           4           3</span></span>
+<span><span class="co">##   databases_signaling concordance median_ror</span></span>
+<span><span class="co">## 1                None        None         NA</span></span>
+<span><span class="co">## 2                None        None         NA</span></span>
+<span><span class="co">## 3 FAERS, CVARD, JADER     Partial      25.81</span></span>
+<span><span class="fu"><a href="../reference/phv_crossdb_ggplot.html">phv_crossdb_ggplot</a></span><span class="op">(</span><span class="va">res_all</span><span class="op">$</span><span class="va">cross_database</span>, metric <span class="op">=</span> <span class="st">"ror"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/crossdb-live-1.png" class="r-plt" alt="" width="672"></p>
+</div>
+<div class="section level3">
 <h3 id="multi-database-download-and-cleaning">Multi-database download and cleaning<a class="anchor" aria-label="anchor" href="#multi-database-download-and-cleaning"></a>
 </h3>
 <p><code>adrReport</code> supports downloading, cleaning, and
 harmonizing four major spontaneous-reporting databases into the same
 case-level schema:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># FDA FAERS: download quarterly ASCII zips, remove FDA deleted cases,</span></span>
 <span><span class="co"># deduplicate across quarters, and write Parquet tables</span></span>
 <span><span class="fu"><a href="../reference/pv_download_database.html">pv_download_database</a></span><span class="op">(</span><span class="st">"faers"</span>, dir <span class="op">=</span> <span class="st">"./faers_raw"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
@@ -287,7 +321,7 @@ screens curated clinical event domains,
 severity/outcome/indication/role definitions, and
 <code><a href="../reference/calendar_year_signals.html">calendar_year_signals()</a></code> /
 <code><a href="../reference/warning_period_signals.html">warning_period_signals()</a></code> track reporting over time:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sens</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/phv_sensitivity_analysis.html">phv_sensitivity_analysis</a></span><span class="op">(</span></span>
 <span>  <span class="va">d</span>,</span>
 <span>  drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"upadacitinib"</span>, <span class="st">"abrocitinib"</span><span class="op">)</span>,</span>
@@ -309,7 +343,7 @@ severity/outcome/indication/role definitions, and
 <div class="section level2">
 <h2 id="report-generation">Report generation<a class="anchor" aria-label="anchor" href="#report-generation"></a>
 </h2>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
 <span>  disease <span class="op">=</span> <span class="st">"Atopic dermatitis"</span>,</span>
 <span>  drugs   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"tralokinumab"</span><span class="op">)</span>,</span>
@@ -321,13 +355,13 @@ severity/outcome/indication/role definitions, and
 <h2 id="dashboard">Dashboard<a class="anchor" aria-label="anchor" href="#dashboard"></a>
 </h2>
 <p>Launch the interactive dashboard with:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="session-info">Session info<a class="anchor" aria-label="anchor" href="#session-info"></a>
 </h2>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">## R version 4.6.1 (2026-06-24 ucrt)</span></span>
 <span><span class="co">## Platform: x86_64-w64-mingw32/x64</span></span>

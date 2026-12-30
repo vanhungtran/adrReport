@@ -1,6 +1,6 @@
 ---
 title: "Pharmacovigilance Signal Detection Report"
-subtitle: "FAERS disproportionality analysis"
+subtitle: "Multi-database spontaneous-report disproportionality analysis"
 author: "`r params$author`"
 date: "`r params$generated_at`"
 output:
@@ -33,6 +33,8 @@ params:
   role_codes: "PS"
   download: FALSE
   run_sensitivity: TRUE
+  databases: "faers"
+  db_dirs: NULL
   bilan_root: NULL
 ---
 
@@ -76,6 +78,7 @@ fmt_comparator <- function(cmp) {
 
 | Setting | Value |
 |:--------|:------|
+| Databases | `r paste(params$databases, collapse = ", ")` |
 | Disease / adverse event | `r params$disease` |
 | Drugs screened | `r paste(params$drugs, collapse = ", ")` |
 | Comparator background | `r fmt_comparator(params$comparator)` |
@@ -156,8 +159,24 @@ res <- phv_analysis(
   warning_date = params$warning_date,
   role_codes = params$role_codes,
   download = params$download,
-  run_sensitivity = isTRUE(params$run_sensitivity)
+  run_sensitivity = isTRUE(params$run_sensitivity),
+  databases = params$databases,
+  db_dirs = params$db_dirs
 )
+```
+
+```{r db-breakdown}
+if ("source_db" %in% names(res$data) && length(unique(stats::na.omit(res$data$source_db))) > 1L) {
+  db_tab <- as.data.frame(table(Database = res$data$source_db), stringsAsFactors = FALSE)
+  names(db_tab)[2] <- "Rows"
+  if ("primaryid" %in% names(res$data)) {
+    db_tab$Unique_cases <- vapply(db_tab$Database, function(db) {
+      length(unique(res$data$primaryid[res$data$source_db == db]))
+    }, integer(1))
+  }
+  knitr::kable(db_tab, format = "html", align = "c",
+               caption = "Loaded reports by pharmacovigilance database.")
+}
 ```
 
 * Total case reports analysed: **`r res$n_cases_total`**
@@ -436,7 +455,27 @@ if ("ic" %in% names(sig) && sum(!is.na(sig$ic)) > 0) {
 }
 ```
 
-### 4.2 Clinical event group (safety domain) signals
+### 4.2 Cross-database comparison
+
+```{r cross-database, fig.height=5.2, fig.cap="Cross-database ROR comparison across selected registries"}
+if (!is.null(res$cross_database) && nrow(res$cross_database$signals) > 0) {
+  tryCatch(
+    print(phv_crossdb_ggplot(res$cross_database, metric = "ror")),
+    error = function(e) cat("Cross-database plot unavailable: ", conditionMessage(e), "\n")
+  )
+  knitr::kable(res$cross_database$concordance, digits = 2, format = "html", align = "c",
+               caption = "Cross-database signal concordance summary.")
+  xcols <- intersect(c("database", "drug", "event", "a", "b", "c", "d",
+                       "ror", "ror_lower", "ror_upper", "ror_q", "signal"),
+                     names(res$cross_database$signals))
+  knitr::kable(res$cross_database$signals[, xcols], digits = 2, format = "html", align = "c",
+               caption = "Per-database disproportionality estimates.")
+} else {
+  cat("Single database analyzed; select multiple databases or `databases = 'all'` for cross-database comparison.\n")
+}
+```
+
+### 4.3 Clinical event group (safety domain) signals
 
 ```{r group-signals}
 if (!is.null(res$group_signals) && nrow(res$group_signals) > 0) {

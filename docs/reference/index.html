@@ -227,7 +227,7 @@
       </dl></div><div class="section level2">
       <h2 id="data-loading-multi-database-etl">Data loading &amp; multi-database ETL<a class="anchor" aria-label="anchor" href="#data-loading-multi-database-etl"></a></h2>
 
-      <div class="section-desc"><p>Download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance.</p></div>
+      <div class="section-desc"><p>Select, download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -235,6 +235,20 @@
 
 
       <dl><dt>
+
+          <code><a href="pv_databases.html">pv_databases()</a></code>
+
+        </dt>
+        <dd>Available spontaneous-reporting pharmacovigilance databases</dd>
+
+        <dt>
+
+          <code><a href="pv_load_databases.html">pv_load_databases()</a></code>
+
+        </dt>
+        <dd>Load and harmonize one, several, or all pharmacovigilance databases</dd>
+
+        <dt>
 
           <code><a href="pv_download_database.html">pv_download_database()</a></code>
 
@@ -247,6 +261,13 @@
 
         </dt>
         <dd>Clean and harmonize a pharmacovigilance database into the adrReport schema</dd>
+
+        <dt>
+
+          <code><a href="cross_database_signals.html">cross_database_signals()</a></code>
+
+        </dt>
+        <dd>Cross-database disproportionality signal detection and concordance</dd>
 
         <dt>
 
@@ -563,6 +584,13 @@
 
         </dt>
         <dd>Forest plot of a signal metric from <code>signal_detection</code></dd>
+
+        <dt>
+
+          <code><a href="phv_crossdb_ggplot.html">phv_crossdb_ggplot()</a></code>
+
+        </dt>
+        <dd>Cross-database signal comparison forest plot</dd>
 
         <dt>
 

@@ -59,10 +59,13 @@ reference:
   - stratified_signal
 
 - title: Data loading & multi-database ETL
-  desc: Download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance.
+  desc: Select, download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance.
   contents:
+  - pv_databases
+  - pv_load_databases
   - pv_download_database
   - pv_clean_database
+  - cross_database_signals
   - faers_download_ascii
   - faers_ascii_urls
   - faers_clean_database
@@ -117,6 +120,7 @@ reference:
 - title: Plotting
   contents:
   - phv_report_ggplot
+  - phv_crossdb_ggplot
   - phv_count_ggplot
   - phv_sensitivity_ggplot
   - phv_calendar_ggplot

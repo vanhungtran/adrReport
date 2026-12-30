@@ -32,6 +32,8 @@ generate_report(
   role_codes = "PS",
   download = FALSE,
   run_sensitivity = TRUE,
+  databases = "faers",
+  db_dirs = NULL,
   bilan_root = NULL,
   quiet = TRUE,
   ...
@@ -127,6 +129,18 @@ generate_report(
 
   Logical; include sensitivity, calendar-year, and time-to-onset
   sections when supported by the loaded data. Default `TRUE`.
+
+- databases:
+
+  Character vector of databases to include: any subset of
+  `c("faers", "canada", "jader", "eudravigilance")` or `"all"`. Default
+  `"faers"`.
+
+- db_dirs:
+
+  Optional named list of per-database directories or archive paths
+  forwarded to
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
 
 - bilan_root:
 
