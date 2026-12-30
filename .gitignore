@@ -9,6 +9,8 @@ manuscript/
 reports/
 example_report.html
 docs/llms.txt
+docs/extra.css
+docs/extra.js
 .github/workflows/pkgdown.yaml
 
 # Keep R package source, styling, and pkgdown build config local only;
