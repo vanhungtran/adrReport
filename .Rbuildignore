@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^data-raw$
+^README\.html$
+^example_report\.html$
+^\.git$
+^docs$
+^pkgdown$
+^_pkgdown\.yml$
+^\.github$
+^manuscript$

@@ -1,0 +1,163 @@
+# Generate an automatic pharmacovigilance report
+
+Renders a parameterised HTML report for a given disease and set of drugs
+using the bundled R Markdown template. The report contains a summary of
+the data, per-drug case counts, a signal detection table (ROR / PRR /
+BCPNN / EBGM) and forest plots.
+
+## Usage
+
+``` r
+generate_report(
+  disease,
+  drugs,
+  year = 2021,
+  quarters = NULL,
+  data = NULL,
+  dir = tempdir(),
+  output_file = NULL,
+  output_dir = ".",
+  methods = c("ROR", "PRR", "BCPNN", "EBGM"),
+  min_cases = 3,
+  author = "faersReport",
+  drug_dictionary = NULL,
+  comparator = NULL,
+  indication_terms = NULL,
+  expanded_indication = NULL,
+  exclude_indication = NULL,
+  event_groups = NULL,
+  drug_classes = NULL,
+  reference_drug = NULL,
+  warning_date = NULL,
+  role_codes = "PS",
+  download = FALSE,
+  run_sensitivity = TRUE,
+  bilan_root = NULL,
+  quiet = TRUE,
+  ...
+)
+```
+
+## Arguments
+
+- disease:
+
+  Character; adverse event / MedDRA preferred term of interest.
+
+- drugs:
+
+  Character vector of drugs to screen.
+
+- year, quarters:
+
+  Period of interest (see
+  [`faers_load_data`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)).
+
+- data:
+
+  Optional pre-loaded case-level data.frame; if given, `year` and
+  `quarters` are ignored.
+
+- dir:
+
+  Directory with FAERS files / download location.
+
+- output_file:
+
+  Output file name (without path). If `NULL`, a timestamped name is
+  generated.
+
+- output_dir:
+
+  Directory for the output HTML. Defaults to the current working
+  directory.
+
+- methods:
+
+  Signal detection methods.
+
+- min_cases:
+
+  Minimum count for reporting a pair.
+
+- author:
+
+  Author name shown in the report.
+
+- drug_dictionary:
+
+  Optional drug-name dictionary passed to
+  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md)
+  (see
+  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)).
+
+- comparator:
+
+  Optional comparator/background passed to
+  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md)
+  (see its documentation for the accepted `NULL`/character/logical
+  forms).
+
+- indication_terms, expanded_indication, exclude_indication:
+
+  Optional indication restriction arguments forwarded to
+  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+
+- event_groups:
+
+  Optional clinical event group dictionary forwarded to
+  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+
+- drug_classes, reference_drug:
+
+  Optional active-comparator class/reference arguments forwarded to
+  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+
+- warning_date:
+
+  Optional regulatory warning date (`"YYYY-MM-DD"`) forwarded to
+  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+
+- role_codes, download:
+
+  Optional data-loading arguments forwarded to
+  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+
+- run_sensitivity:
+
+  Logical; include sensitivity, calendar-year, and time-to-onset
+  sections when supported by the loaded data. Default `TRUE`.
+
+- bilan_root:
+
+  Optional path to an ideaB/BILAN analysis repository. When provided,
+  manuscript-style figures are regenerated via
+  [`generate_bilan_figures`](https://vanhungtran.github.io/faersReport/reference/generate_bilan_figures.md)
+  and embedded in the HTML report.
+
+- quiet:
+
+  Suppress console output from
+  [`rmarkdown::render`](https://pkgs.rstudio.com/rmarkdown/reference/render.html).
+
+- ...:
+
+  Extra arguments passed to
+  [`rmarkdown::render`](https://pkgs.rstudio.com/rmarkdown/reference/render.html).
+
+## Value
+
+The path to the rendered HTML report (invisibly).
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+generate_report(
+  disease = "Gastrointestinal haemorrhage",
+  drugs = c("aspirin", "ibuprofen"),
+  year = 2021, quarter = "q1",
+  output_dir = "reports"
+)
+} # }
+```

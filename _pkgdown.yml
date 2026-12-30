@@ -1,0 +1,148 @@
+destination: docs
+url: https://vanhungtran.github.io/faersReport/
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+home:
+  title: faersReport
+  description: >
+    Automated pharmacovigilance reports and dashboard for FDA FAERS -
+    disproportionality signal detection (ROR/PRR/BCPNN/EBGM), covariate
+    stratification, active comparators, and drug-name dictionary matching.
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+reference:
+- title: Package overview
+  contents:
+  - faersReport-package
+
+- title: Report generation & dashboard
+  desc: The main entry points - render an HTML report or launch the Shiny app.
+  contents:
+  - generate_report
+  - run_dashboard
+
+- title: Analysis
+  desc: High-level orchestration combining data loading, matching, and signal detection.
+  contents:
+  - phv_analysis
+  - faers_phv_signal_report
+
+- title: Signal detection
+  desc: Disproportionality methods (ROR, PRR, BCPNN, EBGM), clinical event groups, active comparators, sensitivity, temporal, and time-to-onset analyses.
+  contents:
+  - signal_detection
+  - signal_detection_groups
+  - active_comparator_signals
+  - phv_sensitivity_analysis
+  - calendar_year_signals
+  - warning_period_signals
+  - compute_time_to_onset
+  - contingency_table
+  - ror_signal
+  - prr_signal
+  - bcpnn_signal
+  - ebgm_signal
+  - expected_count
+
+- title: Stratification by covariates
+  desc: Break signals down by sex, age group, severity, outcome, region, or reporter type.
+  contents:
+  - faers_covariates
+  - phv_stratified_counts
+  - stratified_signal
+
+- title: Data loading & multi-database ETL
+  desc: Download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance.
+  contents:
+  - pv_download_database
+  - pv_clean_database
+  - faers_download_ascii
+  - faers_ascii_urls
+  - faers_clean_database
+  - faers_load_data
+  - load_faers_ascii
+  - load_faers_parquet
+  - faers_available_local
+  - faers_derive_covariates
+  - canada_download
+  - canada_clean_database
+  - jader_download_instructions
+  - jader_clean_database
+  - eudravigilance_download_instructions
+  - eudravigilance_clean_database
+  - flag_indications
+  - read_event_dictionary
+  - flag_event_groups
+  - exclude_multi_target_cases
+
+- title: Drug names & catalog
+  desc: Canonicalize messy drug names and browse the curated therapeutic-category catalog.
+  contents:
+  - match_drug_names
+  - drug_dictionary_template
+  - drug_catalog
+  - drug_categories
+
+- title: Reference data
+  contents:
+  - standard_meddra_terms
+
+- title: BILAN manuscript figures
+  desc: Regenerate AD manuscript figures/tables from an ideaB results pack.
+  contents:
+  - generate_bilan_figures
+  - bilan_paths
+  - bilan_config
+  - bilan_figure_keys
+  - bilan_fig_flow
+  - bilan_fig_atlas
+  - bilan_fig_comparator
+  - bilan_fig_comparator_drugs
+  - bilan_fig_comparator_forest
+  - bilan_fig_baseline
+  - bilan_fig_combined_context
+  - bilan_fig_bubble_combined
+  - bilan_fig_classbg
+  - bilan_fig_primary_summary
+  - bilan_fig_route
+  - bilan_table_drug_level
+
+- title: Plotting
+  contents:
+  - phv_report_ggplot
+  - phv_count_ggplot
+  - phv_sensitivity_ggplot
+  - phv_calendar_ggplot
+  - phv_tto_ggplot
+  - phv_stacked_ggplot
+  - phv_route_ggplot
+  - phv_route_counts
+  - faers_route_bucket
+  - faers_route_buckets
+  - phv_resolve_drugs
+  - phv_flow_ggplot
+  - phv_case_flow
+  - phv_baseline_gglist
+  - phv_composition_ggplot
+  - phv_cumulative_ggplot
+  - phv_bubble_ggplot
+  - phv_event_mix_ggplot
+  - phv_ror_heatmap_ggplot
+  - phv_stratum_forest_ggplot
+  - phv_top_events
+
+- title: Utilities
+  contents:
+  - "%>%"
+
+articles:
+- title: Get started
+  contents:
+  - faersReport

@@ -1,0 +1,55 @@
+Package: faersReport
+Type: Package
+Title: Automated Pharmacovigilance Reports and Dashboard for FAERS
+Version: 0.2.0
+Authors@R: person("Van Hung", "Huynh-Tran", email = "tranhungydhcm@gmail.com",
+    role = c("aut", "cre"))
+Description: An end-to-end wrapper around the Bioconductor 'faers' package
+    (WangLabCSU/faers) that adds an interactive Shiny dashboard and
+    parameterised report generation. Given analysis options (year/quarter),
+    a disease (MedDRA preferred term or FAERS reaction term) and a set of
+    drugs, the package downloads or loads FAERS data, runs disproportionality
+    signal detection (ROR, PRR, chi-square, BCPNN, EBGM) and renders an
+    automatic HTML report. Includes a self-contained fallback that parses raw
+    FDA FAERS ASCII quarterly files and a bundled demo dataset so it works
+    even when the Bioconductor 'faers' package is not installed.
+License: MIT + file LICENSE
+URL: https://vanhungtran.github.io/faersReport, https://github.com/vanhungtran/faersReport
+BugReports: https://github.com/vanhungtran/faersReport/issues
+Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
+Imports:
+    stats,
+    utils,
+    grDevices,
+    graphics,
+    ggplot2,
+    dplyr,
+    tidyr,
+    stringr,
+    rlang,
+    magrittr,
+    data.table,
+    shiny,
+    rmarkdown,
+    DT,
+    plotly,
+    bslib,
+    patchwork,
+    scales,
+    grid
+Suggests:
+    BiocManager,
+    faers,
+    knitr,
+    kableExtra,
+    testthat (>= 3.0.0),
+    pkgdown,
+    arrow,
+    yaml,
+    igraph,
+    ggraph
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

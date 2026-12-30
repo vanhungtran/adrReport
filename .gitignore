@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+*.tar.gz
+.claude/
+manuscript/
+reports/
+example_report.html
+docs/llms.txt
+.github/workflows/pkgdown.yaml
