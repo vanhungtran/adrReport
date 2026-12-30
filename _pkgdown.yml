@@ -62,6 +62,7 @@ reference:
   desc: Select, download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance.
   contents:
   - pv_databases
+  - pv_detect_dirs
   - pv_load_databases
   - pv_download_database
   - pv_clean_database

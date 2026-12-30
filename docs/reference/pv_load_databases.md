@@ -3,10 +3,12 @@
 Loads any subset of `c("faers", "canada", "jader", "eudravigilance")`
 (or `"all"`) and harmonizes them into one case-level `data.frame` with a
 `source_db` column (`"FAERS"`, `"CVARD"`, `"JADER"`,
-`"EudraVigilance"`). When local raw data for a requested database is
-provided via `dirs`, it is cleaned and loaded via the corresponding
-database cleaner; otherwise a labeled multi-database demo slice is
-returned so cross-database workflows run out of the box.
+`"EudraVigilance"`). When `dirs` is `NULL` (or a single root directory
+path), local raw or cleaned database files are discovered automatically
+via
+[`pv_detect_dirs`](https://vanhungtran.github.io/adrReport/reference/pv_detect_dirs.md);
+any database without local files falls back to a labeled multi-database
+demo slice so cross-database workflows run out of the box.
 
 ## Usage
 
@@ -32,7 +34,10 @@ pv_load_databases(
 
 - dirs:
 
-  Optional named list mapping database keys (`faers`, `canada`, `jader`,
+  Optional: `NULL` (auto-detect via
+  [`pv_detect_dirs`](https://vanhungtran.github.io/adrReport/reference/pv_detect_dirs.md)
+  under `"."`), a single root directory path to scan automatically, or a
+  named list mapping database keys (`faers`, `canada`, `jader`,
   `eudravigilance`) to local directories or archive paths.
 
 - year, quarters:

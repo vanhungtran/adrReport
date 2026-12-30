@@ -938,20 +938,167 @@ pv_databases <- function() {
   out
 }
 
+#' Automatically detect local database directories or archives
+#'
+#' Scans \code{root} (and optional \code{options("adrReport.data_dir")} or
+#' environment variable \code{ADRREPORT_DATA_DIR}) to locate raw or pre-cleaned
+#' data for FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA
+#' EudraVigilance without manually specifying \code{db_dirs}.
+#'
+#' Detection rules (checked in order per database):
+#' \itemize{
+#'   \item \code{faers}: directory containing \code{faers_demo_dedup.parquet}
+#'         or \code{faers_demo.parquet} (with \code{faers_drug.parquet}), or
+#'         \code{faers_ascii_YYYYqN.zip} files.
+#'   \item \code{canada}: \code{extract_extrait.zip}, \code{cvard_clean.parquet},
+#'         or a directory containing \code{reports.txt} and
+#'         \code{report_drug.txt}.
+#'   \item \code{jader}: \code{jader_clean.parquet}, a directory containing
+#'         \code{demo*.csv} and \code{drug*.csv}, or a \code{*jader*.zip}
+#'         archive.
+#'   \item \code{eudravigilance}: \code{ev_clean.parquet} or a directory
+#'         containing EudraVigilance \code{*_gateway*.csv} files (or CSVs under
+#'         a folder named \code{eudravigilance*} / \code{ev*}).
+#' }
+#'
+#' @param root Character vector of root directory path(s) to scan (defaults to
+#'   \code{"."}). Also checks \code{getOption("adrReport.data_dir")} and
+#'   \code{Sys.getenv("ADRREPORT_DATA_DIR")} when non-empty.
+#' @param databases Character vector of database keys or \code{"all"}.
+#'
+#' @return A named list mapping each requested database key to the detected
+#'   directory/file path, or \code{NULL} when not found locally.
+#' @export
+#'
+#' @examples
+#' pv_detect_dirs(".")
+pv_detect_dirs <- function(root = ".", databases = "all") {
+  valid <- unname(pv_databases())
+  dbs <- tolower(trimws(as.character(databases)))
+  if (length(dbs) == 0 || any(dbs == "all")) {
+    dbs <- valid
+  } else {
+    dbs <- intersect(unique(dbs), valid)
+  }
+
+  opt_dir <- getOption("adrReport.data_dir", default = NULL)
+  env_dir <- Sys.getenv("ADRREPORT_DATA_DIR", unset = "")
+  roots <- unique(c(
+    as.character(root),
+    if (!is.null(opt_dir) && nzchar(opt_dir)) as.character(opt_dir) else character(0),
+    if (nzchar(env_dir)) env_dir else character(0)
+  ))
+  roots <- roots[!is.na(roots) & nzchar(roots) & dir.exists(roots)]
+
+  # Gather candidate directories up to depth 2 under each root
+  cand_dirs <- character(0)
+  for (r in roots) {
+    r_norm <- normalizePath(r, winslash = "/", mustWork = FALSE)
+    sub1 <- list.dirs(r_norm, full.names = TRUE, recursive = FALSE)
+    # skip hidden/git/docs/man/tests/R folders when scanning a repo root
+    skip_pat <- "/(\\.git|\\.claude|docs|man|R|tests|vignettes|inst|node_modules)$"
+    sub1 <- sub1[!grepl(skip_pat, sub1, ignore.case = TRUE)]
+    sub2 <- unlist(lapply(sub1, list.dirs, full.names = TRUE, recursive = FALSE),
+                   use.names = FALSE)
+    sub2 <- sub2[!grepl(skip_pat, sub2, ignore.case = TRUE)]
+    cand_dirs <- c(cand_dirs, r_norm, sub1, sub2)
+  }
+  cand_dirs <- unique(cand_dirs[dir.exists(cand_dirs)])
+
+  detect_faers <- function() {
+    # Prefer cleaned Parquet directory first, then ASCII zips
+    for (d in cand_dirs) {
+      has_pq <- (file.exists(file.path(d, "faers_demo_dedup.parquet")) ||
+                 file.exists(file.path(d, "faers_demo.parquet"))) &&
+                file.exists(file.path(d, "faers_drug.parquet")) &&
+                file.exists(file.path(d, "faers_reac.parquet"))
+      if (has_pq) return(d)
+    }
+    for (d in cand_dirs) {
+      zips <- list.files(d, pattern = "^faers_ascii_[0-9]{4}q[1-4]\\.zip$",
+                         ignore.case = TRUE)
+      if (length(zips) > 0) return(d)
+    }
+    NULL
+  }
+
+  detect_canada <- function() {
+    for (d in cand_dirs) {
+      pq <- file.path(d, "cvard_clean.parquet")
+      if (file.exists(pq)) return(pq)
+      z <- file.path(d, "extract_extrait.zip")
+      if (file.exists(z)) return(z)
+      if (file.exists(file.path(d, "reports.txt")) &&
+          file.exists(file.path(d, "report_drug.txt"))) return(d)
+    }
+    NULL
+  }
+
+  detect_jader <- function() {
+    for (d in cand_dirs) {
+      pq <- file.path(d, "jader_clean.parquet")
+      if (file.exists(pq)) return(pq)
+      csvs <- list.files(d, pattern = "\\.csv$", ignore.case = TRUE)
+      if (any(grepl("^demo", csvs, ignore.case = TRUE)) &&
+          any(grepl("^drug", csvs, ignore.case = TRUE)) &&
+          any(grepl("^reac", csvs, ignore.case = TRUE))) return(d)
+      zips <- list.files(d, pattern = "jader.*\\.zip$", full.names = TRUE,
+                         ignore.case = TRUE)
+      if (length(zips) > 0) return(zips[1])
+    }
+    NULL
+  }
+
+  detect_ev <- function() {
+    for (d in cand_dirs) {
+      pq <- file.path(d, "ev_clean.parquet")
+      if (file.exists(pq)) return(pq)
+    }
+    # Check explicitly named EudraVigilance / EV directories first
+    ev_named <- cand_dirs[grepl("eudra|^ev($|_)", basename(cand_dirs), ignore.case = TRUE)]
+    for (d in ev_named) {
+      csvs <- list.files(d, pattern = "\\.csv$", recursive = TRUE, ignore.case = TRUE)
+      if (length(csvs) > 0) return(d)
+    }
+    # Fallback: any directory directly containing *_gatewayYYYY.csv
+    for (d in cand_dirs) {
+      gw <- list.files(d, pattern = "_gateway[0-9]{4}\\.csv$",
+                       recursive = FALSE, ignore.case = TRUE)
+      if (length(gw) > 0) return(d)
+    }
+    NULL
+  }
+
+  out <- stats::setNames(vector("list", length(dbs)), dbs)
+  for (db in dbs) {
+    out[[db]] <- switch(
+      db,
+      faers = detect_faers(),
+      canada = detect_canada(),
+      jader = detect_jader(),
+      eudravigilance = detect_ev()
+    )
+  }
+  out
+}
+
 #' Load and harmonize one, several, or all pharmacovigilance databases
 #'
 #' Loads any subset of \code{c("faers", "canada", "jader", "eudravigilance")}
 #' (or \code{"all"}) and harmonizes them into one case-level
 #' \code{data.frame} with a \code{source_db} column (\code{"FAERS"},
-#' \code{"CVARD"}, \code{"JADER"}, \code{"EudraVigilance"}). When local raw
-#' data for a requested database is provided via \code{dirs}, it is cleaned
-#' and loaded via the corresponding database cleaner; otherwise a labeled
-#' multi-database demo slice is returned so cross-database workflows run out
+#' \code{"CVARD"}, \code{"JADER"}, \code{"EudraVigilance"}). When \code{dirs}
+#' is \code{NULL} (or a single root directory path), local raw or cleaned
+#' database files are discovered automatically via
+#' \code{\link{pv_detect_dirs}}; any database without local files falls back
+#' to a labeled multi-database demo slice so cross-database workflows run out
 #' of the box.
 #'
 #' @param databases Character vector of database keys (any subset of
 #'   \code{\link{pv_databases}}) or \code{"all"}.
-#' @param dirs Optional named list mapping database keys
+#' @param dirs Optional: \code{NULL} (auto-detect via
+#'   \code{\link{pv_detect_dirs}} under \code{"."}), a single root directory
+#'   path to scan automatically, or a named list mapping database keys
 #'   (\code{faers}, \code{canada}, \code{jader}, \code{eudravigilance}) to
 #'   local directories or archive paths.
 #' @param year,quarters Period passed to \code{\link{faers_load_data}} (and
@@ -990,8 +1137,30 @@ pv_load_databases <- function(databases = "all", dirs = NULL,
     dbs <- unique(dbs)
   }
 
+  # Auto-detect directories when dirs is NULL or a single root folder path
+  if (is.null(dirs)) {
+    dirs <- pv_detect_dirs(".", databases = dbs)
+  } else if (is.character(dirs) && length(dirs) == 1L) {
+    dirs <- pv_detect_dirs(dirs, databases = dbs)
+  } else if (is.list(dirs)) {
+    detected <- pv_detect_dirs(".", databases = dbs)
+    for (k in dbs) {
+      if (is.null(dirs[[k]]) && !is.null(detected[[k]])) {
+        dirs[[k]] <- detected[[k]]
+      }
+    }
+  }
+
   get_dir <- function(key) {
     if (is.list(dirs) && !is.null(dirs[[key]])) dirs[[key]] else NULL
+  }
+
+  read_clean_pq <- function(p) {
+    if (!is.null(p) && !dir.exists(p) && grepl("\\.parquet$", p, ignore.case = TRUE) &&
+        file.exists(p) && requireNamespace("arrow", quietly = TRUE)) {
+      return(as.data.frame(arrow::read_parquet(p)))
+    }
+    NULL
   }
 
   parts <- lapply(dbs, function(db) {
@@ -1007,6 +1176,8 @@ pv_load_databases <- function(databases = "all", dirs = NULL,
       return(d)
     }
     if (db == "canada") {
+      pq_df <- read_clean_pq(p)
+      if (!is.null(pq_df)) return(pq_df)
       if (!is.null(p) && (file.exists(p) || dir.exists(p))) {
         z <- if (dir.exists(p)) file.path(p, "extract_extrait.zip") else p
         if (isTRUE(download) && dir.exists(p) && !file.exists(z)) {
@@ -1021,6 +1192,8 @@ pv_load_databases <- function(databases = "all", dirs = NULL,
       return(.demo_slice_for_db("canada", year = year, quarters = quarters))
     }
     if (db == "jader") {
+      pq_df <- read_clean_pq(p)
+      if (!is.null(pq_df)) return(pq_df)
       if (!is.null(p) && (file.exists(p) || dir.exists(p))) {
         has_jd <- (!dir.exists(p) && grepl("\\.zip$", p, ignore.case = TRUE)) ||
           (dir.exists(p) && length(list.files(p, pattern = "^demo.*\\.csv$",
@@ -1031,6 +1204,8 @@ pv_load_databases <- function(databases = "all", dirs = NULL,
       return(.demo_slice_for_db("jader", year = year, quarters = quarters))
     }
     if (db == "eudravigilance") {
+      pq_df <- read_clean_pq(p)
+      if (!is.null(pq_df)) return(pq_df)
       if (!is.null(p) && (file.exists(p) || dir.exists(p))) {
         has_ev <- (!dir.exists(p) && grepl("\\.csv$", p, ignore.case = TRUE)) ||
           (dir.exists(p) && length(list.files(p, pattern = "\\.csv$",

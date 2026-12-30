@@ -225,7 +225,7 @@ server <- function(input, output, session) {
     if (is.null(dbs) || length(dbs) == 0) dbs <- "faers"
     pv_load_databases(
       databases = dbs,
-      dirs = list(faers = file.path(tempdir(), "adrReport_data")),
+      dirs = NULL,
       year = pd$year,
       quarters = pd$quarters
     )

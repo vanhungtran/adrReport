@@ -223,3 +223,25 @@ test_that("pv_load_databases selects single, subset, or all databases and compar
   expect_true(!is.null(res_all$cross_database))
   expect_equal(nrow(res_all$cross_database$concordance), 2)
 })
+
+test_that("pv_detect_dirs automatically locates FAERS, Canada, JADER, and EV under a root folder", {
+  root <- tempfile("pv_auto_")
+  dir.create(file.path(root, "faers_ascii"), recursive = TRUE)
+  dir.create(file.path(root, "canada_vigilance"), recursive = TRUE)
+  dir.create(file.path(root, "jader"), recursive = TRUE)
+  dir.create(file.path(root, "eudravigilance_level1", "dupilumab"), recursive = TRUE)
+  on.exit(unlink(root, recursive = TRUE), add = TRUE)
+
+  writeBin(charToRaw("PK\x03\x04"), file.path(root, "faers_ascii", "faers_ascii_2024q1.zip"))
+  writeBin(charToRaw("PK\x03\x04"), file.path(root, "canada_vigilance", "extract_extrait.zip"))
+  writeLines("id,v2,sex", file.path(root, "jader", "demo202608.csv"))
+  writeLines("id,v2,v3,role", file.path(root, "jader", "drug202608.csv"))
+  writeLines("id,v2,v3,pt", file.path(root, "jader", "reac202608.csv"))
+  writeLines("EU Local Number", file.path(root, "eudravigilance_level1", "dupilumab", "dupilumab_gateway2024.csv"))
+
+  det <- pv_detect_dirs(root, databases = "all")
+  expect_true(grepl("faers_ascii$", det$faers))
+  expect_true(grepl("extract_extrait\\.zip$", det$canada))
+  expect_true(grepl("jader$", det$jader))
+  expect_true(grepl("eudravigilance_level1", det$eudravigilance))
+})

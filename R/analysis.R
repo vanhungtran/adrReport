@@ -111,8 +111,8 @@ phv_analysis <- function(disease, drugs,
   if (is.null(data)) {
     use_multi <- !identical(tolower(databases), "faers") || !is.null(db_dirs)
     if (use_multi) {
-      if (is.null(db_dirs)) db_dirs <- list(faers = dir)
-      data <- pv_load_databases(databases = databases, dirs = db_dirs,
+      resolved_dirs <- if (is.null(db_dirs)) pv_detect_dirs(dir, databases = databases) else db_dirs
+      data <- pv_load_databases(databases = databases, dirs = resolved_dirs,
                                 year = year, quarters = quarters,
                                 role_codes = role_codes, download = download)
     } else {

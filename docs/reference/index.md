@@ -80,6 +80,8 @@ Select, download, clean, and harmonize FDA FAERS, Canada Vigilance
 
 - [`pv_databases()`](https://vanhungtran.github.io/adrReport/reference/pv_databases.md)
   : Available spontaneous-reporting pharmacovigilance databases
+- [`pv_detect_dirs()`](https://vanhungtran.github.io/adrReport/reference/pv_detect_dirs.md)
+  : Automatically detect local database directories or archives
 - [`pv_load_databases()`](https://vanhungtran.github.io/adrReport/reference/pv_load_databases.md)
   : Load and harmonize one, several, or all pharmacovigilance databases
 - [`pv_download_database()`](https://vanhungtran.github.io/adrReport/reference/pv_download_database.md)

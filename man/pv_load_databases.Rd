@@ -18,7 +18,9 @@ pv_load_databases(
 \item{databases}{Character vector of database keys (any subset of
 \code{\link{pv_databases}}) or \code{"all"}.}
 
-\item{dirs}{Optional named list mapping database keys
+\item{dirs}{Optional: \code{NULL} (auto-detect via
+\code{\link{pv_detect_dirs}} under \code{"."}), a single root directory
+path to scan automatically, or a named list mapping database keys
 (\code{faers}, \code{canada}, \code{jader}, \code{eudravigilance}) to
 local directories or archive paths.}
 
@@ -44,10 +46,11 @@ A harmonized \code{data.frame} with a \code{source_db} column.
 Loads any subset of \code{c("faers", "canada", "jader", "eudravigilance")}
 (or \code{"all"}) and harmonizes them into one case-level
 \code{data.frame} with a \code{source_db} column (\code{"FAERS"},
-\code{"CVARD"}, \code{"JADER"}, \code{"EudraVigilance"}). When local raw
-data for a requested database is provided via \code{dirs}, it is cleaned
-and loaded via the corresponding database cleaner; otherwise a labeled
-multi-database demo slice is returned so cross-database workflows run out
+\code{"CVARD"}, \code{"JADER"}, \code{"EudraVigilance"}). When \code{dirs}
+is \code{NULL} (or a single root directory path), local raw or cleaned
+database files are discovered automatically via
+\code{\link{pv_detect_dirs}}; any database without local files falls back
+to a labeled multi-database demo slice so cross-database workflows run out
 of the box.
 }
 \examples{
