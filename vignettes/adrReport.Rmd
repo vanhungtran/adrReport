@@ -320,9 +320,13 @@ res_df <- data.frame(
 )
 phv_resolution_bar_ggplot(res_df)
 
-# 10. Multi-panel baseline dashboard & 2x2 executive summary composite
-phv_baseline_dashboard_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+# 10. 2x2 executive summary composite
 phv_summary_composite_ggplot(res_all)
+```
+
+```{r baseline-dashboard-demo, fig.width=9, fig.height=10}
+# Multi-panel baseline characteristics dashboard (6 panels)
+phv_baseline_dashboard_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 ```
 
 ## Multi-database download and cleaning
