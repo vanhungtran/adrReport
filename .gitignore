@@ -11,6 +11,8 @@ example_report.html
 docs/llms.txt
 docs/extra.css
 docs/extra.js
+docs/pkgdown.yml
+docs/**/*.md
 .github/workflows/pkgdown.yaml
 
 # Keep R package source, styling, and pkgdown build config local only;

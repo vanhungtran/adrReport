@@ -1,1 +1,0 @@
-# 100 phv_composition_ggplot( data, drugs, covariate, drug_col = "drugname", case_col = NULL, title = NULL, palette = NULL ) dataCase-level data. drugsTarget drugs. covariateColumn to stack (e.g. `"sex"`, `"age_group"`). drug_col, case_colColumn names. titleOptional title. paletteOptional named colours. A `ggplot`, or `NULL` if the covariate is absent. 100
