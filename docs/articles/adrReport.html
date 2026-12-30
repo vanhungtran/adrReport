@@ -655,12 +655,49 @@ severity/outcome/indication/role definitions, and
 <div class="section level2">
 <h2 id="report-generation">Report generation<a class="anchor" aria-label="anchor" href="#report-generation"></a>
 </h2>
+<p><code><a href="../reference/generate_report.html">generate_report()</a></code> renders a self-contained HTML report
+with a floating table of contents, database badges, baseline Table 1,
+classical vs. active-comparator ROR, covariate-adjusted ROR, 4-database
+comparisons, and a sequential Slimbox v2.05 curtain lightbox on every
+figure.</p>
+<ul>
+<li>
+<strong><code>disease</code> / <code>ae_domain</code></strong>
+filters the <strong>adverse event (<code>pt</code>)</strong> column
+(side effects). When <code>ae_domain</code> is supplied,
+<code>disease</code> can be omitted (<code>disease = NULL</code>).</li>
+<li>
+<strong><code>indication_terms</code></strong> filters the
+<strong>indication (<code>indi_pt</code>)</strong> column (the
+underlying patient disease, e.g. <code>"Atopic dermatitis"</code>).</li>
+<li>Omit <code>data = d</code> and set <code>databases = "all"</code> to
+automatically load and compare FDA FAERS, Canada Vigilance (CVARD), PMDA
+JADER, and EMA EudraVigilance.</li>
+</ul>
+<p>Open the <strong><a href="../example_report.html">live rendered
+multi-database example report</a></strong> to inspect a complete output
+HTML file.</p>
 <div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
-<span>  disease <span class="op">=</span> <span class="st">"Atopic dermatitis"</span>,</span>
-<span>  drugs   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"tralokinumab"</span><span class="op">)</span>,</span>
-<span>  data    <span class="op">=</span> <span class="va">d</span>,</span>
-<span>  output_dir <span class="op">=</span> <span class="st">"reports"</span></span>
+<code class="sourceCode R"><span><span class="va">ad_drugs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"dupilumab"</span>, <span class="st">"tralokinumab"</span>, <span class="st">"lebrikizumab"</span>, <span class="st">"nemolizumab"</span>,</span>
+<span>  <span class="st">"upadacitinib"</span>, <span class="st">"abrocitinib"</span>, <span class="st">"baricitinib"</span>,</span>
+<span>  <span class="st">"cyclosporine"</span>, <span class="st">"methotrexate"</span>, <span class="st">"azathioprine"</span>, <span class="st">"mycophenolate"</span>,</span>
+<span>  <span class="st">"tacrolimus"</span>, <span class="st">"pimecrolimus"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
+<span>  ae_domain        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ocular"</span>, <span class="st">"herpesvirus"</span>, <span class="st">"thromboembolism"</span>, <span class="st">"infection"</span><span class="op">)</span>,</span>
+<span>  drugs            <span class="op">=</span> <span class="va">ad_drugs</span>,</span>
+<span>  databases        <span class="op">=</span> <span class="st">"all"</span>,                      <span class="co"># FAERS, CVARD, JADER, EudraVigilance</span></span>
+<span>  indication_terms <span class="op">=</span> <span class="st">"Atopic dermatitis"</span>,        <span class="co"># underlying patient indication</span></span>
+<span>  reference_drug   <span class="op">=</span> <span class="st">"dupilumab"</span>,                <span class="co"># active comparator</span></span>
+<span>  ror_mode         <span class="op">=</span> <span class="st">"both"</span>,                     <span class="co"># classical all-drugs + vs dupilumab</span></span>
+<span>  describe_by      <span class="op">=</span> <span class="st">"drug"</span>,                     <span class="co"># baseline Table 1 by drug</span></span>
+<span>  adjust_by        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sex"</span>, <span class="st">"age_group"</span><span class="op">)</span>,      <span class="co"># multivariable adjusted ROR</span></span>
+<span>  adjust_method    <span class="op">=</span> <span class="st">"logistic"</span>,</span>
+<span>  year             <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2024</span>,</span>
+<span>  dir              <span class="op">=</span> <span class="st">"."</span>,</span>
+<span>  output_dir       <span class="op">=</span> <span class="st">"reports"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">

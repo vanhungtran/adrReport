@@ -7,7 +7,7 @@
 .claude/
 manuscript/
 reports/
-example_report.html
+/example_report.html
 docs/llms.txt
 docs/extra.css
 docs/extra.js

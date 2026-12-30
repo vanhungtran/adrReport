@@ -59,9 +59,9 @@
 <span class="adr-pill adr-pill-jader">PMDA JADER (Japan)</span>
 </div>
 <div class="adr-cta-row">
-<a class="adr-btn adr-btn-primary" href="articles/adrReport.html">Get Started &amp; Plot Gallery</a>
+<a class="adr-btn adr-btn-primary" href="example_report.html" target="_blank" rel="noopener">Live Example Report &amp;nearr;</a>
+<a class="adr-btn adr-btn-ghost" href="articles/adrReport.html">Get Started &amp; Plot Gallery</a>
 <a class="adr-btn adr-btn-ghost" href="reference/index.html">Function Reference</a>
-<a class="external-link adr-btn adr-btn-ghost" href="https://github.com/vanhungtran/adrReport">GitHub Repository</a>
 </div>
 </div>
 
@@ -91,6 +91,18 @@
 </div>
 </div>
 <div class="section level2">
+<h2 id="live-example-report">Live example report<a class="anchor" aria-label="anchor" href="#live-example-report"></a>
+</h2>
+<p><code><a href="reference/generate_report.html">generate_report()</a></code> compiles a single self-contained HTML report with a floating table of contents, database badges, baseline Table 1, crude vs. covariate-adjusted ROR, classical vs. active-comparator contrasts, 4-database heatmaps/agreement, and click-to-zoom Slimbox v2.05 curtain lightbox on every figure.</p>
+<div class="adr-report-preview">
+<div class="adr-report-bar">
+<span class="adr-report-bar-title">Multi-Database Pharmacovigilance Example Report (FAERS, CVARD, JADER, EudraVigilance)</span>
+<a class="adr-report-open" href="example_report.html" target="_blank" rel="noopener">Open Full-Screen Report &amp;nearr;</a>
+</div>
+<iframe class="adr-report-frame" src="example_report.html" title="adrReport live example HTML report" loading="lazy"></iframe>
+</div>
+</div>
+<div class="section level2">
 <h2 id="core-capabilities">Core capabilities<a class="anchor" aria-label="anchor" href="#core-capabilities"></a>
 </h2>
 <div class="adr-card-grid">
@@ -115,27 +127,32 @@
 <div class="section level2">
 <h2 id="installation--quick-start">Installation &amp; quick start<a class="anchor" aria-label="anchor" href="#installation--quick-start"></a>
 </h2>
+<ul>
+<li>
+<strong><code>disease</code> / <code>ae_domain</code></strong> filters the <strong>adverse event (<code>pt</code>)</strong> column (side effects). Omit <code>disease</code> when <code>ae_domain</code> is supplied.</li>
+<li>
+<strong><code>indication_terms</code></strong> filters the <strong>indication (<code>indi_pt</code>)</strong> column (underlying patient disease, e.g., <code>"Atopic dermatitis"</code>).</li>
+</ul>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install from GitHub or local source</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://vanhungtran.github.io/adrReport">adrReport</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://vanhungtran.github.io/adrReport">adrReport</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># List all selectable databases, 18 AE domains, 25 drug categories, and 130+ drugs</span></span>
 <span><span class="va">opts</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/pv_list_options.html">pv_list_options</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Run a multi-database analysis with classical + comparator ROR and covariate adjustment</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/phv_analysis.html">phv_analysis</a></span><span class="op">(</span></span>
-<span>  ae_domain      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gastrointestinal"</span>, <span class="st">"cardiovascular"</span>, <span class="st">"hematologic"</span><span class="op">)</span>,</span>
-<span>  drug_category  <span class="op">=</span> <span class="st">"NSAIDs"</span>,</span>
-<span>  databases      <span class="op">=</span> <span class="st">"all"</span>,</span>
-<span>  comparator     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"atorvastatin"</span>, <span class="st">"metformin"</span><span class="op">)</span>,</span>
-<span>  ror_mode       <span class="op">=</span> <span class="st">"both"</span>,</span>
-<span>  describe_by    <span class="op">=</span> <span class="st">"drug"</span>,</span>
-<span>  adjust_by      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sex"</span>, <span class="st">"age_group"</span><span class="op">)</span>,</span>
-<span>  adjust_method  <span class="op">=</span> <span class="st">"logistic"</span></span>
+<span><span class="co"># Generate a self-contained multi-database HTML report across all 4 registries</span></span>
+<span><span class="fu"><a href="reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
+<span>  ae_domain        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gastrointestinal"</span>, <span class="st">"cardiovascular"</span>, <span class="st">"hematologic"</span><span class="op">)</span>,</span>
+<span>  drugs            <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span>, <span class="st">"warfarin"</span>, <span class="st">"clopidogrel"</span><span class="op">)</span>,</span>
+<span>  databases        <span class="op">=</span> <span class="st">"all"</span>,                  <span class="co"># FAERS, CVARD, JADER, EudraVigilance</span></span>
+<span>  comparator       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"atorvastatin"</span>, <span class="st">"metformin"</span><span class="op">)</span>,</span>
+<span>  ror_mode         <span class="op">=</span> <span class="st">"both"</span>,                 <span class="co"># classical all-drugs + active comparator</span></span>
+<span>  describe_by      <span class="op">=</span> <span class="st">"drug"</span>,                 <span class="co"># baseline Table 1 by drug</span></span>
+<span>  adjust_by        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sex"</span>, <span class="st">"age_group"</span><span class="op">)</span>,  <span class="co"># multivariable adjusted ROR</span></span>
+<span>  adjust_method    <span class="op">=</span> <span class="st">"logistic"</span>,</span>
+<span>  output_dir       <span class="op">=</span> <span class="st">"reports"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Generate all applicable publication figures or launch the Shiny dashboard</span></span>
-<span><span class="va">plots</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/phv_plot_gallery.html">phv_plot_gallery</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
+<span><span class="co"># Or run the interactive Shiny dashboard</span></span>
 <span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
