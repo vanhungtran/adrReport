@@ -23,7 +23,8 @@ utils::globalVariables(c(
   "database", "estimate", "ror_mode", "fill_val", "lbl", "pair",
   "direction", "sym", "label", "crude_ror", "adj_ror", "shift_dir",
   "log2_r", "neg_log10_p", "status", "a", "show_lbl", "event",
-  "signed_n", "age_group", "sex", "tier"
+  "signed_n", "age_group", "sex", "tier", "n", "reg", "step",
+  "ror", "ror_lower", "ror_upper"
 ))
 
 .onAttach <- function(libname, pkgname) {

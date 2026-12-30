@@ -238,17 +238,64 @@ phv_concordance_ggplot(res_all$cross_database)
 
 ## Full publication plot gallery (`phv_plot_gallery()`)
 
-`phv_plot_gallery()` builds all applicable figures for any `phv_analysis()`
-result in one call — including volcano plots (`phv_volcano_ggplot()`),
-drug × adverse-event-domain heatmaps (`phv_class_domain_heatmap_ggplot()`),
-adjustment-shift dumbbells (`phv_adjustment_shift_ggplot()`), age-sex
-pyramids (`phv_sex_age_ggplot()`), and seriousness/outcome breakdowns
-(`phv_seriousness_ggplot()`):
+`phv_plot_gallery()` builds every applicable figure for a `phv_analysis()`
+result in one call (up to 23 distinct plot types). Below is a complete visual
+tour across every plot family in `adrReport`:
 
-```{r gallery-demo, fig.width=7, fig.height=4.5}
-phv_sex_age_ggplot(d, drugs = c("aspirin", "ibuprofen"))
+```{r gallery-demo, fig.width=8, fig.height=5}
+# 1. Cohort selection flow & cumulative reporting timeline
+phv_flow_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"),
+                disease = "Gastrointestinal haemorrhage")
+phv_cumulative_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+
+# 2. Case counts & top reported adverse events
+phv_count_ggplot(res_all$summary, disease = "Gastrointestinal haemorrhage")
+phv_top_events_bar_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n = 10)
+phv_event_mix_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n_events = 8)
+phv_bubble_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"), n_events = 8)
+
+# 3. Baseline demographics, seriousness, geographic region & route mix
+phv_sex_age_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 phv_seriousness_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+phv_region_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+
+# 4. Drug x adverse event domain atlas & volcano plot
+res_dom <- phv_analysis(
+  ae_domain = c("gastrointestinal", "cardiovascular", "hematologic", "neurologic"),
+  drugs = c("aspirin", "ibuprofen", "warfarin", "clopidogrel"),
+  data = d
+)
+phv_class_domain_heatmap_ggplot(res_dom$group_signals, metric = "ror")
+phv_volcano_ggplot(res_dom$group_signals, metric = "ror")
+
+# 5. Paired classical vs. active-comparator heatmap & adjustment-shift dumbbell
+phv_paired_heatmap_ggplot(cmp_modes, metric = "ror")
 phv_adjustment_shift_ggplot(adj)
+
+# 6. Calendar-year trajectory
+cal <- calendar_year_signals(d, c("aspirin", "ibuprofen", "warfarin"),
+                             "Gastrointestinal haemorrhage", min_cases = 2)
+if (nrow(cal) > 0 && length(unique(cal$report_year)) > 1) {
+  phv_calendar_ggplot(cal, metric = "ror", warning_date = "2021-09-01")
+}
+
+# 7. Stratified ROR forest (by severity)
+ss_sev <- stratified_signal(d, c("aspirin", "ibuprofen", "warfarin"),
+                            "Gastrointestinal haemorrhage", "severity", min_cases = 2)
+phv_stratum_forest_ggplot(ss_sev, "ror", title = "Stratified ROR by severity")
+
+# 8. Time-to-onset (buckets, boxplot, and BCPNN IC + TTO paired composite)
+d_tto <- d[d$drugname %in% c("aspirin", "ibuprofen", "warfarin"), , drop = FALSE]
+d_tto$start_dt <- "20210101"
+d_tto$event_dt <- rep(c("20210115", "20210220", "20210610", "20220315"),
+                      length.out = nrow(d_tto))
+tto_demo <- compute_time_to_onset(d_tto, drugs = c("aspirin", "ibuprofen", "warfarin"))
+phv_tto_ggplot(tto_demo, type = "buckets")
+phv_tto_ggplot(tto_demo, type = "boxplot")
+phv_bcpnn_tto_ggplot(res_all$signals, tto_demo)
+
+# 9. Multi-panel 2x2 executive summary composite
+phv_summary_composite_ggplot(res_all)
 ```
 
 ## Multi-database download and cleaning
@@ -294,6 +341,7 @@ sens <- phv_sensitivity_analysis(
 )
 head(sens[, c("sensitivity", "drug", "a", "ror", "ror_lower", "ror_upper", "signal")])
 phv_sensitivity_ggplot(sens, metric = "ror")
+phv_cascade_ggplot(sens)
 ```
 
 # Report generation

@@ -437,14 +437,269 @@ phv_seriousness_ggplot <- function(data, drugs = NULL, drug_col = "drugname",
                    plot.title = ggplot2::element_text(face = "bold"))
 }
 
+#' Top adverse events (preferred terms) horizontal bar chart
+#'
+#' Displays the most frequently reported MedDRA preferred terms by unique case
+#' count across the screened drugs, stacked by drug.
+#'
+#' @param data Case-level \code{data.frame}.
+#' @param drugs Optional character vector of drugs to include.
+#' @param n Number of top preferred terms to show (default \code{12}).
+#' @param drug_col,event_col Column names for drug and event.
+#' @param title Optional plot title.
+#'
+#' @return A \code{ggplot} object.
+#' @export
+phv_top_events_bar_ggplot <- function(data, drugs = NULL, n = 12,
+                                      drug_col = "drugname", event_col = "pt",
+                                      title = NULL) {
+  d <- data
+  if (!is.null(drugs) && drug_col %in% names(d)) {
+    drugs_l <- unique(tolower(trimws(drugs)))
+    d <- d[tolower(trimws(as.character(d[[drug_col]]))) %in% drugs_l, , drop = FALSE]
+  }
+  if (nrow(d) == 0) stop("No rows available for top-events bar chart.", call. = FALSE)
+  d$drug_lbl <- tolower(trimws(as.character(d[[drug_col]])))
+  d$pt_lbl <- trimws(as.character(d[[event_col]]))
+  d <- d[!is.na(d$pt_lbl) & nzchar(d$pt_lbl), , drop = FALSE]
+  if ("primaryid" %in% names(d)) {
+    d <- d[!duplicated(paste(as.character(d$primaryid), d$drug_lbl, d$pt_lbl, sep = "\r")), , drop = FALSE]
+  }
+  pt_tot <- sort(table(d$pt_lbl), decreasing = TRUE)
+  top_pts <- names(pt_tot)[seq_len(min(n, length(pt_tot)))]
+  sub <- d[d$pt_lbl %in% top_pts, , drop = FALSE]
+  agg <- as.data.frame(table(pt = sub$pt_lbl, drug = sub$drug_lbl), stringsAsFactors = FALSE)
+  names(agg)[3] <- "n"
+  agg$pt <- factor(agg$pt, levels = rev(top_pts))
+
+  ggplot2::ggplot(agg, ggplot2::aes(x = n, y = pt, fill = drug)) +
+    ggplot2::geom_col(position = "stack", width = 0.7) +
+    ggplot2::labs(
+      x = "Number of cases", y = NULL, fill = "Drug",
+      title = title %||% paste("Top", length(top_pts), "reported adverse events")
+    ) +
+    ggplot2::theme_bw(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom",
+                   plot.title = ggplot2::element_text(face = "bold"))
+}
+
+#' Geographic / regional reporting distribution plot
+#'
+#' Horizontal stacked percentage bar chart of reporting regions
+#' (\code{Americas}, \code{Europe}, \code{Asia}, \code{Other},
+#' \code{Unknown}) per drug or database.
+#'
+#' @param data Case-level \code{data.frame} containing a \code{region} column.
+#' @param drugs Optional character vector of drugs to include.
+#' @param drug_col Column name for drug (default \code{"drugname"}).
+#' @param title Optional plot title.
+#'
+#' @return A \code{ggplot} object.
+#' @export
+phv_region_ggplot <- function(data, drugs = NULL, drug_col = "drugname",
+                              title = NULL) {
+  if (!"region" %in% names(data)) {
+    stop("`region` column is required for phv_region_ggplot().", call. = FALSE)
+  }
+  d <- data
+  if (!is.null(drugs) && drug_col %in% names(d)) {
+    drugs_l <- unique(tolower(trimws(drugs)))
+    d <- d[tolower(trimws(as.character(d[[drug_col]]))) %in% drugs_l, , drop = FALSE]
+  }
+  d$drug_lbl <- if (drug_col %in% names(d)) tolower(trimws(as.character(d[[drug_col]]))) else "All"
+  if ("primaryid" %in% names(d)) {
+    d <- d[!duplicated(paste(as.character(d$primaryid), d$drug_lbl, sep = "\r")), , drop = FALSE]
+  }
+  d$reg <- as.character(d$region)
+  d$reg[is.na(d$reg) | !nzchar(trimws(d$reg))] <- "Unknown"
+
+  lvls <- c("Americas", "Europe", "Asia", "Other", "Unknown")
+  agg <- as.data.frame(table(drug = d$drug_lbl, reg = factor(d$reg, levels = lvls)),
+                       stringsAsFactors = FALSE)
+  names(agg)[3] <- "n"
+  tots <- stats::aggregate(n ~ drug, data = agg, FUN = sum)
+  names(tots)[2] <- "n_tot"
+  agg <- merge(agg, tots, by = "drug", all.x = TRUE)
+  agg$pct <- ifelse(agg$n_tot > 0, 100 * agg$n / agg$n_tot, 0)
+  agg$reg <- factor(agg$reg, levels = lvls)
+  agg$drug <- factor(agg$drug, levels = rev(unique(agg$drug)))
+
+  pal <- c("Americas" = "#103F6F", "Europe" = "#009E73", "Asia" = "#D95F02",
+           "Other" = "#7B3294", "Unknown" = "#CBD5E1")
+
+  ggplot2::ggplot(agg, ggplot2::aes(x = pct, y = drug, fill = reg)) +
+    ggplot2::geom_col(position = "stack", width = 0.65) +
+    ggplot2::scale_fill_manual(values = pal, name = "Region") +
+    ggplot2::labs(
+      x = "Cases (%)", y = NULL,
+      title = title %||% "Geographic reporting distribution by drug"
+    ) +
+    ggplot2::theme_bw(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom",
+                   plot.title = ggplot2::element_text(face = "bold"))
+}
+
+#' Cohort filtering and ROR cascade plot
+#'
+#' Visualizes how exposed case counts (\code{a}) and ROR (95% CI) evolve
+#' step-by-step across progressive cohort restrictions (e.g. primary,
+#' indication-restricted, serious-only, hospitalization/death, role-code
+#' sensitivity) from \code{\link{phv_sensitivity_analysis}}.
+#'
+#' @param sensitivity Output of \code{\link{phv_sensitivity_analysis}}.
+#' @param title Optional plot title.
+#'
+#' @return A \code{ggplot} object.
+#' @export
+phv_cascade_ggplot <- function(sensitivity, title = NULL) {
+  if (is.null(sensitivity) || nrow(sensitivity) == 0) {
+    stop("No sensitivity rows available for cascade plot.", call. = FALSE)
+  }
+  d <- sensitivity[is.finite(sensitivity$ror) & sensitivity$ror > 0 &
+                     is.finite(sensitivity$ror_lower) & sensitivity$ror_lower > 0, , drop = FALSE]
+  if (nrow(d) == 0) stop("No positive ROR rows for cascade plot.", call. = FALSE)
+
+  d$step <- factor(d$sensitivity, levels = unique(d$sensitivity))
+  ggplot2::ggplot(d, ggplot2::aes(x = step, y = ror, colour = drug, group = drug)) +
+    ggplot2::geom_hline(yintercept = 1, linetype = 2, colour = "grey55") +
+    ggplot2::geom_errorbar(ggplot2::aes(ymin = ror_lower, ymax = ror_upper),
+                           width = 0.15, alpha = 0.7) +
+    ggplot2::geom_line(linewidth = 0.85) +
+    ggplot2::geom_point(ggplot2::aes(size = a), alpha = 0.9) +
+    ggplot2::scale_y_log10() +
+    ggplot2::scale_size_continuous(range = c(2, 6), name = "Cases (a)") +
+    ggplot2::labs(
+      x = "Cohort restriction step", y = "ROR (log scale)", colour = "Drug",
+      title = title %||% "Cohort-restriction ROR cascade"
+    ) +
+    ggplot2::theme_bw(base_size = 12) +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 20, hjust = 1),
+      legend.position = "bottom",
+      plot.title = ggplot2::element_text(face = "bold")
+    )
+}
+
+#' Paired heatmap comparing two ROR backgrounds or registries side-by-side
+#'
+#' Faceted diverging \code{log2(ROR)} heatmap from
+#' \code{\link{compare_ror_modes}} showing Classical (all-drugs) alongside
+#' Active-comparator ROR tiles with numeric annotations and \code{*} flags.
+#'
+#' @param ror_modes Output of \code{\link{compare_ror_modes}}.
+#' @param metric One of \code{"ror"}, \code{"prr"}, \code{"ic"}, \code{"ebgm"}.
+#' @param title Optional plot title.
+#'
+#' @return A \code{ggplot} object.
+#' @export
+phv_paired_heatmap_ggplot <- function(ror_modes,
+                                      metric = c("ror", "prr", "ic", "ebgm"),
+                                      title = NULL) {
+  metric <- match.arg(metric)
+  d <- ror_modes
+  d$val <- as.numeric(d[[metric]])
+  d <- d[is.finite(d$val), , drop = FALSE]
+  if (metric != "ic") d <- d[d$val > 0, , drop = FALSE]
+  if (nrow(d) == 0) stop("No valid rows for paired heatmap.", call. = FALSE)
+
+  d$fill_val <- if (metric == "ic") d$val else log2(d$val)
+  d$fill_val <- pmax(pmin(d$fill_val, 4), -4)
+  sig_mark <- if ("signal" %in% names(d)) ifelse(isTRUE_vec(d$signal), "*", "") else ""
+  d$lbl <- sprintf("%.2f%s\n(a=%d)", d$val, sig_mark, as.integer(d$a))
+  d$drug <- factor(d$drug, levels = rev(unique(d$drug)))
+  d$ror_mode <- factor(d$ror_mode, levels = unique(d$ror_mode))
+
+  ggplot2::ggplot(d, ggplot2::aes(x = event, y = drug, fill = fill_val)) +
+    ggplot2::geom_tile(colour = "white", linewidth = 0.6) +
+    ggplot2::geom_text(ggplot2::aes(label = lbl), size = 3.1, lineheight = 0.9) +
+    ggplot2::facet_wrap(~ ror_mode) +
+    ggplot2::scale_fill_gradient2(
+      low = "#2166AC", mid = "#F7F7F7", high = "#B2182B",
+      midpoint = 0, limits = c(-4, 4),
+      name = if (metric == "ic") "IC" else paste0("log2(", toupper(metric), ")")
+    ) +
+    ggplot2::labs(
+      x = NULL, y = NULL,
+      title = title %||% paste("Paired", toupper(metric), "heatmap: classical vs. active comparator")
+    ) +
+    ggplot2::theme_bw(base_size = 12) +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 20, hjust = 1),
+      panel.grid = ggplot2::element_blank(),
+      plot.title = ggplot2::element_text(face = "bold")
+    )
+}
+
+#' Combined BCPNN Information Component (IC) and Time-to-Onset paired panel
+#'
+#' Side-by-side two-panel composite combining BCPNN \code{IC} (95% CI) forest
+#' plot on the left and time-to-onset bucket distribution on the right using
+#' \pkg{patchwork}.
+#'
+#' @param signals Output of \code{\link{signal_detection}} containing \code{ic},
+#'   \code{ic025}, \code{ic975}.
+#' @param tto Output of \code{\link{compute_time_to_onset}}.
+#' @param title Optional overall composite title.
+#'
+#' @return A \pkg{patchwork} \code{ggplot} composite.
+#' @export
+phv_bcpnn_tto_ggplot <- function(signals, tto, title = NULL) {
+  p_ic <- phv_report_ggplot(signals, "ic", title = "A. BCPNN Information Component (IC)")
+  p_tto <- phv_tto_ggplot(tto, type = "buckets", title = "B. Time-to-onset distribution")
+  patchwork::wrap_plots(p_ic, p_tto, ncol = 2) +
+    patchwork::plot_annotation(
+      title = title %||% "Signal strength (BCPNN IC) and time-to-onset profile",
+      theme = ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", size = 13))
+    )
+}
+
+#' Multi-panel executive summary composite figure
+#'
+#' Combines four complementary views from a \code{\link{phv_analysis}} result
+#' into one publication-ready 2x2 \pkg{patchwork} composite:
+#' (A) ROR forest plot, (B) Case counts by drug, (C) Seriousness & outcome mix,
+#' and (D) Route-of-administration mix (or geographic region mix when route is
+#' absent).
+#'
+#' @param res Output list returned by \code{\link{phv_analysis}}.
+#' @param title Optional composite title.
+#'
+#' @return A \pkg{patchwork} \code{ggplot} composite.
+#' @export
+phv_summary_composite_ggplot <- function(res, title = NULL) {
+  p_a <- phv_report_ggplot(res$signals, "ror", title = "A. Reporting Odds Ratio (ROR)")
+  p_b <- phv_count_ggplot(res$summary, disease = res$disease) +
+    ggplot2::labs(title = "B. Case counts by drug")
+  p_c <- tryCatch(
+    phv_seriousness_ggplot(res$data, drugs = res$drugs, title = "C. Seriousness & outcome"),
+    error = function(e) NULL
+  )
+  p_d <- tryCatch(
+    if ("route" %in% names(res$data)) {
+      phv_route_ggplot(res$data, drugs = res$drugs, title = "D. Route of administration")
+    } else {
+      phv_region_ggplot(res$data, drugs = res$drugs, title = "D. Reporting region")
+    },
+    error = function(e) NULL
+  )
+  panels <- Filter(Negate(is.null), list(p_a, p_b, p_c, p_d))
+  patchwork::wrap_plots(panels, ncol = 2) +
+    patchwork::plot_annotation(
+      title = title %||% paste("Pharmacovigilance summary:", res$disease),
+      theme = ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", size = 14))
+    )
+}
+
 #' Build a complete gallery of all applicable plots for a phv_analysis() result
 #'
 #' Automatically constructs every applicable \code{ggplot2} figure from the
-#' output of \code{\link{phv_analysis}} (forest, volcano, case counts,
-#' seriousness mix, age-sex pyramid, route mix, domain heatmap, sensitivity,
-#' calendar trend, time-to-onset, adjustment shift, classical vs. comparator,
-#' cross-database forest, cross-database heatmap, and concordance) and returns
-#' them as a named list.
+#' output of \code{\link{phv_analysis}} (forest, volcano, case counts, top-AE
+#' bars, cohort flow, seriousness mix, age-sex pyramid, region distribution,
+#' route mix, domain heatmap, sensitivity forest, filtering cascade, calendar
+#' trend, time-to-onset, BCPNN+TTO paired panel, adjustment forest & shift,
+#' classical vs. comparator forest & paired heatmap, cross-database forest,
+#' cross-database heatmap, concordance, and 2x2 executive composite) and
+#' returns them as a named list.
 #'
 #' @param res Output list returned by \code{\link{phv_analysis}}.
 #' @param metric Metric for ratio-based plots (default \code{"ror"}).
@@ -462,22 +717,28 @@ phv_seriousness_ggplot <- function(data, drugs = NULL, drug_col = "drugname",
 phv_plot_gallery <- function(res, metric = "ror") {
   safe <- function(expr) tryCatch(expr, error = function(e) NULL)
   plots <- list(
-    counts             = safe(phv_count_ggplot(res$summary, disease = res$disease)),
-    forest             = safe(phv_report_ggplot(res$signals, metric = metric)),
-    volcano            = safe(phv_volcano_ggplot(res$signals, metric = if (metric %in% c("ror", "prr")) metric else "ror")),
-    flow               = safe(phv_flow_ggplot(res$data, drugs = res$drugs, disease = res$disease)),
-    seriousness        = safe(phv_seriousness_ggplot(res$data, drugs = res$drugs)),
-    sex_age            = safe(phv_sex_age_ggplot(res$data, drugs = res$drugs)),
-    route              = if ("route" %in% names(res$data)) safe(phv_route_ggplot(res$data, drugs = res$drugs)) else NULL,
-    domain_heatmap     = if (!is.null(res$group_signals)) safe(phv_class_domain_heatmap_ggplot(res$group_signals, metric = metric)) else NULL,
-    adjusted_forest    = if (!is.null(res$adjusted_signals)) safe(phv_adjusted_ggplot(res$adjusted_signals)) else NULL,
-    adjustment_shift   = if (!is.null(res$adjusted_signals)) safe(phv_adjustment_shift_ggplot(res$adjusted_signals)) else NULL,
-    ror_modes          = if (!is.null(res$ror_comparison)) safe(phv_ror_modes_ggplot(res$ror_comparison, metric = metric)) else NULL,
-    sensitivity        = if (!is.null(res$sensitivity)) safe(phv_sensitivity_ggplot(res$sensitivity, metric = metric)) else NULL,
-    calendar           = if (!is.null(res$calendar_signals)) safe(phv_calendar_ggplot(res$calendar_signals, metric = metric)) else NULL,
-    tto                = if (!is.null(res$time_to_onset)) safe(phv_tto_ggplot(res$time_to_onset, type = "buckets")) else NULL,
-    crossdb_forest     = if (!is.null(res$cross_database)) safe(phv_crossdb_ggplot(res$cross_database, metric = metric)) else NULL,
-    crossdb_heatmap    = if (!is.null(res$cross_database)) safe(phv_crossdb_heatmap_ggplot(res$cross_database, metric = metric)) else NULL,
+    summary_composite   = safe(phv_summary_composite_ggplot(res)),
+    counts              = safe(phv_count_ggplot(res$summary, disease = res$disease)),
+    top_events_bar      = safe(phv_top_events_bar_ggplot(res$data, drugs = res$drugs)),
+    forest              = safe(phv_report_ggplot(res$signals, metric = metric)),
+    volcano             = safe(phv_volcano_ggplot(res$signals, metric = if (metric %in% c("ror", "prr")) metric else "ror")),
+    flow                = safe(phv_flow_ggplot(res$data, drugs = res$drugs, disease = res$disease)),
+    seriousness         = safe(phv_seriousness_ggplot(res$data, drugs = res$drugs)),
+    sex_age             = safe(phv_sex_age_ggplot(res$data, drugs = res$drugs)),
+    region              = if ("region" %in% names(res$data)) safe(phv_region_ggplot(res$data, drugs = res$drugs)) else NULL,
+    route               = if ("route" %in% names(res$data)) safe(phv_route_ggplot(res$data, drugs = res$drugs)) else NULL,
+    domain_heatmap      = if (!is.null(res$group_signals)) safe(phv_class_domain_heatmap_ggplot(res$group_signals, metric = metric)) else NULL,
+    adjusted_forest     = if (!is.null(res$adjusted_signals)) safe(phv_adjusted_ggplot(res$adjusted_signals)) else NULL,
+    adjustment_shift    = if (!is.null(res$adjusted_signals)) safe(phv_adjustment_shift_ggplot(res$adjusted_signals)) else NULL,
+    ror_modes           = if (!is.null(res$ror_comparison)) safe(phv_ror_modes_ggplot(res$ror_comparison, metric = metric)) else NULL,
+    paired_heatmap      = if (!is.null(res$ror_comparison)) safe(phv_paired_heatmap_ggplot(res$ror_comparison, metric = metric)) else NULL,
+    sensitivity         = if (!is.null(res$sensitivity)) safe(phv_sensitivity_ggplot(res$sensitivity, metric = metric)) else NULL,
+    cascade             = if (!is.null(res$sensitivity)) safe(phv_cascade_ggplot(res$sensitivity)) else NULL,
+    calendar            = if (!is.null(res$calendar_signals)) safe(phv_calendar_ggplot(res$calendar_signals, metric = metric)) else NULL,
+    tto                 = if (!is.null(res$time_to_onset)) safe(phv_tto_ggplot(res$time_to_onset, type = "buckets")) else NULL,
+    bcpnn_tto           = if (!is.null(res$time_to_onset)) safe(phv_bcpnn_tto_ggplot(res$signals, res$time_to_onset)) else NULL,
+    crossdb_forest      = if (!is.null(res$cross_database)) safe(phv_crossdb_ggplot(res$cross_database, metric = metric)) else NULL,
+    crossdb_heatmap     = if (!is.null(res$cross_database)) safe(phv_crossdb_heatmap_ggplot(res$cross_database, metric = metric)) else NULL,
     crossdb_concordance = if (!is.null(res$cross_database)) safe(phv_concordance_ggplot(res$cross_database)) else NULL
   )
   Filter(Negate(is.null), plots)

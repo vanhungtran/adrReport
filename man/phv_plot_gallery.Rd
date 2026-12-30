@@ -17,11 +17,13 @@ A named list of \code{ggplot} objects (skipping any plot whose
 }
 \description{
 Automatically constructs every applicable \code{ggplot2} figure from the
-output of \code{\link{phv_analysis}} (forest, volcano, case counts,
-seriousness mix, age-sex pyramid, route mix, domain heatmap, sensitivity,
-calendar trend, time-to-onset, adjustment shift, classical vs. comparator,
-cross-database forest, cross-database heatmap, and concordance) and returns
-them as a named list.
+output of \code{\link{phv_analysis}} (forest, volcano, case counts, top-AE
+bars, cohort flow, seriousness mix, age-sex pyramid, region distribution,
+route mix, domain heatmap, sensitivity forest, filtering cascade, calendar
+trend, time-to-onset, BCPNN+TTO paired panel, adjustment forest & shift,
+classical vs. comparator forest & paired heatmap, cross-database forest,
+cross-database heatmap, concordance, and 2x2 executive composite) and
+returns them as a named list.
 }
 \examples{
 demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
