@@ -253,6 +253,128 @@ this, along with three other caveats, in its own “Limitations and
 interpretation caveats” section.</p>
 </div>
 <div class="section level3">
+<h3 id="exploring-all-built-in-options">Exploring all built-in options<a class="anchor" aria-label="anchor" href="#exploring-all-built-in-options"></a>
+</h3>
+<p>Use <code><a href="../reference/pv_list_options.html">pv_list_options()</a></code> to inspect every database, adverse
+event domain, drug category, generic drug name, covariate, role code,
+route bucket, sensitivity mode, ROR background mode, and adjustment
+method supported by <code>adrReport</code>:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">opts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pv_list_options.html">pv_list_options</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">opts</span><span class="op">)</span></span>
+<span><span class="co">##  [1] "databases"          "ae_domains"         "ae_catalog"        </span></span>
+<span><span class="co">##  [4] "drug_categories"    "drug_names"         "drug_catalog"      </span></span>
+<span><span class="co">##  [7] "methods"            "covariates"         "role_codes"        </span></span>
+<span><span class="co">## [10] "routes"             "sensitivity_modes"  "adjustment_methods"</span></span>
+<span><span class="co">## [13] "ror_modes"</span></span>
+<span><span class="va">opts</span><span class="op">$</span><span class="va">databases</span></span>
+<span><span class="co">##                 FDA FAERS  Canada Vigilance (CVARD)          Japan PMDA JADER </span></span>
+<span><span class="co">##                   "faers"                  "canada"                   "jader" </span></span>
+<span><span class="co">## Europe EMA EudraVigilance </span></span>
+<span><span class="co">##          "eudravigilance"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">opts</span><span class="op">$</span><span class="va">ae_domains</span>, <span class="fl">8</span><span class="op">)</span></span>
+<span><span class="co">##            Acne / folliculitis                 Cardiovascular </span></span>
+<span><span class="co">##                         "acne"               "cardiovascular" </span></span>
+<span><span class="co">##                   Dermatologic               Gastrointestinal </span></span>
+<span><span class="co">##                 "dermatologic"             "gastrointestinal" </span></span>
+<span><span class="co">##                    Hematologic                 Hepatic injury </span></span>
+<span><span class="co">##                  "hematologic"                      "hepatic" </span></span>
+<span><span class="co">##  Herpesvirus / viral infection Hypersensitivity / anaphylaxis </span></span>
+<span><span class="co">##                  "herpesvirus"             "hypersensitivity"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">opts</span><span class="op">$</span><span class="va">drug_categories</span>, <span class="fl">8</span><span class="op">)</span></span>
+<span><span class="co">## [1] "Analgesics"         "Anti-TNF biologics" "Antibiotics"       </span></span>
+<span><span class="co">## [4] "Anticoagulants"     "Anticonvulsants"    "Antidepressants"   </span></span>
+<span><span class="co">## [7] "Antidiabetics"      "Antihistamines"</span></span>
+<span><span class="fu"><a href="../reference/drug_names.html">drug_names</a></span><span class="op">(</span><span class="st">"JAK inhibitors"</span><span class="op">)</span></span>
+<span><span class="co">## [1] "upadacitinib" "abrocitinib"  "tofacitinib"  "baricitinib"  "ruxolitinib" </span></span>
+<span><span class="co">## [6] "filgotinib"</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="classical-all-drugs-vs--active-comparator-ror">Classical (all-drugs) vs. active-comparator ROR<a class="anchor" aria-label="anchor" href="#classical-all-drugs-vs--active-comparator-ror"></a>
+</h3>
+<p><code>adrReport</code> analyzes disproportionality under two
+complementary backgrounds:</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Classical ROR
+(<code>ror_mode = "classical"</code>)</strong>: compares each target
+drug against all other drugs in each database.</li>
+<li>
+<strong>Active-comparator ROR
+(<code>ror_mode = "comparator"</code>)</strong>: compares each target
+drug against a selected comparator drug or therapeutic class, reducing
+confounding by indication.</li>
+<li>
+<strong>Both (<code>ror_mode = "both"</code>)</strong>: computes
+both side-by-side via <code><a href="../reference/compare_ror_modes.html">compare_ror_modes()</a></code> so you can check
+whether a signal holds under an active comparator.</li>
+</ol>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cmp_modes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/compare_ror_modes.html">compare_ror_modes</a></span><span class="op">(</span></span>
+<span>  <span class="va">d</span>,</span>
+<span>  drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span>, <span class="st">"warfarin"</span><span class="op">)</span>,</span>
+<span>  events <span class="op">=</span> <span class="st">"Gastrointestinal haemorrhage"</span>,</span>
+<span>  comparator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"atorvastatin"</span>, <span class="st">"metformin"</span><span class="op">)</span>,</span>
+<span>  mode <span class="op">=</span> <span class="st">"both"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">cmp_modes</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ror_mode"</span>, <span class="st">"drug"</span>, <span class="st">"a"</span>, <span class="st">"ror"</span>, <span class="st">"ror_lower"</span>, <span class="st">"ror_upper"</span>, <span class="st">"signal"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">##                ror_mode      drug  a       ror  ror_lower ror_upper signal</span></span>
+<span><span class="co">## 1 Classical (all drugs)   aspirin 13  9.393704  5.0011224 17.644373   TRUE</span></span>
+<span><span class="co">## 2 Classical (all drugs) ibuprofen 11  9.864899  4.9616194 19.613804   TRUE</span></span>
+<span><span class="co">## 3 Classical (all drugs)  warfarin 17 19.424313 10.5273630 35.840309   TRUE</span></span>
+<span><span class="co">## 4     Active comparator   aspirin 13  1.826523  0.8853787  3.768091  FALSE</span></span>
+<span><span class="co">## 5     Active comparator ibuprofen 11  1.898148  0.8798965  4.094761  FALSE</span></span>
+<span><span class="co">## 6     Active comparator  warfarin 17  4.602810  2.2397318  9.459105   TRUE</span></span>
+<span><span class="fu"><a href="../reference/phv_ror_modes_ggplot.html">phv_ror_modes_ggplot</a></span><span class="op">(</span><span class="va">cmp_modes</span>, metric <span class="op">=</span> <span class="st">"ror"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/ror-modes-live-1.png" class="r-plt" alt="" width="672"></p>
+</div>
+<div class="section level3">
+<h3 id="baseline-covariate-description-table-1-and-covariate-adjustment">Baseline covariate description (Table 1) and covariate
+adjustment<a class="anchor" aria-label="anchor" href="#baseline-covariate-description-table-1-and-covariate-adjustment"></a>
+</h3>
+<p><code><a href="../reference/phv_describe_covariates.html">phv_describe_covariates()</a></code> builds a case-level baseline
+Table 1 grouped by drug, drug category, database
+(<code>source_db</code>), or any covariate.
+<code><a href="../reference/adjusted_signal_detection.html">adjusted_signal_detection()</a></code> then estimates crude
+vs. covariate-adjusted ROR using either multivariable logistic
+regression (<code>method = "logistic"</code>) or Mantel-Haenszel
+stratification (<code>method = "mh"</code>):</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">t1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/phv_describe_covariates.html">phv_describe_covariates</a></span><span class="op">(</span><span class="va">d</span>, group_by <span class="op">=</span> <span class="st">"drug"</span>,</span>
+<span>                              drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">t1</span><span class="op">$</span><span class="va">table1</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="co">##    covariate        level          aspirin        ibuprofen</span></span>
+<span><span class="co">## 1  Cases (N)        Total               47               36</span></span>
+<span><span class="co">## 2        age Median (IQR) 41.0 (26.5-64.5) 62.0 (36.0-77.5)</span></span>
+<span><span class="co">## 3        sex       Female       27 (57.4%)       20 (55.6%)</span></span>
+<span><span class="co">## 4        sex         Male       20 (42.6%)       16 (44.4%)</span></span>
+<span><span class="co">## 5  age_group         0-17        9 (19.1%)        5 (13.9%)</span></span>
+<span><span class="co">## 6  age_group        18-44       15 (31.9%)        8 (22.2%)</span></span>
+<span><span class="co">## 7  age_group        45-64       11 (23.4%)        7 (19.4%)</span></span>
+<span><span class="co">## 8  age_group        65-74        5 (10.6%)        4 (11.1%)</span></span>
+<span><span class="co">## 9  age_group          75+        7 (14.9%)       12 (33.3%)</span></span>
+<span><span class="co">## 10  severity  Non-serious       16 (34.0%)       14 (38.9%)</span></span>
+<span></span>
+<span><span class="va">adj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/adjusted_signal_detection.html">adjusted_signal_detection</a></span><span class="op">(</span></span>
+<span>  <span class="va">d</span>,</span>
+<span>  drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span>, <span class="st">"warfarin"</span><span class="op">)</span>,</span>
+<span>  events <span class="op">=</span> <span class="st">"Gastrointestinal haemorrhage"</span>,</span>
+<span>  adjust_by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sex"</span>, <span class="st">"age_group"</span><span class="op">)</span>,</span>
+<span>  method <span class="op">=</span> <span class="st">"logistic"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">adj</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"drug"</span>, <span class="st">"a"</span>, <span class="st">"crude_ror"</span>, <span class="st">"adj_ror"</span>, <span class="st">"adj_lower"</span>, <span class="st">"adj_upper"</span>, <span class="st">"adj_p"</span>, <span class="st">"adjusted_for"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">##        drug  a crude_ror   adj_ror adj_lower adj_upper        adj_p</span></span>
+<span><span class="co">## 1   aspirin 13   9.89956  9.988458  5.146773  19.38482 1.024578e-11</span></span>
+<span><span class="co">## 2 ibuprofen 11  11.26577 11.575753  5.559857  24.10099 5.941061e-11</span></span>
+<span><span class="co">## 3  warfarin 17  21.61938 21.992211 11.270448  42.91376 1.284963e-19</span></span>
+<span><span class="co">##     adjusted_for</span></span>
+<span><span class="co">## 1 sex, age_group</span></span>
+<span><span class="co">## 2 sex, age_group</span></span>
+<span><span class="co">## 3 sex, age_group</span></span>
+<span><span class="fu"><a href="../reference/phv_adjusted_ggplot.html">phv_adjusted_ggplot</a></span><span class="op">(</span><span class="va">adj</span><span class="op">)</span></span></code></pre></div>
+<p><img src="adrReport_files/figure-html/cov-desc-adj-1.png" class="r-plt" alt="" width="672"></p>
+</div>
+<div class="section level3">
 <h3 id="selecting-one-several-or-all-databases">Selecting one, several, or all databases<a class="anchor" aria-label="anchor" href="#selecting-one-several-or-all-databases"></a>
 </h3>
 <p>Use <code><a href="../reference/pv_databases.html">pv_databases()</a></code> and <code><a href="../reference/pv_load_databases.html">pv_load_databases()</a></code>
@@ -261,7 +383,7 @@ interpretation caveats” section.</p>
 subset of <strong>FDA FAERS</strong>, <strong>Canada Vigilance
 (CVARD)</strong>, <strong>Japan PMDA JADER</strong>, and <strong>EMA
 EudraVigilance</strong>:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pv_databases.html">pv_databases</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">##                 FDA FAERS  Canada Vigilance (CVARD)          Japan PMDA JADER </span></span>
 <span><span class="co">##                   "faers"                  "canada"                   "jader" </span></span>
@@ -292,7 +414,7 @@ EudraVigilance</strong>:</p>
 <p><code>adrReport</code> supports downloading, cleaning, and
 harmonizing four major spontaneous-reporting databases into the same
 case-level schema:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># FDA FAERS: download quarterly ASCII zips, remove FDA deleted cases,</span></span>
 <span><span class="co"># deduplicate across quarters, and write Parquet tables</span></span>
 <span><span class="fu"><a href="../reference/pv_download_database.html">pv_download_database</a></span><span class="op">(</span><span class="st">"faers"</span>, dir <span class="op">=</span> <span class="st">"./faers_raw"</span>, year <span class="op">=</span> <span class="fl">2023</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span>
@@ -321,7 +443,7 @@ screens curated clinical event domains,
 severity/outcome/indication/role definitions, and
 <code><a href="../reference/calendar_year_signals.html">calendar_year_signals()</a></code> /
 <code><a href="../reference/warning_period_signals.html">warning_period_signals()</a></code> track reporting over time:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sens</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/phv_sensitivity_analysis.html">phv_sensitivity_analysis</a></span><span class="op">(</span></span>
 <span>  <span class="va">d</span>,</span>
 <span>  drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"upadacitinib"</span>, <span class="st">"abrocitinib"</span><span class="op">)</span>,</span>
@@ -343,7 +465,7 @@ severity/outcome/indication/role definitions, and
 <div class="section level2">
 <h2 id="report-generation">Report generation<a class="anchor" aria-label="anchor" href="#report-generation"></a>
 </h2>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
 <span>  disease <span class="op">=</span> <span class="st">"Atopic dermatitis"</span>,</span>
 <span>  drugs   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"tralokinumab"</span><span class="op">)</span>,</span>
@@ -355,13 +477,13 @@ severity/outcome/indication/role definitions, and
 <h2 id="dashboard">Dashboard<a class="anchor" aria-label="anchor" href="#dashboard"></a>
 </h2>
 <p>Launch the interactive dashboard with:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="session-info">Session info<a class="anchor" aria-label="anchor" href="#session-info"></a>
 </h2>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">## R version 4.6.1 (2026-06-24 ucrt)</span></span>
 <span><span class="co">## Platform: x86_64-w64-mingw32/x64</span></span>

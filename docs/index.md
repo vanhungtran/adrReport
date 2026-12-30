@@ -104,19 +104,91 @@ devtools::install_github("vanhungtran/adrReport")
 
 library(adrReport)
 
-# 1) Launch the interactive dashboard
+# 1) Inspect all selectable options (databases, 18 AE domains, 25 drug categories,
+#    130+ drugs, covariates, methods, role codes, routes, ROR modes, adjustment)
+opts <- pv_list_options()
+opts$databases
+opts$ae_domains
+opts$drug_categories
+drug_names("JAK inhibitors")
+
+# 2) Launch the interactive multi-database dashboard
 run_dashboard()
 
-# 2) Or generate a report directly (uses the bundled demo data if no live data)
+# 3) Run a full cross-database analysis (auto-detects local database folders)
+res <- phv_analysis(
+  ae_domain      = c("herpesvirus", "ocular", "thromboembolism"),
+  drug_category  = "JAK inhibitors",
+  databases      = "all",                  # any subset or "all"
+  reference_drug = "dupilumab",            # active comparator
+  ror_mode       = "both",                 # "classical", "comparator", or "both"
+  describe_by    = "drug",                 # baseline Table 1 by group/covariate
+  adjust_by      = c("sex", "age_group"),  # multivariable adjusted ROR
+  adjust_method  = "logistic"              # "logistic" or "mh" (Mantel-Haenszel)
+)
+
+# 4) Or generate a complete HTML report directly
 generate_report(
-  disease = "Gastrointestinal haemorrhage",
-  drugs   = c("aspirin", "ibuprofen", "warfarin", "clopidogrel"),
-  output_dir = "reports",
-  author     = "Your Name"
+  disease        = "Gastrointestinal haemorrhage",
+  drugs          = c("aspirin", "ibuprofen", "warfarin", "clopidogrel"),
+  databases      = "all",
+  comparator     = c("atorvastatin", "metformin"),
+  ror_mode       = "both",
+  describe_by    = "drug",
+  adjust_by      = c("sex", "age_group"),
+  output_dir     = "reports",
+  author         = "Your Name"
 )
 ```
 
+## Two complementary ROR backgrounds (`ror_mode`)
+
+Spontaneous-reporting disproportionality depends on the choice of
+background denominator. `adrReport` supports both standard approaches —
+separately or side-by-side (`ror_mode = "both"`,
+[`compare_ror_modes()`](https://vanhungtran.github.io/adrReport/reference/compare_ror_modes.md)):
+
+1.  **Classical ROR (`ror_mode = "classical"`)**: compares each target
+    drug against **all other drugs in each database**. This maximizes
+    sample size and detects broad safety signals, but can be influenced
+    by confounding by indication or differences in reporting volume
+    across therapeutic areas.
+2.  **Active-comparator ROR (`ror_mode = "comparator"`)**: compares each
+    target drug (or drug class) against a **clinically relevant
+    comparator** (e.g. `reference_drug = "dupilumab"`, a comparator drug
+    vector, or class-vs-class such as JAK inhibitors vs. biologics),
+    optionally restricted to a shared indication (`indication_terms`).
+    This reduces confounding by indication.
+3.  **Side-by-side (`ror_mode = "both"`)**: computes both backgrounds in
+    one call (`res$ror_comparison`) and plots them together with
+    [`phv_ror_modes_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_ror_modes_ggplot.md)
+    so you can see immediately whether a signal persists after
+    restricting to an active comparator.
+
+## Baseline covariates (Table 1) and covariate adjustment
+
+- **Baseline description
+  ([`phv_describe_covariates()`](https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.md),
+  `describe_by =`)**: deduplicates to one row per unique case
+  (`primaryid`) within each group (`"drug"`, `"drug_category"`,
+  `"source_db"`, `"severity"`, `"sex"`, or any column) and reports
+  `n (%)` for categorical covariates and `median (IQR)` / `mean (SD)`
+  for continuous covariates (`age`).
+- **Covariate-adjusted ROR
+  ([`adjusted_signal_detection()`](https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.md),
+  `adjust_by =`)**: adjusts crude ROR for measured reporting covariates
+  (e.g. `sex`, `age_group`, `region`, `reporter_type`) using either
+  case-level multivariable logistic regression
+  (`adjust_method = "logistic"`) or Mantel-Haenszel stratified pooling
+  (`adjust_method = "mh"`), and plots crude vs. adjusted ROR with
+  [`phv_adjusted_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_adjusted_ggplot.md).
+
 ## Downloading and cleaning databases
+
+Local database folders are auto-detected by
+[`pv_detect_dirs()`](https://vanhungtran.github.io/adrReport/reference/pv_detect_dirs.md)
+when `db_dirs = NULL` (checking the working directory, `dir`,
+`options(adrReport.data_dir = ...)`, or `ADRREPORT_DATA_DIR`).
 
 ``` r
 

@@ -150,6 +150,70 @@ strata, other comparators). Every report from `generate_report()` states
 this, along with three other caveats, in its own "Limitations and
 interpretation caveats" section.
 
+## Exploring all built-in options
+
+Use `pv_list_options()` to inspect every database, adverse event domain, drug
+category, generic drug name, covariate, role code, route bucket, sensitivity
+mode, ROR background mode, and adjustment method supported by `adrReport`:
+
+```{r list-options}
+opts <- pv_list_options()
+names(opts)
+opts$databases
+head(opts$ae_domains, 8)
+head(opts$drug_categories, 8)
+drug_names("JAK inhibitors")
+```
+
+## Classical (all-drugs) vs. active-comparator ROR
+
+`adrReport` analyzes disproportionality under two complementary backgrounds:
+
+1. **Classical ROR (`ror_mode = "classical"`)**: compares each target drug
+   against all other drugs in each database.
+2. **Active-comparator ROR (`ror_mode = "comparator"`)**: compares each target
+   drug against a selected comparator drug or therapeutic class, reducing
+   confounding by indication.
+3. **Both (`ror_mode = "both"`)**: computes both side-by-side via
+   `compare_ror_modes()` so you can check whether a signal holds under an
+   active comparator.
+
+```{r ror-modes-live, fig.width=7, fig.height=4.2}
+cmp_modes <- compare_ror_modes(
+  d,
+  drugs = c("aspirin", "ibuprofen", "warfarin"),
+  events = "Gastrointestinal haemorrhage",
+  comparator = c("atorvastatin", "metformin"),
+  mode = "both"
+)
+cmp_modes[, c("ror_mode", "drug", "a", "ror", "ror_lower", "ror_upper", "signal")]
+phv_ror_modes_ggplot(cmp_modes, metric = "ror")
+```
+
+## Baseline covariate description (Table 1) and covariate adjustment
+
+`phv_describe_covariates()` builds a case-level baseline Table 1 grouped by
+drug, drug category, database (`source_db`), or any covariate.
+`adjusted_signal_detection()` then estimates crude vs. covariate-adjusted ROR
+using either multivariable logistic regression (`method = "logistic"`) or
+Mantel-Haenszel stratification (`method = "mh"`):
+
+```{r cov-desc-adj, fig.width=7, fig.height=4.2}
+t1 <- phv_describe_covariates(d, group_by = "drug",
+                              drugs = c("aspirin", "ibuprofen"))
+head(t1$table1, 10)
+
+adj <- adjusted_signal_detection(
+  d,
+  drugs = c("aspirin", "ibuprofen", "warfarin"),
+  events = "Gastrointestinal haemorrhage",
+  adjust_by = c("sex", "age_group"),
+  method = "logistic"
+)
+adj[, c("drug", "a", "crude_ror", "adj_ror", "adj_lower", "adj_upper", "adj_p", "adjusted_for")]
+phv_adjusted_ggplot(adj)
+```
+
 ## Selecting one, several, or all databases
 
 Use `pv_databases()` and `pv_load_databases()` (or `databases = "all"` in

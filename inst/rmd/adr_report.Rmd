@@ -89,14 +89,17 @@ fmt_comparator <- function(cmp) {
 | Disease / adverse event | `r params$disease` |
 | Drug category | `r if (!is.null(params$drug_category)) paste(params$drug_category, collapse = ", ") else "Custom selection"` |
 | Drugs screened | `r paste(params$drugs, collapse = ", ")` |
+| ROR background mode | `r if (!is.null(params$ror_mode)) params$ror_mode else if (is.null(params$comparator)) "classical (all drugs)" else "comparator"` |
 | Comparator background | `r fmt_comparator(params$comparator)` |
+| Baseline Table 1 grouping | `r if (!is.null(params$describe_by)) params$describe_by else "None"` |
+| Covariate adjustment | `r if (!is.null(params$adjust_by)) paste0(paste(params$adjust_by, collapse = ", "), " (", params$adjust_method, ")") else "None (crude only)"` |
 | Period | `r fmt_period(params$year, params$quarters)` |
 | Methods | `r paste(params$methods, collapse = ", ")` |
 | Minimum cases (`a`) | `r params$min_cases` |
 | BILAN manuscript figures | `r if (!is.null(params$bilan_root) && nzchar(params$bilan_root)) params$bilan_root else "Not requested"` |
 
-The comparator is named here, before any results are shown below, so it is
-fixed independently of what the estimates turn out to be.
+The comparator, ROR background mode, and covariate-adjustment settings are
+fixed here before any estimates are shown below.
 
 ```{r bilan-figures, results='asis'}
 bilan_outs <- NULL
@@ -237,7 +240,13 @@ if (is.null(p_cum)) {
 }
 ```
 
-### 2.4 Baseline characteristics
+### 2.4 Baseline characteristics (Table 1)
+
+Table 1 summarizes case-level baseline covariates grouped by
+`` `r params$describe_by` ``. Each unique case (`primaryid`) is counted once
+per group so multi-reaction reports are not double-counted; categorical
+variables are shown as `n (%)` and continuous variables (such as age) as
+`median (IQR)`.
 
 ```{r table1-covariates}
 if (!is.null(res$covariate_table) && nrow(res$covariate_table$table1) > 0) {
@@ -479,6 +488,13 @@ if ("ic" %in% names(sig) && sum(!is.na(sig$ic)) > 0) {
 
 ### 4.1b Covariate-adjusted disproportionality
 
+Crude reporting odds ratios can reflect imbalances in reporter demographics or
+clinical setting across drugs. When `adjust_by` is supplied, `adrReport`
+estimates covariate-adjusted ROR (`aROR`) at the case level using either
+multivariable logistic regression (`method = "logistic"`) or Mantel-Haenszel
+stratified pooling (`method = "mh"`), alongside the crude ROR for direct
+comparison.
+
 ```{r adjusted-ror, fig.height=4.8, fig.cap="Crude vs. covariate-adjusted ROR"}
 if (!is.null(res$adjusted_signals) && nrow(res$adjusted_signals) > 0) {
   tryCatch(
@@ -499,6 +515,17 @@ if (!is.null(res$adjusted_signals) && nrow(res$adjusted_signals) > 0) {
 
 ### 4.1c Classical (all-drugs) vs. active-comparator ROR
 
+Two complementary backgrounds are shown when `ror_mode = "both"`:
+
+* **Classical ROR (all drugs in database)**: compares each target drug against
+  every other drug in the database. This maximizes statistical power but can
+  be affected by confounding by indication and reporting-volume differences.
+* **Active-comparator ROR**: compares each target drug against a selected
+  comparator drug or therapeutic class, reducing confounding by indication.
+
+Comparing both side-by-side clarifies whether a signal is specific to the
+target drug within a clinically comparable cohort.
+
 ```{r ror-modes, fig.height=4.8, fig.cap="Classical whole-database vs. active-comparator ROR"}
 if (!is.null(res$ror_comparison) && nrow(res$ror_comparison) > 0) {
   tryCatch(
@@ -515,6 +542,12 @@ if (!is.null(res$ror_comparison) && nrow(res$ror_comparison) > 0) {
 ```
 
 ### 4.2 Cross-database comparison
+
+When multiple spontaneous-reporting registries are selected (`FAERS`, `CVARD`,
+`JADER`, `EudraVigilance`), disproportionality is computed **independently
+within each database** (never naively pooled without accounting for registry
+differences) and summarized by cross-database concordance (`All`, `Partial`,
+or `None`).
 
 ```{r cross-database, fig.height=5.2, fig.cap="Cross-database ROR comparison across selected registries"}
 if (!is.null(res$cross_database) && nrow(res$cross_database$signals) > 0) {

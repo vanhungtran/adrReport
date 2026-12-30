@@ -210,6 +210,130 @@ runs (other strata, other comparators). Every report from
 states this, along with three other caveats, in its own “Limitations and
 interpretation caveats” section.
 
+### Exploring all built-in options
+
+Use
+[`pv_list_options()`](https://vanhungtran.github.io/adrReport/reference/pv_list_options.md)
+to inspect every database, adverse event domain, drug category, generic
+drug name, covariate, role code, route bucket, sensitivity mode, ROR
+background mode, and adjustment method supported by `adrReport`:
+
+``` r
+
+opts <- pv_list_options()
+names(opts)
+##  [1] "databases"          "ae_domains"         "ae_catalog"        
+##  [4] "drug_categories"    "drug_names"         "drug_catalog"      
+##  [7] "methods"            "covariates"         "role_codes"        
+## [10] "routes"             "sensitivity_modes"  "adjustment_methods"
+## [13] "ror_modes"
+opts$databases
+##                 FDA FAERS  Canada Vigilance (CVARD)          Japan PMDA JADER 
+##                   "faers"                  "canada"                   "jader" 
+## Europe EMA EudraVigilance 
+##          "eudravigilance"
+head(opts$ae_domains, 8)
+##            Acne / folliculitis                 Cardiovascular 
+##                         "acne"               "cardiovascular" 
+##                   Dermatologic               Gastrointestinal 
+##                 "dermatologic"             "gastrointestinal" 
+##                    Hematologic                 Hepatic injury 
+##                  "hematologic"                      "hepatic" 
+##  Herpesvirus / viral infection Hypersensitivity / anaphylaxis 
+##                  "herpesvirus"             "hypersensitivity"
+head(opts$drug_categories, 8)
+## [1] "Analgesics"         "Anti-TNF biologics" "Antibiotics"       
+## [4] "Anticoagulants"     "Anticonvulsants"    "Antidepressants"   
+## [7] "Antidiabetics"      "Antihistamines"
+drug_names("JAK inhibitors")
+## [1] "upadacitinib" "abrocitinib"  "tofacitinib"  "baricitinib"  "ruxolitinib" 
+## [6] "filgotinib"
+```
+
+### Classical (all-drugs) vs. active-comparator ROR
+
+`adrReport` analyzes disproportionality under two complementary
+backgrounds:
+
+1.  **Classical ROR (`ror_mode = "classical"`)**: compares each target
+    drug against all other drugs in each database.
+2.  **Active-comparator ROR (`ror_mode = "comparator"`)**: compares each
+    target drug against a selected comparator drug or therapeutic class,
+    reducing confounding by indication.
+3.  **Both (`ror_mode = "both"`)**: computes both side-by-side via
+    [`compare_ror_modes()`](https://vanhungtran.github.io/adrReport/reference/compare_ror_modes.md)
+    so you can check whether a signal holds under an active comparator.
+
+``` r
+
+cmp_modes <- compare_ror_modes(
+  d,
+  drugs = c("aspirin", "ibuprofen", "warfarin"),
+  events = "Gastrointestinal haemorrhage",
+  comparator = c("atorvastatin", "metformin"),
+  mode = "both"
+)
+cmp_modes[, c("ror_mode", "drug", "a", "ror", "ror_lower", "ror_upper", "signal")]
+##                ror_mode      drug  a       ror  ror_lower ror_upper signal
+## 1 Classical (all drugs)   aspirin 13  9.393704  5.0011224 17.644373   TRUE
+## 2 Classical (all drugs) ibuprofen 11  9.864899  4.9616194 19.613804   TRUE
+## 3 Classical (all drugs)  warfarin 17 19.424313 10.5273630 35.840309   TRUE
+## 4     Active comparator   aspirin 13  1.826523  0.8853787  3.768091  FALSE
+## 5     Active comparator ibuprofen 11  1.898148  0.8798965  4.094761  FALSE
+## 6     Active comparator  warfarin 17  4.602810  2.2397318  9.459105   TRUE
+phv_ror_modes_ggplot(cmp_modes, metric = "ror")
+```
+
+![](adrReport_files/figure-html/ror-modes-live-1.png)
+
+### Baseline covariate description (Table 1) and covariate adjustment
+
+[`phv_describe_covariates()`](https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.md)
+builds a case-level baseline Table 1 grouped by drug, drug category,
+database (`source_db`), or any covariate.
+[`adjusted_signal_detection()`](https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.md)
+then estimates crude vs. covariate-adjusted ROR using either
+multivariable logistic regression (`method = "logistic"`) or
+Mantel-Haenszel stratification (`method = "mh"`):
+
+``` r
+
+t1 <- phv_describe_covariates(d, group_by = "drug",
+                              drugs = c("aspirin", "ibuprofen"))
+head(t1$table1, 10)
+##    covariate        level          aspirin        ibuprofen
+## 1  Cases (N)        Total               47               36
+## 2        age Median (IQR) 41.0 (26.5-64.5) 62.0 (36.0-77.5)
+## 3        sex       Female       27 (57.4%)       20 (55.6%)
+## 4        sex         Male       20 (42.6%)       16 (44.4%)
+## 5  age_group         0-17        9 (19.1%)        5 (13.9%)
+## 6  age_group        18-44       15 (31.9%)        8 (22.2%)
+## 7  age_group        45-64       11 (23.4%)        7 (19.4%)
+## 8  age_group        65-74        5 (10.6%)        4 (11.1%)
+## 9  age_group          75+        7 (14.9%)       12 (33.3%)
+## 10  severity  Non-serious       16 (34.0%)       14 (38.9%)
+
+adj <- adjusted_signal_detection(
+  d,
+  drugs = c("aspirin", "ibuprofen", "warfarin"),
+  events = "Gastrointestinal haemorrhage",
+  adjust_by = c("sex", "age_group"),
+  method = "logistic"
+)
+adj[, c("drug", "a", "crude_ror", "adj_ror", "adj_lower", "adj_upper", "adj_p", "adjusted_for")]
+##        drug  a crude_ror   adj_ror adj_lower adj_upper        adj_p
+## 1   aspirin 13   9.89956  9.988458  5.146773  19.38482 1.024578e-11
+## 2 ibuprofen 11  11.26577 11.575753  5.559857  24.10099 5.941061e-11
+## 3  warfarin 17  21.61938 21.992211 11.270448  42.91376 1.284963e-19
+##     adjusted_for
+## 1 sex, age_group
+## 2 sex, age_group
+## 3 sex, age_group
+phv_adjusted_ggplot(adj)
+```
+
+![](adrReport_files/figure-html/cov-desc-adj-1.png)
+
 ### Selecting one, several, or all databases
 
 Use
