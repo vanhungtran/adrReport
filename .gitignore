@@ -24,5 +24,7 @@ DESCRIPTION
 NAMESPACE
 LICENSE
 NEWS.md
+.Rbuildignore
+data-raw/
 *.Rproj
 *.scss
