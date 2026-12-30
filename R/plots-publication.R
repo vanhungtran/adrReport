@@ -89,13 +89,13 @@ phv_multimetric_forest_ggplot <- function(signals, title = NULL, subtitle = NULL
     } else {
       pmax(pmin(log2(pmax(vals, 0.05)) / 4, 1), -1)
     }
+    fmt_v <- if (mlab == "BCPNN") sprintf("%.2f", vals) else sprintf("%.1f", vals)
     data.frame(
       drug_f = d$drug_f,
       metric = mlab,
       val = vals,
       norm_v = norm_v,
-      lbl = ifelse(is.na(vals), "n/a",
-            ifelse(mlab == "BCPNN", sprintf("%.2f", vals), sprintf("%.1f", vals))),
+      lbl = ifelse(is.na(vals), "n/a", fmt_v),
       stringsAsFactors = FALSE
     )
   })
@@ -333,7 +333,7 @@ phv_circular_atlas_ggplot <- function(signals, title = "ADR\nReporting\nAtlas",
 #'   \code{after}.
 #' @param before_label Legend label for the grey background bar.
 #' @param after_label Legend label for the green foreground bar.
-#' @param xlab X-axis label (default \code{"Unresolved cases (%)"}).
+#' @param xlab X-axis label (default \code{"Unresolved cases (\%)"}).
 #' @param title Optional plot title.
 #'
 #' @return A \code{ggplot} object.
@@ -437,6 +437,7 @@ phv_baseline_dashboard_ggplot <- function(data, drugs = NULL,
     ggplot2::ggplot(agg, ggplot2::aes(x = signed_n, y = age_group, fill = sex)) +
       ggplot2::geom_col(width = 0.72) +
       ggplot2::scale_x_continuous(labels = function(x) abs(x)) +
+      ggplot2::scale_x_continuous(breaks = sort(unique(agg$year))) +
       ggplot2::scale_fill_manual(values = c("Female" = "#1F9D8B", "Male" = "#A62639"), name = NULL) +
       ggplot2::labs(title = "A. Age and sex distribution", x = "Unique cases", y = NULL) +
       ggplot2::theme_minimal(base_size = 10) +
@@ -454,6 +455,7 @@ phv_baseline_dashboard_ggplot <- function(data, drugs = NULL,
       ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.7), width = 0.6, alpha = 0.85) +
       ggplot2::geom_line(linewidth = 0.7) +
       ggplot2::geom_point(size = 1.8) +
+      ggplot2::scale_x_continuous(breaks = sort(unique(agg$year))) +
       ggplot2::scale_fill_manual(values = c("Female" = "#1F9D8B", "Male" = "#A62639"), name = NULL) +
       ggplot2::scale_colour_manual(values = c("Female" = "#146B5E", "Male" = "#7A1B2A"), name = NULL) +
       ggplot2::labs(title = "B. Reports by year and sex", x = "Year", y = "Unique cases") +
@@ -493,19 +495,35 @@ phv_baseline_dashboard_ggplot <- function(data, drugs = NULL,
     }, error = function(e) NULL)
   } else NULL
 
-  # Panel F: Geographic distribution (map if maps installed, else region bars)
+  # Panel F: Geographic distribution (full-width bottom row)
   p_f <- tryCatch({
     if (requireNamespace("maps", quietly = TRUE)) {
-      phv_geo_map_ggplot(d, title = "F. Geographic distribution of reports")
+      phv_geo_map_ggplot(d, title = "F. Geographic distribution of reports") +
+        ggplot2::labs(subtitle = NULL)
     } else {
       phv_region_ggplot(d, title = "F. Geographic reporting regions")
     }
   }, error = function(e) NULL)
 
-  panels <- Filter(Negate(is.null), list(p_a, p_b, p_c, p_d, p_e, p_f))
-  if (length(panels) == 0) stop("No baseline panels could be constructed.", call. = FALSE)
+  top_panels <- Filter(Negate(is.null), list(p_a, p_b, p_c, p_d))
+  if (length(top_panels) == 0 && is.null(p_e) && is.null(p_f)) {
+    stop("No baseline panels could be constructed.", call. = FALSE)
+  }
 
-  patchwork::wrap_plots(panels, ncol = 2) +
+  rows <- list()
+  if (length(top_panels) >= 2) {
+    rows[[length(rows) + 1]] <- patchwork::wrap_plots(top_panels, ncol = 2)
+  } else if (length(top_panels) == 1) {
+    rows[[length(rows) + 1]] <- top_panels[[1]]
+  }
+  if (!is.null(p_e)) rows[[length(rows) + 1]] <- p_e
+  if (!is.null(p_f)) rows[[length(rows) + 1]] <- p_f
+
+  hts <- c(if (length(top_panels) > 0) 2.2 else NULL,
+           if (!is.null(p_e)) 0.9 else NULL,
+           if (!is.null(p_f)) 1.5 else NULL)
+
+  patchwork::wrap_plots(rows, ncol = 1, heights = hts) +
     patchwork::plot_annotation(
       title = title %||% "Baseline characteristics of unique cases reporting adverse events",
       theme = ggplot2::theme(

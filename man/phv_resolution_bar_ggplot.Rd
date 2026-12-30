@@ -20,6 +20,8 @@ phv_resolution_bar_ggplot(
 
 \item{after_label}{Legend label for the green foreground bar.}
 
+\item{xlab}{X-axis label (default \code{"Unresolved cases (\%)"}).}
+
 \item{title}{Optional plot title.}
 }
 \value{
