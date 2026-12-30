@@ -35,7 +35,10 @@ phv_analysis(
   databases = "faers",
   db_dirs = NULL,
   drug_category = NULL,
-  ae_domain = NULL
+  ae_domain = NULL,
+  describe_by = NULL,
+  adjust_by = NULL,
+  adjust_method = "logistic"
 )
 ```
 
@@ -184,6 +187,26 @@ phv_analysis(
   [`ae_domain_terms`](https://vanhungtran.github.io/adrReport/reference/ae_domain_terms.md)
   so domain-level disproportionality signals are computed in
   `res$group_signals`.
+
+- describe_by:
+
+  Optional grouping variable passed to
+  [`phv_describe_covariates`](https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.md)
+  (e.g. `"drug"`, `"drug_category"`, `"source_db"`, or any covariate
+  column) to build a baseline Table 1 in `res$covariate_table`.
+
+- adjust_by:
+
+  Optional character vector of covariate column names passed to
+  [`adjusted_signal_detection`](https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.md)
+  (e.g. `c("sex", "age_group", "region")`) to compute covariate-adjusted
+  RORs in `res$adjusted_signals`.
+
+- adjust_method:
+
+  Adjustment method (`"logistic"` or `"mh"`) passed to
+  [`adjusted_signal_detection`](https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.md).
+  Default `"logistic"`.
 
 ## Value
 

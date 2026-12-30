@@ -77,6 +77,9 @@ EBGM) and forest plots.</p>
 <span>  db_dirs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  drug_category <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ae_domain <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  describe_by <span class="op">=</span> <span class="st">"drug"</span>,</span>
+<span>  adjust_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  adjust_method <span class="op">=</span> <span class="st">"logistic"</span>,</span>
 <span>  bilan_root <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  quiet <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -193,6 +196,20 @@ paths forwarded to <code><a href="phv_analysis.html">phv_analysis</a></code>.</p
 <dt id="arg-ae-domain">ae_domain<a class="anchor" aria-label="anchor" href="#arg-ae-domain"></a></dt>
 <dd><p>Optional character vector of adverse event domain keys from
 <code><a href="ae_domains.html">ae_domains</a></code> (or <code>"all"</code>).</p></dd>
+
+
+<dt id="arg-describe-by">describe_by<a class="anchor" aria-label="anchor" href="#arg-describe-by"></a></dt>
+<dd><p>Optional grouping variable for baseline Table 1
+(<code><a href="phv_describe_covariates.html">phv_describe_covariates</a></code>). Default <code>"drug"</code>.</p></dd>
+
+
+<dt id="arg-adjust-by">adjust_by<a class="anchor" aria-label="anchor" href="#arg-adjust-by"></a></dt>
+<dd><p>Optional character vector of covariates to adjust ROR for
+(<code><a href="adjusted_signal_detection.html">adjusted_signal_detection</a></code>).</p></dd>
+
+
+<dt id="arg-adjust-method">adjust_method<a class="anchor" aria-label="anchor" href="#arg-adjust-method"></a></dt>
+<dd><p>Adjustment method (<code>"logistic"</code> or <code>"mh"</code>).</p></dd>
 
 
 <dt id="arg-bilan-root">bilan_root<a class="anchor" aria-label="anchor" href="#arg-bilan-root"></a></dt>

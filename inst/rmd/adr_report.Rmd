@@ -37,6 +37,9 @@ params:
   db_dirs: NULL
   drug_category: NULL
   ae_domain: NULL
+  describe_by: "drug"
+  adjust_by: NULL
+  adjust_method: "logistic"
   bilan_root: NULL
 ---
 
@@ -167,7 +170,10 @@ res <- phv_analysis(
   databases = params$databases,
   db_dirs = params$db_dirs,
   drug_category = params$drug_category,
-  ae_domain = params$ae_domain
+  ae_domain = params$ae_domain,
+  describe_by = params$describe_by,
+  adjust_by = params$adjust_by,
+  adjust_method = params$adjust_method
 )
 ```
 
@@ -230,6 +236,14 @@ if (is.null(p_cum)) {
 ```
 
 ### 2.4 Baseline characteristics
+
+```{r table1-covariates}
+if (!is.null(res$covariate_table) && nrow(res$covariate_table$table1) > 0) {
+  knitr::kable(res$covariate_table$table1, format = "html", align = "c",
+               caption = paste0("Baseline covariate description grouped by ",
+                                params$describe_by, "."))
+}
+```
 
 Sex, age group, seriousness, reporter type, region, and route mix for the
 screened drugs (generic stand-in for the manuscript baseline composite).
@@ -458,6 +472,26 @@ if ("ebgm" %in% names(sig) && sum(!is.na(sig$ebgm)) > 0) {
 ```{r forest-ic, fig.cap="BCPNN Information Component (IC) with 95% CI"}
 if ("ic" %in% names(sig) && sum(!is.na(sig$ic)) > 0) {
   phv_report_ggplot(sig, "ic", title = "Bayesian Confidence Propagation Neural Network (BCPNN)")
+}
+```
+
+### 4.1b Covariate-adjusted disproportionality
+
+```{r adjusted-ror, fig.height=4.8, fig.cap="Crude vs. covariate-adjusted ROR"}
+if (!is.null(res$adjusted_signals) && nrow(res$adjusted_signals) > 0) {
+  tryCatch(
+    print(phv_adjusted_ggplot(res$adjusted_signals)),
+    error = function(e) cat("Adjusted ROR plot unavailable: ", conditionMessage(e), "\n")
+  )
+  acols <- intersect(c("drug", "event", "a", "b", "c", "d",
+                       "crude_ror", "crude_lower", "crude_upper",
+                       "adj_ror", "adj_lower", "adj_upper", "adj_p", "adj_q",
+                       "adj_signal", "method", "adjusted_for"),
+                     names(res$adjusted_signals))
+  knitr::kable(res$adjusted_signals[, acols], digits = 2, format = "html", align = "c",
+               caption = "Crude and covariate-adjusted reporting odds ratios.")
+} else {
+  cat("No covariate adjustment requested (`adjust_by = NULL`).\n")
 }
 ```
 

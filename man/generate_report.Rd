@@ -32,6 +32,9 @@ generate_report(
   db_dirs = NULL,
   drug_category = NULL,
   ae_domain = NULL,
+  describe_by = "drug",
+  adjust_by = NULL,
+  adjust_method = "logistic",
   bilan_root = NULL,
   quiet = TRUE,
   ...
@@ -101,6 +104,14 @@ paths forwarded to \code{\link{phv_analysis}}.}
 
 \item{ae_domain}{Optional character vector of adverse event domain keys from
 \code{\link{ae_domains}} (or \code{"all"}).}
+
+\item{describe_by}{Optional grouping variable for baseline Table 1
+(\code{\link{phv_describe_covariates}}). Default \code{"drug"}.}
+
+\item{adjust_by}{Optional character vector of covariates to adjust ROR for
+(\code{\link{adjusted_signal_detection}}).}
+
+\item{adjust_method}{Adjustment method (\code{"logistic"} or \code{"mh"}).}
 
 \item{bilan_root}{Optional path to an ideaB/BILAN analysis repository. When
 provided, manuscript-style figures are regenerated via

@@ -2,14 +2,17 @@
 % Please edit documentation in R/catalog.R
 \name{pv_list_options}
 \alias{pv_list_options}
-\title{List all selectable databases, adverse event domains, drug categories, and drugs}
+\title{List all selectable databases, adverse event domains, drug categories, drugs,
+covariates, methods, role codes, routes, sensitivity modes, and adjustment options}
 \usage{
 pv_list_options()
 }
 \value{
 A named list with elements \code{databases}, \code{ae_domains},
-  \code{ae_catalog}, \code{drug_categories}, \code{drug_names}, and
-  \code{drug_catalog}.
+  \code{ae_catalog}, \code{drug_categories}, \code{drug_names},
+  \code{drug_catalog}, \code{methods}, \code{covariates},
+  \code{role_codes}, \code{routes}, \code{sensitivity_modes}, and
+  \code{adjustment_methods}.
 }
 \description{
 Convenience overview of every built-in option accepted by

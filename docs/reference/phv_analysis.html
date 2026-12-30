@@ -75,7 +75,10 @@ and the automatic report.</p>
 <span>  databases <span class="op">=</span> <span class="st">"faers"</span>,</span>
 <span>  db_dirs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  drug_category <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  ae_domain <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  ae_domain <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  describe_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  adjust_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  adjust_method <span class="op">=</span> <span class="st">"logistic"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -215,6 +218,26 @@ any explicitly named <code>drugs</code>.</p></dd>
 from <code><a href="ae_domains.html">ae_domains</a></code> (or <code>"all"</code>). Automatically populates
 <code>event_groups</code> via <code><a href="ae_domain_terms.html">ae_domain_terms</a></code> so domain-level
 disproportionality signals are computed in <code>res$group_signals</code>.</p></dd>
+
+
+<dt id="arg-describe-by">describe_by<a class="anchor" aria-label="anchor" href="#arg-describe-by"></a></dt>
+<dd><p>Optional grouping variable passed to
+<code><a href="phv_describe_covariates.html">phv_describe_covariates</a></code> (e.g. <code>"drug"</code>,
+<code>"drug_category"</code>, <code>"source_db"</code>, or any covariate column) to
+build a baseline Table 1 in <code>res$covariate_table</code>.</p></dd>
+
+
+<dt id="arg-adjust-by">adjust_by<a class="anchor" aria-label="anchor" href="#arg-adjust-by"></a></dt>
+<dd><p>Optional character vector of covariate column names passed
+to <code><a href="adjusted_signal_detection.html">adjusted_signal_detection</a></code> (e.g. <code>c("sex",
+"age_group", "region")</code>) to compute covariate-adjusted RORs in
+<code>res$adjusted_signals</code>.</p></dd>
+
+
+<dt id="arg-adjust-method">adjust_method<a class="anchor" aria-label="anchor" href="#arg-adjust-method"></a></dt>
+<dd><p>Adjustment method (<code>"logistic"</code> or <code>"mh"</code>)
+passed to <code><a href="adjusted_signal_detection.html">adjusted_signal_detection</a></code>. Default
+<code>"logistic"</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -19,6 +19,17 @@
 #'   from \code{\link{ae_domains}} (or \code{"all"}). Automatically populates
 #'   \code{event_groups} via \code{\link{ae_domain_terms}} so domain-level
 #'   disproportionality signals are computed in \code{res$group_signals}.
+#' @param describe_by Optional grouping variable passed to
+#'   \code{\link{phv_describe_covariates}} (e.g. \code{"drug"},
+#'   \code{"drug_category"}, \code{"source_db"}, or any covariate column) to
+#'   build a baseline Table 1 in \code{res$covariate_table}.
+#' @param adjust_by Optional character vector of covariate column names passed
+#'   to \code{\link{adjusted_signal_detection}} (e.g. \code{c("sex",
+#'   "age_group", "region")}) to compute covariate-adjusted RORs in
+#'   \code{res$adjusted_signals}.
+#' @param adjust_method Adjustment method (\code{"logistic"} or \code{"mh"})
+#'   passed to \code{\link{adjusted_signal_detection}}. Default
+#'   \code{"logistic"}.
 #' @param year,quarters Period of interest (see \code{\link{faers_load_data}}).
 #' @param data Optional pre-loaded case-level data.frame; if given, \code{year}
 #'   and \code{quarters} are ignored.
@@ -118,7 +129,9 @@ phv_analysis <- function(disease = NULL, drugs = NULL,
                          warning_date = NULL, role_codes = "PS",
                          download = FALSE, run_sensitivity = FALSE,
                          databases = "faers", db_dirs = NULL,
-                         drug_category = NULL, ae_domain = NULL) {
+                         drug_category = NULL, ae_domain = NULL,
+                         describe_by = NULL, adjust_by = NULL,
+                         adjust_method = "logistic") {
   # Resolve drug_category -> drugs and ae_domain -> event_groups
   if (!is.null(drug_category) && length(drug_category) > 0) {
     cat_drugs <- drug_names(drug_category)
@@ -335,6 +348,26 @@ phv_analysis <- function(disease = NULL, drugs = NULL,
     )
   } else NULL
 
+  covariate_table <- if (!is.null(describe_by) && length(describe_by) > 0) {
+    tryCatch(
+      phv_describe_covariates(data_bg, group_by = describe_by[1],
+                              drugs = drugs_l, drug_col = drug_col),
+      error = function(e) NULL
+    )
+  } else NULL
+
+  adjusted_signals <- if (!is.null(adjust_by) && length(adjust_by) > 0) {
+    tryCatch(
+      adjusted_signal_detection(
+        data, drugs = drugs_l, events = disease,
+        adjust_by = adjust_by, method = adjust_method,
+        min_cases = min_cases, drug_col = drug_col, event_col = event_col,
+        comparator = bg
+      ),
+      error = function(e) NULL
+    )
+  } else NULL
+
   out <- list(
     data = data,
     disease = disease,
@@ -354,6 +387,8 @@ phv_analysis <- function(disease = NULL, drugs = NULL,
   if (!is.null(group_signals)) out$group_signals <- group_signals
   if (!is.null(active_comparator)) out$active_comparator <- active_comparator
   if (!is.null(time_to_onset)) out$time_to_onset <- time_to_onset
+  if (!is.null(covariate_table)) out$covariate_table <- covariate_table
+  if (!is.null(adjusted_signals)) out$adjusted_signals <- adjusted_signals
   if (!is.null(cross_database)) {
     out$databases <- unique(stats::na.omit(as.character(data$source_db)))
     out$cross_database <- cross_database

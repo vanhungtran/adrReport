@@ -6,6 +6,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/index.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/LICENSE-text.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/active_comparator_signals.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/adrReport-package.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/ae_domains.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/ae_domain_catalog.html</loc></url>
@@ -61,6 +62,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/load_faers_ascii.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/load_faers_parquet.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/match_drug_names.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_adjusted_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_analysis.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_baseline_gglist.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_bubble_ggplot.html</loc></url>
@@ -70,6 +72,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_count_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_crossdb_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_cumulative_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_event_mix_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_flow_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_report_ggplot.html</loc></url>

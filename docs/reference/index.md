@@ -63,15 +63,22 @@ analyses.
 
 ## Stratification by covariates
 
-Break signals down by sex, age group, severity, outcome, region, or
-reporter type.
+Describe baseline covariates by group (Table 1), stratify signals, and
+compute covariate-adjusted ROR (logistic or Mantel-Haenszel).
 
 - [`faers_covariates()`](https://vanhungtran.github.io/adrReport/reference/faers_covariates.md)
   : Available covariate columns for stratification
+- [`phv_describe_covariates()`](https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.md)
+  : Describe baseline covariates by group (Table 1)
 - [`phv_stratified_counts()`](https://vanhungtran.github.io/adrReport/reference/phv_stratified_counts.md)
   : Stratified case counts by drug and covariate level
 - [`stratified_signal()`](https://vanhungtran.github.io/adrReport/reference/stratified_signal.md)
   : Stratified signal detection by a covariate
+- [`adjusted_signal_detection()`](https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.md)
+  : Covariate-adjusted disproportionality signal detection (adjusted
+  ROR)
+- [`phv_adjusted_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_adjusted_ggplot.md)
+  : Forest plot comparing crude and covariate-adjusted ROR
 
 ## Data loading & multi-database ETL
 
@@ -141,7 +148,8 @@ and drug names, and canonicalize free-text drug names.
 
 - [`pv_list_options()`](https://vanhungtran.github.io/adrReport/reference/pv_list_options.md)
   : List all selectable databases, adverse event domains, drug
-  categories, and drugs
+  categories, drugs, covariates, methods, role codes, routes,
+  sensitivity modes, and adjustment options
 - [`ae_domain_catalog()`](https://vanhungtran.github.io/adrReport/reference/ae_domain_catalog.md)
   : Curated adverse event domain / category catalog
 - [`ae_domains()`](https://vanhungtran.github.io/adrReport/reference/ae_domains.md)

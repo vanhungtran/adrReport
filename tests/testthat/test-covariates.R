@@ -125,3 +125,47 @@ test_that("empty demo input returns an empty, correctly-shaped result", {
                                      "region", "reporter_type", "severity",
                                      "outcome"))
 })
+
+test_that("phv_describe_covariates summarizes categorical and continuous covariates by group", {
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
+  d <- read.csv(demo, stringsAsFactors = FALSE)
+
+  tab_drug <- phv_describe_covariates(d, group_by = "drug",
+                                      drugs = c("aspirin", "ibuprofen"))
+  expect_true(all(c("categorical", "continuous", "table1") %in% names(tab_drug)))
+  expect_true(all(c("aspirin", "ibuprofen") %in% names(tab_drug$table1)))
+  expect_equal(tab_drug$table1$covariate[1], "Cases (N)")
+
+  tab_sev <- phv_describe_covariates(d, group_by = "severity",
+                                     drugs = c("aspirin", "ibuprofen"))
+  expect_true(all(c("Non-serious", "Serious") %in% names(tab_sev$table1)))
+})
+
+test_that("adjusted_signal_detection computes logistic and Mantel-Haenszel adjusted ROR", {
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
+  d <- read.csv(demo, stringsAsFactors = FALSE)
+
+  adj_log <- adjusted_signal_detection(
+    d, c("aspirin", "ibuprofen"), "Gastrointestinal haemorrhage",
+    adjust_by = c("sex", "age_group"), method = "logistic"
+  )
+  expect_equal(nrow(adj_log), 2)
+  expect_true(all(is.finite(adj_log$adj_ror)))
+  expect_true(all(adj_log$adj_ror > 1))
+  expect_equal(unique(adj_log$adjusted_for), "sex, age_group")
+  expect_s3_class(phv_adjusted_ggplot(adj_log), "ggplot")
+
+  adj_mh <- adjusted_signal_detection(
+    d, c("aspirin", "ibuprofen"), "Gastrointestinal haemorrhage",
+    adjust_by = c("sex", "age_group"), method = "mh"
+  )
+  expect_equal(nrow(adj_mh), 2)
+  expect_true(all(is.finite(adj_mh$adj_ror)))
+
+  res <- phv_analysis(
+    "Gastrointestinal haemorrhage", c("aspirin", "ibuprofen"), data = d,
+    describe_by = "drug", adjust_by = c("sex", "age_group")
+  )
+  expect_true(!is.null(res$covariate_table))
+  expect_true(!is.null(res$adjusted_signals))
+})

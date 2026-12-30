@@ -15,6 +15,11 @@
 #'   \code{\link{drug_categories}} (or \code{"all"}).
 #' @param ae_domain Optional character vector of adverse event domain keys from
 #'   \code{\link{ae_domains}} (or \code{"all"}).
+#' @param describe_by Optional grouping variable for baseline Table 1
+#'   (\code{\link{phv_describe_covariates}}). Default \code{"drug"}.
+#' @param adjust_by Optional character vector of covariates to adjust ROR for
+#'   (\code{\link{adjusted_signal_detection}}).
+#' @param adjust_method Adjustment method (\code{"logistic"} or \code{"mh"}).
 #' @param year,quarters Period of interest (see \code{\link{faers_load_data}}).
 #' @param data Optional pre-loaded case-level data.frame; if given, \code{year}
 #'   and \code{quarters} are ignored.
@@ -81,6 +86,8 @@ generate_report <- function(disease = NULL, drugs = NULL,
                             download = FALSE, run_sensitivity = TRUE,
                             databases = "faers", db_dirs = NULL,
                             drug_category = NULL, ae_domain = NULL,
+                            describe_by = "drug", adjust_by = NULL,
+                            adjust_method = "logistic",
                             bilan_root = NULL,
                             quiet = TRUE, ...) {
   template <- system.file("rmd", "adr_report.Rmd", package = "adrReport")
@@ -139,6 +146,9 @@ generate_report <- function(disease = NULL, drugs = NULL,
     db_dirs = db_dirs,
     drug_category = drug_category,
     ae_domain = ae_domain,
+    describe_by = describe_by,
+    adjust_by = adjust_by,
+    adjust_method = adjust_method,
     bilan_root = bilan_root
   )
 

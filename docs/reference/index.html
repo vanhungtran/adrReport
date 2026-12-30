@@ -197,7 +197,7 @@
       </dl></div><div class="section level2">
       <h2 id="stratification-by-covariates">Stratification by covariates<a class="anchor" aria-label="anchor" href="#stratification-by-covariates"></a></h2>
 
-      <div class="section-desc"><p>Break signals down by sex, age group, severity, outcome, region, or reporter type.</p></div>
+      <div class="section-desc"><p>Describe baseline covariates by group (Table 1), stratify signals, and compute covariate-adjusted ROR (logistic or Mantel-Haenszel).</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -213,6 +213,13 @@
 
         <dt>
 
+          <code><a href="phv_describe_covariates.html">phv_describe_covariates()</a></code>
+
+        </dt>
+        <dd>Describe baseline covariates by group (Table 1)</dd>
+
+        <dt>
+
           <code><a href="phv_stratified_counts.html">phv_stratified_counts()</a></code>
 
         </dt>
@@ -224,6 +231,20 @@
 
         </dt>
         <dd>Stratified signal detection by a covariate</dd>
+
+        <dt>
+
+          <code><a href="adjusted_signal_detection.html">adjusted_signal_detection()</a></code>
+
+        </dt>
+        <dd>Covariate-adjusted disproportionality signal detection (adjusted ROR)</dd>
+
+        <dt>
+
+          <code><a href="phv_adjusted_ggplot.html">phv_adjusted_ggplot()</a></code>
+
+        </dt>
+        <dd>Forest plot comparing crude and covariate-adjusted ROR</dd>
       </dl></div><div class="section level2">
       <h2 id="data-loading-multi-database-etl">Data loading &amp; multi-database ETL<a class="anchor" aria-label="anchor" href="#data-loading-multi-database-etl"></a></h2>
 
@@ -416,7 +437,7 @@
           <code><a href="pv_list_options.html">pv_list_options()</a></code>
 
         </dt>
-        <dd>List all selectable databases, adverse event domains, drug categories, and drugs</dd>
+        <dd>List all selectable databases, adverse event domains, drug categories, drugs, covariates, methods, role codes, routes, sensitivity modes, and adjustment options</dd>
 
         <dt>
 

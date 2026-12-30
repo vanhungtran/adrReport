@@ -52,11 +52,14 @@ reference:
   - expected_count
 
 - title: Stratification by covariates
-  desc: Break signals down by sex, age group, severity, outcome, region, or reporter type.
+  desc: Describe baseline covariates by group (Table 1), stratify signals, and compute covariate-adjusted ROR (logistic or Mantel-Haenszel).
   contents:
   - faers_covariates
+  - phv_describe_covariates
   - phv_stratified_counts
   - stratified_signal
+  - adjusted_signal_detection
+  - phv_adjusted_ggplot
 
 - title: Data loading & multi-database ETL
   desc: Select, download, clean, and harmonize FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance.

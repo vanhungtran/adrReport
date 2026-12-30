@@ -278,14 +278,17 @@ ae_domain_terms <- function(domains = "all") {
   stats::setNames(out, sel)
 }
 
-#' List all selectable databases, adverse event domains, drug categories, and drugs
+#' List all selectable databases, adverse event domains, drug categories, drugs,
+#' covariates, methods, role codes, routes, sensitivity modes, and adjustment options
 #'
 #' Convenience overview of every built-in option accepted by
 #' \code{\link{phv_analysis}} and \code{\link{generate_report}}.
 #'
 #' @return A named list with elements \code{databases}, \code{ae_domains},
-#'   \code{ae_catalog}, \code{drug_categories}, \code{drug_names}, and
-#'   \code{drug_catalog}.
+#'   \code{ae_catalog}, \code{drug_categories}, \code{drug_names},
+#'   \code{drug_catalog}, \code{methods}, \code{covariates},
+#'   \code{role_codes}, \code{routes}, \code{sensitivity_modes}, and
+#'   \code{adjustment_methods}.
 #' @export
 #'
 #' @examples
@@ -298,7 +301,25 @@ pv_list_options <- function() {
     ae_catalog = ae_domain_catalog(),
     drug_categories = drug_categories(),
     drug_names = drug_names(),
-    drug_catalog = drug_catalog()
+    drug_catalog = drug_catalog(),
+    methods = c("ROR", "PRR", "BCPNN", "EBGM"),
+    covariates = faers_covariates(),
+    role_codes = c(
+      "Primary suspect" = "PS",
+      "Secondary suspect" = "SS",
+      "Concomitant" = "C",
+      "Interacting" = "I"
+    ),
+    routes = faers_route_buckets(),
+    sensitivity_modes = c(
+      "primary", "indication_strict", "indication_expanded",
+      "serious_only", "hospitalization_or_death",
+      "role_ps_only", "role_ps_or_ss"
+    ),
+    adjustment_methods = c(
+      "Multivariable logistic regression (adjusted ROR)" = "logistic",
+      "Mantel-Haenszel stratified ROR" = "mh"
+    )
   )
 }
 

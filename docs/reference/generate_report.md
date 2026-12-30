@@ -36,6 +36,9 @@ generate_report(
   db_dirs = NULL,
   drug_category = NULL,
   ae_domain = NULL,
+  describe_by = "drug",
+  adjust_by = NULL,
+  adjust_method = "logistic",
   bilan_root = NULL,
   quiet = TRUE,
   ...
@@ -157,6 +160,21 @@ generate_report(
   Optional character vector of adverse event domain keys from
   [`ae_domains`](https://vanhungtran.github.io/adrReport/reference/ae_domains.md)
   (or `"all"`).
+
+- describe_by:
+
+  Optional grouping variable for baseline Table 1
+  ([`phv_describe_covariates`](https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.md)).
+  Default `"drug"`.
+
+- adjust_by:
+
+  Optional character vector of covariates to adjust ROR for
+  ([`adjusted_signal_detection`](https://vanhungtran.github.io/adrReport/reference/adjusted_signal_detection.md)).
+
+- adjust_method:
+
+  Adjustment method (`"logistic"` or `"mh"`).
 
 - bilan_root:
 

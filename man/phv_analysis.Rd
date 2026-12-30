@@ -30,7 +30,10 @@ phv_analysis(
   databases = "faers",
   db_dirs = NULL,
   drug_category = NULL,
-  ae_domain = NULL
+  ae_domain = NULL,
+  describe_by = NULL,
+  adjust_by = NULL,
+  adjust_method = "logistic"
 )
 }
 \arguments{
@@ -119,6 +122,20 @@ any explicitly named \code{drugs}.}
 from \code{\link{ae_domains}} (or \code{"all"}). Automatically populates
 \code{event_groups} via \code{\link{ae_domain_terms}} so domain-level
 disproportionality signals are computed in \code{res$group_signals}.}
+
+\item{describe_by}{Optional grouping variable passed to
+\code{\link{phv_describe_covariates}} (e.g. \code{"drug"},
+\code{"drug_category"}, \code{"source_db"}, or any covariate column) to
+build a baseline Table 1 in \code{res$covariate_table}.}
+
+\item{adjust_by}{Optional character vector of covariate column names passed
+to \code{\link{adjusted_signal_detection}} (e.g. \code{c("sex",
+"age_group", "region")}) to compute covariate-adjusted RORs in
+\code{res$adjusted_signals}.}
+
+\item{adjust_method}{Adjustment method (\code{"logistic"} or \code{"mh"})
+passed to \code{\link{adjusted_signal_detection}}. Default
+\code{"logistic"}.}
 }
 \value{
 A list with components:
