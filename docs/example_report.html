@@ -1472,16 +1472,17 @@ Report</h1>
 <h3 class="subtitle">Multi-database spontaneous-report
 disproportionality analysis</h3>
 <h4 class="author">adrReport</h4>
-<h4 class="date">2026-12-30 18:27:50</h4>
+<h4 class="date">2026-12-30 18:34:25</h4>
 
 </div>
 
 
 <style>
 :root {
---adr-navy: #0D2F55;
---adr-blue: #103F6F;
+--adr-navy: #071A33;
+--adr-blue: #0E3A66;
 --adr-teal: #0F766E;
+--adr-mint: #34D399;
 --adr-faers: #14613A;
 --adr-ev: #6A1B78;
 --adr-cvard: #1E64A8;
@@ -1490,100 +1491,250 @@ disproportionality analysis</h3>
 --adr-border: #DCE4EE;
 }
 body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 color: #1E293B;
-background-color: #FFFFFF;
+background-color: #F4F7FB;
+line-height: 1.62;
+}
+.main-container {
+max-width: 1220px !important;
+background: #FFFFFF;
+border-radius: 16px;
+box-shadow: 0 10px 36px rgba(13, 47, 85, 0.08);
+padding: 2rem 2.4rem 3rem !important;
+margin-top: 1.4rem;
+margin-bottom: 2.5rem;
 }
 #header.fluid-row {
 display: none;
 }
 h1, h2, h3, h4 {
-color: var(--adr-blue);
-letter-spacing: -0.01em;
+letter-spacing: -0.015em;
 }
 h2 {
-border-bottom: 2px solid #E2E8F0;
-padding-bottom: 0.35rem;
-margin-top: 2.1rem;
+color: var(--adr-blue);
+font-weight: 700;
+font-size: 1.45rem;
+background: linear-gradient(90deg, #F0F6FC 0%, #FFFFFF 100%);
+border-left: 5px solid var(--adr-teal);
+border-bottom: 1px solid #E2E8F0;
+border-radius: 0 8px 8px 0;
+padding: 0.55rem 0.95rem;
+margin-top: 2.4rem;
+margin-bottom: 1.1rem;
+}
+h3 {
+color: var(--adr-teal);
+font-weight: 700;
+font-size: 1.14rem;
+margin-top: 1.6rem;
+margin-bottom: 0.7rem;
 }
 .tocify {
 border: 1px solid var(--adr-border);
-border-radius: 10px;
-box-shadow: 0 4px 14px rgba(13, 47, 85, 0.07);
+border-radius: 12px;
+box-shadow: 0 6px 20px rgba(13, 47, 85, 0.08);
+background: #FFFFFF;
+overflow: hidden;
+}
+.tocify-header .tocify-item {
+font-size: 0.88rem;
+padding: 6px 12px;
+transition: background 0.15s ease, color 0.15s ease;
 }
 .tocify .list-group-item.active,
 .tocify .list-group-item.active:hover,
 .tocify .list-group-item.active:focus {
-background-color: var(--adr-blue);
-border-color: var(--adr-blue);
+background: linear-gradient(90deg, #0E3A66 0%, #0F766E 100%);
+border-color: transparent;
 color: #FFFFFF;
+font-weight: 600;
 }
+
 .adr-report-hero {
-background: linear-gradient(135deg, #0B2545 0%, #103F6F 52%, #0F766E 100%);
+background: linear-gradient(135deg, #071A33 0%, #0E3A66 50%, #0F766E 100%);
 color: #FFFFFF;
-border-radius: 14px;
-padding: 1.9rem 2rem 1.6rem;
-margin: 0.8rem 0 1.6rem;
-box-shadow: 0 12px 28px rgba(13, 47, 85, 0.18);
+border-radius: 16px;
+padding: 2.2rem 2.3rem 1.9rem;
+margin: 0 0 1.4rem;
+box-shadow: 0 16px 36px rgba(7, 26, 51, 0.22);
 position: relative;
 overflow: hidden;
+}
+.adr-report-hero::before {
+content: "";
+position: absolute;
+top: -70px;
+right: -60px;
+width: 280px;
+height: 280px;
+background: radial-gradient(circle, rgba(52, 211, 153, 0.25) 0%, rgba(52, 211, 153, 0) 70%);
+pointer-events: none;
+}
+.adr-report-hero::after {
+content: "";
+position: absolute;
+bottom: -90px;
+left: -50px;
+width: 240px;
+height: 240px;
+background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(56, 189, 248, 0) 70%);
+pointer-events: none;
+}
+.adr-eyebrow {
+display: inline-block;
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #A7F3D0;
+background: rgba(255, 255, 255, 0.1);
+border: 1px solid rgba(167, 243, 208, 0.32);
+padding: 0.22rem 0.72rem;
+border-radius: 999px;
+margin-bottom: 0.75rem;
 }
 .adr-report-hero h1 {
 color: #FFFFFF !important;
 font-weight: 800;
-font-size: 2rem;
-margin: 0 0 0.4rem 0;
+font-size: 2.15rem;
+line-height: 1.18;
+margin: 0 0 0.55rem 0;
 border: none;
 }
 .adr-report-hero p.adr-sub {
 color: #E2EEFA;
-font-size: 1.02rem;
-margin: 0 0 1rem 0;
+font-size: 1.04rem;
+margin: 0 0 0.9rem 0;
+max-width: 820px;
 }
 .adr-report-meta {
-font-size: 0.88rem;
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem 1.2rem;
+font-size: 0.84rem;
 color: #CBD5E1;
-margin-bottom: 1rem;
+margin-bottom: 1.15rem;
+padding-top: 0.55rem;
+border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 .adr-db-pills {
 display: flex;
 flex-wrap: wrap;
-gap: 0.45rem;
+gap: 0.5rem;
 }
 .adr-pill {
 display: inline-flex;
 align-items: center;
-padding: 0.28rem 0.78rem;
+padding: 0.3rem 0.82rem;
 border-radius: 999px;
 font-size: 0.8rem;
 font-weight: 700;
 letter-spacing: 0.02em;
 color: #FFFFFF;
-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+border: 1px solid rgba(255, 255, 255, 0.22);
+box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
 }
 .adr-pill-faers { background: var(--adr-faers); }
 .adr-pill-ev { background: var(--adr-ev); }
 .adr-pill-cvard { background: var(--adr-cvard); }
 .adr-pill-jader { background: var(--adr-jader); }
 .adr-pill-other { background: #334155; }
-table.table thead th, table thead th {
-background-color: #EEF4FA;
+
+.adr-kpi-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+gap: 0.95rem;
+margin: 0 0 1.8rem;
+}
+.adr-kpi {
+background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+border: 1px solid var(--adr-border);
+border-top: 4px solid var(--adr-teal);
+border-radius: 12px;
+padding: 0.95rem 1.1rem;
+box-shadow: 0 3px 10px rgba(13, 47, 85, 0.05);
+}
+.adr-kpi:nth-child(1) { border-top-color: var(--adr-faers); }
+.adr-kpi:nth-child(2) { border-top-color: var(--adr-cvard); }
+.adr-kpi:nth-child(3) { border-top-color: var(--adr-ev); }
+.adr-kpi:nth-child(4) { border-top-color: var(--adr-jader); }
+.adr-kpi-num {
+font-size: 1.55rem;
+font-weight: 800;
 color: var(--adr-navy);
-border-bottom: 2px solid #CBD5E1;
+line-height: 1.15;
+}
+.adr-kpi-lbl {
+font-size: 0.82rem;
+color: #475569;
+margin-top: 0.25rem;
+}
+
+table {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+border: 1px solid var(--adr-border);
+border-radius: 10px;
+overflow: hidden;
+margin: 1rem 0 1.4rem;
+font-size: 0.9rem;
+box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+table thead th {
+background: linear-gradient(180deg, #0E3A66 0%, #103F6F 100%);
+color: #FFFFFF !important;
+font-weight: 600;
+padding: 0.62rem 0.75rem;
+border-bottom: none !important;
+text-align: center;
+}
+table tbody td {
+padding: 0.52rem 0.72rem;
+border-top: 1px solid #E2E8F0;
+}
+table tbody tr:nth-child(even) {
+background-color: #F8FAFC;
+}
+table tbody tr:hover {
+background-color: #EEF6FF;
+}
+caption {
+caption-side: top;
+font-weight: 600;
+color: #334155;
+padding-bottom: 0.4rem;
+font-size: 0.92rem;
+}
+
+.figure {
+background: #FFFFFF;
+border: 1px solid #E2E8F0;
+border-radius: 12px;
+padding: 0.75rem 0.75rem 0.5rem;
+margin: 1.2rem 0 1.5rem;
+box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+text-align: center;
+}
+.figure p.caption {
+font-size: 0.85rem;
+color: #475569;
+font-style: italic;
+margin: 0.55rem 0 0.15rem;
 }
 .main-container img:not(.no-zoom),
 .figure img:not(.no-zoom),
 p img:not(.no-zoom) {
 cursor: zoom-in;
-border-radius: 8px;
-border: 1px solid #E2E8F0;
-padding: 4px;
+border-radius: 6px;
 background: #FFFFFF;
 transition: box-shadow 0.18s ease, transform 0.18s ease;
 }
 .main-container img:not(.no-zoom):hover,
 .figure img:not(.no-zoom):hover,
 p img:not(.no-zoom):hover {
-box-shadow: 0 8px 22px rgba(16, 63, 111, 0.18);
+box-shadow: 0 8px 22px rgba(16, 63, 111, 0.16);
 }
 
 #lbOverlay {
@@ -1702,16 +1853,23 @@ cursor: pointer;
 #lbSaveLink:hover { color: #0F766E; }
 </style>
 <div class="adr-report-hero">
+<div class="adr-eyebrow">
+Multi-Database Pharmacovigilance Report · adrReport v0.2.0
+</div>
 <h1>
 Pharmacovigilance Signal Detection Report
 </h1>
 <p class="adr-sub">
-Target event: <strong>Gastrointestinal haemorrhage</strong> · Screened
-drugs: <strong>aspirin, ibuprofen, warfarin, clopidogrel</strong>
+Target event: <strong>Gastrointestinal haemorrhage</strong> · Domains:
+<strong>gastrointestinal, cardiovascular, hematologic,
+neurologic</strong> · Screened drugs: <strong>aspirin, ibuprofen,
+warfarin, clopidogrel</strong>
 </p>
 <div class="adr-report-meta">
-Author: adrReport · Generated: 2026-12-30 18:27:50 · Click any figure to
-open curtain lightbox (Esc / ← / →)
+<p><span><strong>Author:</strong> adrReport</span>
+<span><strong>Generated:</strong> 2026-12-30 18:34:25</span>
+<span><strong>Tip:</strong> Click any figure for curtain-lightbox zoom
+(Esc / ← / →)</span></p>
 </div>
 <div class="adr-db-pills">
 <span class="adr-pill adr-pill-faers">FDA FAERS (US)</span> <span class="adr-pill adr-pill-ev">EMA EudraVigilance (EEA)</span> <span class="adr-pill adr-pill-cvard">Canada Vigilance (CVARD)</span> <span class="adr-pill adr-pill-jader">PMDA JADER (Japan)</span>
@@ -1719,6 +1877,40 @@ open curtain lightbox (Esc / ← / →)
 </div>
 <div id="study-design-analysis-configuration" class="section level2">
 <h2>1. Study design &amp; analysis configuration</h2>
+<div class="adr-kpi-grid">
+<div class="adr-kpi">
+<div class="adr-kpi-num">
+5,576
+</div>
+<div class="adr-kpi-lbl">
+Total unique cases analyzed
+</div>
+</div>
+<div class="adr-kpi">
+<div class="adr-kpi-num">
+4 Registries
+</div>
+<div class="adr-kpi-lbl">
+Analyzed independently per database
+</div>
+</div>
+<div class="adr-kpi">
+<div class="adr-kpi-num">
+4 Drugs · 4 Domains
+</div>
+<div class="adr-kpi-lbl">
+Screened therapeutic targets &amp; domains
+</div>
+</div>
+<div class="adr-kpi">
+<div class="adr-kpi-num">
+1 / 4
+</div>
+<div class="adr-kpi-lbl">
+Primary drug-event pairs flagged
+</div>
+</div>
+</div>
 <table>
 <colgroup>
 <col width="56%" />
@@ -11975,37 +12167,27 @@ registries.</li>
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-## [1] dplyr_1.2.1     ggplot2_4.0.3   adrReport_0.2.0 testthat_3.3.2 
+## [1] dplyr_1.2.1     ggplot2_4.0.3   adrReport_0.2.0
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] gtable_0.3.6        xfun_0.60           bslib_0.12.0       
-##  [4] htmlwidgets_1.6.4   devtools_2.5.2      processx_3.9.0     
-##  [7] callr_3.8.0         tzdb_0.5.0          pak_0.11.1         
-## [10] vctrs_0.7.3         tools_4.6.1         generics_0.1.4     
-## [13] tibble_3.3.1        pkgconfig_2.0.3     data.table_1.18.6.1
-## [16] RColorBrewer_1.1-3  S7_0.2.2            desc_1.4.3         
-## [19] assertthat_0.2.1    lifecycle_1.0.5     compiler_4.6.1     
-## [22] farver_2.1.2        stringr_1.6.0       textshaping_1.0.5  
-## [25] brio_1.1.5          rdtools_0.1.0       httpuv_1.6.17      
-## [28] maps_3.4.3          htmltools_0.5.9     usethis_3.2.2      
-## [31] sass_0.4.10         yaml_2.3.12         plotly_4.12.1      
-## [34] later_1.4.8         pillar_1.11.1       jquerylib_0.1.4    
-## [37] tidyr_1.3.2         ellipsis_0.3.3      DT_0.34.0          
-## [40] cachem_1.1.0        sessioninfo_1.2.4   mime_0.13          
-## [43] tidyselect_1.2.1    digest_0.6.39       stringi_1.8.9      
-## [46] purrr_1.2.2         arrow_25.0.1        labeling_0.4.3     
-## [49] rprojroot_2.1.1     fastmap_1.2.0       grid_4.6.1         
-## [52] cli_3.6.6           magrittr_2.0.5      patchwork_1.3.2    
-## [55] pkgbuild_1.4.8      withr_3.0.3         waldo_0.6.2        
-## [58] scales_1.4.0        promises_1.5.0      bit64_4.8.4        
-## [61] roxygen2_8.1.0      rmarkdown_2.31      httr_1.4.9         
-## [64] bit_4.6.0           otel_0.2.0          ragg_1.5.2         
-## [67] memoise_2.0.1       shiny_1.14.0        evaluate_1.0.5     
-## [70] knitr_1.51          viridisLite_0.4.3   rlang_1.3.0        
-## [73] Rcpp_1.1.2          xtable_1.8-8        glue_1.8.1         
-## [76] xml2_1.6.0          pkgload_1.5.3       rstudioapi_0.19.0  
-## [79] jsonlite_2.0.0      R6_2.6.1            systemfonts_1.3.2  
-## [82] fs_2.1.0</code></pre>
+##  [1] gtable_0.3.6        jsonlite_2.0.0      compiler_4.6.1     
+##  [4] maps_3.4.3          tidyselect_1.2.1    stringr_1.6.0      
+##  [7] tidyr_1.3.2         callr_3.8.0         jquerylib_0.1.4    
+## [10] scales_1.4.0        yaml_2.3.12         fastmap_1.2.0      
+## [13] R6_2.6.1            patchwork_1.3.2     labeling_0.4.3     
+## [16] generics_0.1.4      pak_0.11.1          knitr_1.51         
+## [19] tibble_3.3.1        RColorBrewer_1.1-3  bslib_0.12.0       
+## [22] pillar_1.11.1       rlang_1.3.0         stringi_1.8.9      
+## [25] cachem_1.1.0        xfun_0.60           S7_0.2.2           
+## [28] fs_2.1.0            sass_0.4.10         pkgload_1.5.3      
+## [31] otel_0.2.0          memoise_2.0.1       cli_3.6.6          
+## [34] withr_3.0.3         magrittr_2.0.5      digest_0.6.39      
+## [37] grid_4.6.1          processx_3.9.0      devtools_2.5.2     
+## [40] lifecycle_1.0.5     vctrs_0.7.3         data.table_1.18.6.1
+## [43] evaluate_1.0.5      glue_1.8.1          farver_2.1.2       
+## [46] sessioninfo_1.2.4   pkgbuild_1.4.8      rmarkdown_2.31     
+## [49] purrr_1.2.2         tools_4.6.1         usethis_3.2.2      
+## [52] pkgconfig_2.0.3     ellipsis_0.3.3      htmltools_0.5.9</code></pre>
 </details>
 <script>
 (function() {
