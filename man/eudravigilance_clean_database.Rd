@@ -43,5 +43,5 @@ Economic Area (\code{eea_only = TRUE}) and spontaneous reports
 (\code{spontaneous_only = TRUE}), deduplicates across substance files by
 \code{EU Local Number}, expands \code{<BR><BR>}-delimited suspect drug and
 reaction lists, and returns a tidy \code{data.frame} in the standard
-\code{faersReport} schema.
+\code{adrReport} schema.
 }

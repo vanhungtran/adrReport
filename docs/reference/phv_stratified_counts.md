@@ -35,7 +35,7 @@ phv_stratified_counts(
 - covariate:
 
   Character; column name to stratify by (one of
-  [`faers_covariates`](https://vanhungtran.github.io/faersReport/reference/faers_covariates.md)).
+  [`faers_covariates`](https://vanhungtran.github.io/adrReport/reference/faers_covariates.md)).
 
 - drug_col, event_col:
 
@@ -50,7 +50,7 @@ A `data.frame` with one row per drug x covariate level, and columns
 ## Examples
 
 ``` r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
                                "Gastrointestinal haemorrhage", "severity")

@@ -1,29 +1,30 @@
 ---
-title: "faersReport: Automated FAERS Pharmacovigilance Reports and Dashboard"
+title: "adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting"
 author: "Van Hung Huynh-Tran"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{faersReport}
+  %\VignetteIndexEntry{adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, collapse = TRUE, warning = FALSE, message = FALSE)
-library(faersReport)
+library(adrReport)
 ```
 
 # Introduction
 
-`faersReport` wraps the Bioconductor [`faers`](https://github.com/WangLabCSU/faers)
-framework with an interactive Shiny dashboard and automatic HTML report
-generation. Given a **disease** (MedDRA preferred term), a set of **drugs** and
-an analysis **period**, it loads FAERS data and runs disproportionality signal
-detection (ROR, PRR, BCPNN, EBGM), optionally stratified by covariates,
-screened against an active comparator instead of the whole database, and
-recoded through a drug-name dictionary so brand names and synonyms count
-toward their generic.
+`adrReport` is a self-contained multi-database pharmacovigilance package for
+FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance,
+with an interactive Shiny dashboard and automatic HTML report generation.
+Given a **disease** (MedDRA preferred term or clinical event group), a set of
+**drugs**, and an analysis **period**, it downloads or loads spontaneous-report
+data and runs disproportionality signal detection (ROR, PRR, BCPNN, EBGM),
+optionally stratified by covariates, screened against an active comparator,
+and recoded through a drug-name dictionary so brand names and active
+ingredients count toward their generic.
 
 # Data
 
@@ -31,20 +32,19 @@ toward their generic.
 
 `faers_load_data()` uses, in order:
 
-1. the Bioconductor `faers` package (full download/standardise/dedup),
-2. local FDA FAERS ASCII zips (`faers_ascii_YYYYqN.zip`), or
+1. pre-parsed Parquet tables (`load_faers_parquet()`),
+2. local FDA FAERS ASCII zips (`faers_ascii_YYYYqN.zip`, with optional
+   `download = TRUE`), or
 3. the bundled demo dataset.
 
-For the first two (real-data) strategies, `faers_derive_covariates()` runs
-automatically: it deduplicates FAERS case versions (keeping the latest
-`caseversion` per `caseid`) and derives `sex`/`age_group`/`region`/
-`reporter_type`/`severity`/`outcome` from the raw DEMO/OUTC tables, so
-covariate stratification (see below) works on real data, not just the
-bundled demo. Set `derive_covariates = FALSE` on `faers_load_data()` /
-`load_faers_ascii()` to skip this.
+For real-data strategies, `faers_derive_covariates()` runs automatically: it
+deduplicates FAERS case versions (keeping the latest `caseversion` per
+`caseid`) and derives `sex`/`age_group`/`region`/`reporter_type`/`severity`/
+`outcome` from raw DEMO/OUTC tables. Set `derive_covariates = FALSE` on
+`faers_load_data()` / `load_faers_ascii()` to skip this.
 
 ```{r load}
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo, stringsAsFactors = FALSE)
 head(d)
 ```
@@ -152,7 +152,7 @@ interpretation caveats" section.
 
 ## Multi-database download and cleaning
 
-`faersReport` supports downloading, cleaning, and harmonizing four major
+`adrReport` supports downloading, cleaning, and harmonizing four major
 spontaneous-reporting databases into the same case-level schema:
 
 ```{r multidb, eval=FALSE}

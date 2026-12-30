@@ -2,5 +2,6 @@
 
 ### Get started
 
-- [faersReport: Automated FAERS Pharmacovigilance Reports and
-  Dashboard](https://vanhungtran.github.io/faersReport/articles/faersReport.md):
+- [adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection,
+  and
+  Reporting](https://vanhungtran.github.io/adrReport/articles/adrReport.md):

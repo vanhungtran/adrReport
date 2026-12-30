@@ -31,7 +31,7 @@ phv_baseline_gglist(
 - ...:
 
   Passed to
-  [`phv_composition_ggplot`](https://vanhungtran.github.io/faersReport/reference/phv_composition_ggplot.md).
+  [`phv_composition_ggplot`](https://vanhungtran.github.io/adrReport/reference/phv_composition_ggplot.md).
 
 ## Value
 

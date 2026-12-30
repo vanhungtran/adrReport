@@ -61,7 +61,7 @@ covariate, so signals can be compared across subgroups (e.g. serious vs
 non-serious, male vs female).
 }
 \examples{
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 s <- stratified_signal(d, c("aspirin", "warfarin"),
                        "Gastrointestinal haemorrhage", "severity")

@@ -8,11 +8,9 @@ faers_load_data(
   year = 2021,
   quarters = NULL,
   dir = tempdir(),
-  format = "ascii",
   derive_covariates = TRUE,
   role_codes = "PS",
-  download = FALSE,
-  ...
+  download = FALSE
 )
 }
 \arguments{
@@ -23,16 +21,13 @@ Defaults to all four quarters.}
 
 \item{dir}{Directory where FAERS files live / will be downloaded to.}
 
-\item{format}{Passed to \code{faers::faers} when the Bioconductor package
-is used (\code{"ascii"} or \code{"xml"}).}
-
 \item{derive_covariates}{Logical; derive \code{sex}/\code{age_group}/
 \code{region}/\code{reporter_type}/\code{severity}/\code{outcome} from
 the raw DEMO/OUTC tables and deduplicate FAERS case versions (see
 \code{\link{faers_derive_covariates}}). Default \code{TRUE}. Applies to
-Parquet, Bioconductor \code{faers}, and local-ASCII strategies; has no
-effect on the bundled demo dataset (already case-level). Set \code{FALSE}
-to reproduce pre-covariate-derivation behavior.}
+Parquet and local-ASCII strategies; has no effect on the bundled demo
+dataset (already case-level). Set \code{FALSE} to reproduce
+pre-covariate-derivation behavior.}
 
 \item{role_codes}{Optional character vector of FAERS drug role codes to keep
 (e.g. \code{"PS"} or \code{c("PS", "SS")}). Defaults to \code{"PS"} for
@@ -41,9 +36,6 @@ local ASCII and Parquet ingestion; pass \code{NULL} to keep all roles.}
 \item{download}{Logical; if \code{TRUE} and local ASCII zips are missing
 for the requested \code{year}/\code{quarters}, download them from FDA via
 \code{\link{faers_download_ascii}} before parsing. Default \code{FALSE}.}
-
-\item{...}{Extra arguments passed to \code{faers::faers} (e.g.
-\code{file = "demo"}).}
 }
 \value{
 A \code{data.frame} with at least the columns \code{primaryid},
@@ -59,22 +51,19 @@ A \code{data.frame} with at least the columns \code{primaryid},
   duplicate case-versions removed via \code{message()}.
 }
 \description{
-This is the primary data-loading entry point. It uses four strategies, in
-order of preference:
+This is the primary FAERS data-loading entry point. It uses three
+self-contained strategies, in order of preference:
 \enumerate{
   \item If \code{dir} contains pre-parsed FAERS Parquet tables
         (\code{faers_demo_dedup.parquet} or \code{faers_demo.parquet} plus
         \code{faers_drug.parquet}) and the \pkg{arrow} package is installed,
         loads them with \code{\link{load_faers_parquet}}.
-  \item If the Bioconductor \pkg{faers} package is installed, calls
-        \code{faers::faers(year, quarters, dir = dir)} to download and parse
-        quarterly data (ASCII or XML as supported by the package).
   \item Otherwise, if \code{dir} contains local FDA \code{faers_ascii_*}
         zips covering the requested period (or if \code{download = TRUE},
         after downloading them with \code{\link{faers_download_ascii}}),
         parses them with \code{\link{load_faers_ascii}}.
   \item Otherwise returns the bundled demo dataset
-        (\code{system.file("extdata", "faers_demo.csv", package = "faersReport")})
+        (\code{system.file("extdata", "faers_demo.csv", package = "adrReport")})
         so downstream code always runs.
 }
 }

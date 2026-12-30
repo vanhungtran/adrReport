@@ -1,4 +1,4 @@
 library(testthat)
-library(faersReport)
+library(adrReport)
 
-test_check("faersReport")
+test_check("adrReport")

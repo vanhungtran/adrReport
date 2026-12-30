@@ -6,7 +6,7 @@ Economic Area (`eea_only = TRUE`) and spontaneous reports
 (`spontaneous_only = TRUE`), deduplicates across substance files by
 `EU Local Number`, expands `<BR><BR>`-delimited suspect drug and
 reaction lists, and returns a tidy `data.frame` in the standard
-`faersReport` schema.
+`adrReport` schema.
 
 ## Usage
 

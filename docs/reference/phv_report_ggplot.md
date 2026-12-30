@@ -1,4 +1,4 @@
-# Forest plot of a signal metric from [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)
+# Forest plot of a signal metric from [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)
 
 Renders a horizontal forest plot with 95 metric (ROR, PRR, IC or EBGM).
 A vertical reference line is drawn at the null value (1 for ratios, 0
@@ -20,7 +20,7 @@ phv_report_ggplot(
 - signals:
 
   Output of
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md).
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md).
 
 - metric:
 
@@ -41,7 +41,7 @@ A `ggplot` object.
 ## Examples
 
 ``` r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 sig <- signal_detection(d, c("aspirin", "ibuprofen"), "Gastrointestinal haemorrhage")
 phv_report_ggplot(sig, "ror")

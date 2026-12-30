@@ -1,7 +1,7 @@
 # Time-to-onset (TTO) distribution plot
 
 Visualizes output from
-[`compute_time_to_onset`](https://vanhungtran.github.io/faersReport/reference/compute_time_to_onset.md)
+[`compute_time_to_onset`](https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.md)
 either as stacked percentage bars across onset buckets (`"0-30"`,
 `"31-90"`, `"91-365"`, `">365"` days) or as boxplots of days to onset.
 
@@ -16,7 +16,7 @@ phv_tto_ggplot(tto, type = c("buckets", "boxplot"), title = NULL)
 - tto:
 
   Output of
-  [`compute_time_to_onset`](https://vanhungtran.github.io/faersReport/reference/compute_time_to_onset.md).
+  [`compute_time_to_onset`](https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.md).
 
 - type:
 

@@ -3,7 +3,7 @@
 For each drug x case, collapses multiple drug rows to a single preferred
 route bucket (systemic routes preferred over Local; otherwise
 Missing/unknown), then returns percent-stacked composition suitable for
-[`phv_route_ggplot`](https://vanhungtran.github.io/faersReport/reference/phv_route_ggplot.md).
+[`phv_route_ggplot`](https://vanhungtran.github.io/adrReport/reference/phv_route_ggplot.md).
 
 ## Usage
 
@@ -60,13 +60,13 @@ A `data.frame` with columns `drug`, `drug_label`, `drug_category`,
 
 Target drugs can be supplied as a vector (`drugs`), a therapeutic
 `category` from
-[`drug_catalog`](https://vanhungtran.github.io/faersReport/reference/drug_catalog.md),
+[`drug_catalog`](https://vanhungtran.github.io/adrReport/reference/drug_catalog.md),
 or both (intersection).
 
 ## Examples
 
 ``` r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo, stringsAsFactors = FALSE)
 mix <- phv_route_counts(d, category = "JAK inhibitors")
 head(mix)

@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>faersReport: Automated FAERS Pharmacovigilance Reports and Dashboard • faersReport</title>
+<title>adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting • adrReport</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="faersReport: Automated FAERS Pharmacovigilance Reports and Dashboard">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -18,7 +18,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-primary" data-bs-theme="dark" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="../index.html">faersReport</a>
+    <a class="navbar-brand me-2" href="../index.html">adrReport</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -29,7 +29,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="active nav-item"><a class="nav-link" href="../articles/faersReport.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../articles/adrReport.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
       </ul>
@@ -37,6 +37,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/vanhungtran/adrReport/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -50,14 +51,14 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>faersReport: Automated FAERS Pharmacovigilance Reports and Dashboard</h1>
+      <h1>adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting</h1>
                         <h4 data-toc-skip class="author">Van Hung
 Huynh-Tran</h4>
             
             <h4 data-toc-skip class="date">2026-12-30</h4>
       
-
-      <div class="d-none name"><code>faersReport.Rmd</code></div>
+      <small class="dont-index">Source: <a href="https://github.com/vanhungtran/adrReport/blob/HEAD/vignettes/adrReport.Rmd" class="external-link"><code>vignettes/adrReport.Rmd</code></a></small>
+      <div class="d-none name"><code>adrReport.Rmd</code></div>
     </div>
 
     
@@ -65,15 +66,17 @@ Huynh-Tran</h4>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p><code>faersReport</code> wraps the Bioconductor <a href="https://github.com/WangLabCSU/faers" class="external-link"><code>faers</code></a>
-framework with an interactive Shiny dashboard and automatic HTML report
-generation. Given a <strong>disease</strong> (MedDRA preferred term), a
-set of <strong>drugs</strong> and an analysis <strong>period</strong>,
-it loads FAERS data and runs disproportionality signal detection (ROR,
-PRR, BCPNN, EBGM), optionally stratified by covariates, screened against
-an active comparator instead of the whole database, and recoded through
-a drug-name dictionary so brand names and synonyms count toward their
-generic.</p>
+<p><code>adrReport</code> is a self-contained multi-database
+pharmacovigilance package for FDA FAERS, Canada Vigilance (CVARD), Japan
+PMDA JADER, and EMA EudraVigilance, with an interactive Shiny dashboard
+and automatic HTML report generation. Given a <strong>disease</strong>
+(MedDRA preferred term or clinical event group), a set of
+<strong>drugs</strong>, and an analysis <strong>period</strong>, it
+downloads or loads spontaneous-report data and runs disproportionality
+signal detection (ROR, PRR, BCPNN, EBGM), optionally stratified by
+covariates, screened against an active comparator, and recoded through a
+drug-name dictionary so brand names and active ingredients count toward
+their generic.</p>
 </div>
 <div class="section level2">
 <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
@@ -83,24 +86,20 @@ generic.</p>
 </h3>
 <p><code><a href="../reference/faers_load_data.html">faers_load_data()</a></code> uses, in order:</p>
 <ol style="list-style-type: decimal">
-<li>the Bioconductor <code>faers</code> package (full
-download/standardise/dedup),</li>
-<li>local FDA FAERS ASCII zips (<code>faers_ascii_YYYYqN.zip</code>),
-or</li>
+<li>pre-parsed Parquet tables (<code><a href="../reference/load_faers_parquet.html">load_faers_parquet()</a></code>),</li>
+<li>local FDA FAERS ASCII zips (<code>faers_ascii_YYYYqN.zip</code>,
+with optional <code>download = TRUE</code>), or</li>
 <li>the bundled demo dataset.</li>
 </ol>
-<p>For the first two (real-data) strategies,
-<code><a href="../reference/faers_derive_covariates.html">faers_derive_covariates()</a></code> runs automatically: it
-deduplicates FAERS case versions (keeping the latest
+<p>For real-data strategies, <code><a href="../reference/faers_derive_covariates.html">faers_derive_covariates()</a></code> runs
+automatically: it deduplicates FAERS case versions (keeping the latest
 <code>caseversion</code> per <code>caseid</code>) and derives
-<code>sex</code>/<code>age_group</code>/<code>region</code>/
-<code>reporter_type</code>/<code>severity</code>/<code>outcome</code>
-from the raw DEMO/OUTC tables, so covariate stratification (see below)
-works on real data, not just the bundled demo. Set
+<code>sex</code>/<code>age_group</code>/<code>region</code>/<code>reporter_type</code>/<code>severity</code>/
+<code>outcome</code> from raw DEMO/OUTC tables. Set
 <code>derive_covariates = FALSE</code> on <code><a href="../reference/faers_load_data.html">faers_load_data()</a></code>
 / <code><a href="../reference/load_faers_ascii.html">load_faers_ascii()</a></code> to skip this.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"faers_demo.csv"</span>, package <span class="op">=</span> <span class="st">"faersReport"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"faers_demo.csv"</span>, package <span class="op">=</span> <span class="st">"adrReport"</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">demo</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span>
 <span><span class="co">##   primaryid seq role_cod      drugname             drug_category   route</span></span>
@@ -157,7 +156,7 @@ works on real data, not just the bundled demo. Set
 </h3>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/phv_report_ggplot.html">phv_report_ggplot</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">signals</span>, <span class="st">"ror"</span>, title <span class="op">=</span> <span class="st">"Reporting Odds Ratio (ROR)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="faersReport_files/figure-html/plots-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="adrReport_files/figure-html/plots-1.png" class="r-plt" alt="" width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="dictionary-based-drug-name-matching">Dictionary-based drug-name matching<a class="anchor" aria-label="anchor" href="#dictionary-based-drug-name-matching"></a>
@@ -224,7 +223,7 @@ Choose a single drug, a <code><a href="../reference/drug_catalog.html">drug_cata
 subset:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/phv_route_ggplot.html">phv_route_ggplot</a></span><span class="op">(</span><span class="va">d</span>, category <span class="op">=</span> <span class="st">"JAK inhibitors"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="faersReport_files/figure-html/route-mix-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="adrReport_files/figure-html/route-mix-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/phv_route_counts.html">phv_route_counts</a></span><span class="op">(</span><span class="va">d</span>, drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"methotrexate"</span><span class="op">)</span><span class="op">)</span><span class="op">[</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"drug"</span>, <span class="st">"bucket"</span>, <span class="st">"n"</span>, <span class="st">"pct"</span><span class="op">)</span><span class="op">]</span></span>
@@ -256,7 +255,7 @@ interpretation caveats” section.</p>
 <div class="section level3">
 <h3 id="multi-database-download-and-cleaning">Multi-database download and cleaning<a class="anchor" aria-label="anchor" href="#multi-database-download-and-cleaning"></a>
 </h3>
-<p><code>faersReport</code> supports downloading, cleaning, and
+<p><code>adrReport</code> supports downloading, cleaning, and
 harmonizing four major spontaneous-reporting databases into the same
 case-level schema:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
@@ -304,7 +303,7 @@ severity/outcome/indication/role definitions, and
 <span><span class="co">## 5 serious_only upadacitinib  8  8.509014  3.901411  18.55824   TRUE</span></span>
 <span><span class="co">## 6 serious_only  abrocitinib  4  4.964904  1.734157  14.21455   TRUE</span></span>
 <span><span class="fu"><a href="../reference/phv_sensitivity_ggplot.html">phv_sensitivity_ggplot</a></span><span class="op">(</span><span class="va">sens</span>, metric <span class="op">=</span> <span class="st">"ror"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="faersReport_files/figure-html/paper-modules-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="adrReport_files/figure-html/paper-modules-1.png" class="r-plt" alt="" width="672"></p>
 </div>
 </div>
 <div class="section level2">
@@ -349,7 +348,7 @@ severity/outcome/indication/role definitions, and
 <span><span class="co">## [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## other attached packages:</span></span>
-<span><span class="co">## [1] faersReport_0.2.0</span></span>
+<span><span class="co">## [1] adrReport_0.2.0</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## loaded via a namespace (and not attached):</span></span>
 <span><span class="co">##  [1] gtable_0.3.6       jsonlite_2.0.0     dplyr_1.2.1        compiler_4.6.1    </span></span>

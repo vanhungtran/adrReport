@@ -14,10 +14,6 @@
 #' @usage lhs \%>\% rhs
 NULL
 
-.faers_available <- function() {
-  requireNamespace("faers", quietly = TRUE)
-}
-
 #' Resolve the first present column name from a list of candidates
 #'
 #' Real FAERS ASCII files drift across vintages (e.g. \code{sex} was
@@ -27,11 +23,6 @@ NULL
 .pick_col <- function(df, candidates, default = NA_character_) {
   hit <- candidates[candidates %in% names(df)]
   if (length(hit)) hit[1] else default
-}
-
-.faers_bg <- function(year) {
-  if (!.faers_available()) return(FALSE)
-  tryCatch(faers::faers_available(year), error = function(e) FALSE)
 }
 
 .norm_text <- function(x) {

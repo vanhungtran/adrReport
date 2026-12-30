@@ -19,7 +19,7 @@ flag_event_groups(data, event_groups, event_col = "pt", prefix = "")
 - event_groups:
 
   Named list, `data.frame`, or dictionary path accepted by
-  [`read_event_dictionary`](https://vanhungtran.github.io/faersReport/reference/read_event_dictionary.md).
+  [`read_event_dictionary`](https://vanhungtran.github.io/adrReport/reference/read_event_dictionary.md).
 
 - event_col:
 

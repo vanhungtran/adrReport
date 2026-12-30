@@ -61,7 +61,7 @@ generate_report <- function(disease, drugs,
                             dir = tempdir(),
                             output_file = NULL, output_dir = ".",
                             methods = c("ROR", "PRR", "BCPNN", "EBGM"),
-                            min_cases = 3, author = "faersReport",
+                            min_cases = 3, author = "adrReport",
                             drug_dictionary = NULL, comparator = NULL,
                             indication_terms = NULL, expanded_indication = NULL,
                             exclude_indication = NULL, event_groups = NULL,
@@ -70,15 +70,15 @@ generate_report <- function(disease, drugs,
                             download = FALSE, run_sensitivity = TRUE,
                             bilan_root = NULL,
                             quiet = TRUE, ...) {
-  template <- system.file("rmd", "faers_report.Rmd", package = "faersReport")
+  template <- system.file("rmd", "adr_report.Rmd", package = "adrReport")
   if (template == "") {
-    stop("Report template not found; install faersReport from source.")
+    stop("Report template not found; install adrReport from source.")
   }
 
   if (is.null(output_file)) {
     ts <- format(Sys.time(), "%Y%m%d-%H%M%S")
     slug <- gsub("[^a-zA-Z0-9]+", "_", tolower(disease))
-    output_file <- paste0("faers_report_", slug, "_", ts, ".html")
+    output_file <- paste0("adr_report_", slug, "_", ts, ".html")
   }
 
   if (!dir.exists(output_dir)) dir.create(output_dir, recursive = TRUE)
@@ -94,7 +94,6 @@ generate_report <- function(disease, drugs,
     min_cases = min_cases,
     author = author,
     generated_at = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
-    faers_available = .faers_available(),
     drug_dictionary = drug_dictionary,
     comparator = comparator,
     indication_terms = indication_terms,

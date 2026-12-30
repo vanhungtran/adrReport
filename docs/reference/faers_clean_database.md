@@ -3,7 +3,7 @@
 Processes raw FDA FAERS ASCII quarterly zips across one or more years:
 
 1.  Optionally downloads missing quarterly zips via
-    [`faers_download_ascii`](https://vanhungtran.github.io/faersReport/reference/faers_download_ascii.md)
+    [`faers_download_ascii`](https://vanhungtran.github.io/adrReport/reference/faers_download_ascii.md)
     when `download = TRUE`.
 
 2.  Reads `DEMO`, `DRUG`, `REAC`, `INDI`, `OUTC`, and `THER` across all

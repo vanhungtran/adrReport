@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>faersReport • faersReport</title>
+<title>adrReport • adrReport</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="faersReport">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="adrReport">
 <meta name="description" content="Automated pharmacovigilance reports and dashboard for FDA FAERS - disproportionality signal detection (ROR/PRR/BCPNN/EBGM), covariate stratification, active comparators, and drug-name dictionary matching.
 ">
 <meta property="og:description" content="Automated pharmacovigilance reports and dashboard for FDA FAERS - disproportionality signal detection (ROR/PRR/BCPNN/EBGM), covariate stratification, active comparators, and drug-name dictionary matching.
@@ -22,7 +22,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-primary" data-bs-theme="dark" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="index.html">faersReport</a>
+    <a class="navbar-brand me-2" href="index.html">adrReport</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
@@ -33,7 +33,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="articles/faersReport.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/adrReport.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="articles/index.html">Articles</a></li>
       </ul>
@@ -41,7 +41,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/vanhungtran/faersReport/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/vanhungtran/adrReport/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -50,10 +50,10 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="faersreport">faersReport<a class="anchor" aria-label="anchor" href="#faersreport"></a>
+<div class="page-header"><h1 id="adrreport">adrReport<a class="anchor" aria-label="anchor" href="#adrreport"></a>
 </h1></div>
-<p>Automated pharmacovigilance reports and dashboard for <strong>FDA FAERS</strong> and multi-database spontaneous reporting (<strong>Canada Vigilance</strong>, <strong>Japan PMDA JADER</strong>, and <strong>Europe EMA EudraVigilance</strong>), built on top of the Bioconductor <a href="https://github.com/WangLabCSU/faers" class="external-link"><code>faers</code></a> framework.</p>
-<p><code>faersReport</code> turns pharmacovigilance analysis into a reproducible pipeline: download and clean raw databases, canonicalize drug names, restrict by indication or clinical event groups, run disproportionality signal detection (ROR, PRR, BCPNN, EBGM), sensitivity analyses, temporal/warning-period trends, and time-to-onset, and render an automatic HTML report or launch the Shiny dashboard.</p>
+<p>Self-contained multi-database pharmacovigilance toolkit for <strong>FDA FAERS</strong>, <strong>Canada Vigilance (CVARD)</strong>, <strong>Japan PMDA JADER</strong>, and <strong>Europe EMA EudraVigilance</strong>.</p>
+<p><code>adrReport</code> turns pharmacovigilance analysis into a reproducible pipeline: download and clean raw databases, canonicalize drug names, restrict by indication or clinical event groups, run disproportionality signal detection (ROR, PRR, BCPNN, EBGM), sensitivity analyses, temporal/warning-period trends, and time-to-onset, and render an automatic HTML report or launch the Shiny dashboard.</p>
 <div class="section level2">
 <h2 id="key-features">Key features<a class="anchor" aria-label="anchor" href="#key-features"></a>
 </h2>
@@ -61,7 +61,7 @@
 <li>
 <strong>Multi-database download &amp; cleaning</strong> — direct downloaders and harmonized cleaners for <strong>FDA FAERS</strong> (<code><a href="reference/faers_download_ascii.html">faers_download_ascii()</a></code>, <code><a href="reference/faers_clean_database.html">faers_clean_database()</a></code>, <code><a href="reference/load_faers_parquet.html">load_faers_parquet()</a></code>), <strong>Canada Vigilance</strong> (<code><a href="reference/canada_download.html">canada_download()</a></code>, <code><a href="reference/canada_clean_database.html">canada_clean_database()</a></code>), <strong>Japan PMDA JADER</strong> (<code><a href="reference/jader_download_instructions.html">jader_download_instructions()</a></code>, <code><a href="reference/jader_clean_database.html">jader_clean_database()</a></code>), and <strong>EMA EudraVigilance</strong> (<code><a href="reference/eudravigilance_download_instructions.html">eudravigilance_download_instructions()</a></code>, <code><a href="reference/eudravigilance_clean_database.html">eudravigilance_clean_database()</a></code>), plus unified dispatchers <code><a href="reference/pv_download_database.html">pv_download_database()</a></code> and <code><a href="reference/pv_clean_database.html">pv_clean_database()</a></code>.</li>
 <li>
-<strong>Flexible data loading</strong> — loads pre-parsed Parquet tables, Bioconductor <code>faers</code>, local FDA FAERS ASCII zips (with optional <code>download = TRUE</code>), or the bundled demo dataset so everything always runs.</li>
+<strong>Flexible data loading</strong> — loads pre-parsed Parquet tables, local FDA FAERS ASCII zips (with optional <code>download = TRUE</code>), or the bundled demo dataset so everything always runs.</li>
 <li>
 <strong>Real-data covariates &amp; deduplication</strong> — <code><a href="reference/faers_clean_database.html">faers_clean_database()</a></code> removes FDA-deleted case IDs (<code>*dele*.txt</code>), deduplicates case versions (<code>caseid</code> -&gt; latest <code>caseversion</code>/<code>fda_dt</code>/<code>init_fda_dt</code>/<code>primaryid</code>), and <code><a href="reference/faers_derive_covariates.html">faers_derive_covariates()</a></code> derives <code>sex</code>/<code>age_group</code>/<code>region</code>/ <code>reporter_type</code>/<code>severity</code>/<code>outcome</code> from raw DEMO/OUTC tables.</li>
 <li>
@@ -86,18 +86,13 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install from GitHub</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"vanhungtran/faersReport"</span><span class="op">)</span></span></code></pre></div>
-<p>Optionally install the underlying Bioconductor <code>faers</code> package:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"BiocManager"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
-<span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu"><a href="https://bioconductor.github.io/BiocManager/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="st">"faers"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"vanhungtran/adrReport"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">faersReport</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://vanhungtran.github.io/adrReport">adrReport</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># 1) Launch the interactive dashboard</span></span>
 <span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -113,7 +108,7 @@
 <div class="section level2">
 <h2 id="downloading-and-cleaning-databases">Downloading and cleaning databases<a class="anchor" aria-label="anchor" href="#downloading-and-cleaning-databases"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 1) FDA FAERS: download quarterly ASCII zips, remove FDA deleted cases,</span></span>
 <span><span class="co">#    deduplicate across quarters, and write clean Parquet tables</span></span>
 <span><span class="fu"><a href="reference/faers_download_ascii.html">faers_download_ascii</a></span><span class="op">(</span><span class="fl">2023</span><span class="op">:</span><span class="fl">2024</span>, quarters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"q1"</span>, <span class="st">"q2"</span>, <span class="st">"q3"</span>, <span class="st">"q4"</span><span class="op">)</span>, dir <span class="op">=</span> <span class="st">"./faers_raw"</span><span class="op">)</span></span>
@@ -136,8 +131,8 @@
 <h2 id="route-mix-plots">Route mix plots<a class="anchor" aria-label="anchor" href="#route-mix-plots"></a>
 </h2>
 <p>Case-level route composition for one drug, a catalog class, or a custom subset:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"faers_demo.csv"</span>, package <span class="op">=</span> <span class="st">"faersReport"</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"faers_demo.csv"</span>, package <span class="op">=</span> <span class="st">"adrReport"</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">demo</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># one drug</span></span>
@@ -156,7 +151,7 @@
 <h2 id="using-real-faers-data">Using real FAERS data<a class="anchor" aria-label="anchor" href="#using-real-faers-data"></a>
 </h2>
 <p>Point <code><a href="reference/faers_load_data.html">faers_load_data()</a></code> / <code><a href="reference/generate_report.html">generate_report()</a></code> at a directory containing FDA ASCII quarterly zips (<code>faers_ascii_YYYYqN.zip</code>) or cleaned Parquet tables:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
 <span>  disease    <span class="op">=</span> <span class="st">"Interstitial lung disease"</span>,</span>
 <span>  drugs      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pembrolizumab"</span>, <span class="st">"nivolumab"</span><span class="op">)</span>,</span>
@@ -209,7 +204,7 @@
 <div class="section level2">
 <h2 id="package-layout">Package layout<a class="anchor" aria-label="anchor" href="#package-layout"></a>
 </h2>
-<pre><code>faersReport/
+<pre><code>adrReport/
 ├── DESCRIPTION / NAMESPACE       # package metadata
 ├── R/                             # core functions
 │   ├── data-loading.R             # faers_download_ascii, faers_clean_database, load_faers_ascii/parquet
@@ -255,8 +250,8 @@
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/vanhungtran/faersReport/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/vanhungtran/faersReport/issues" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/vanhungtran/adrReport/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/vanhungtran/adrReport/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -273,7 +268,7 @@
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing faersReport</a></li>
+<li><a href="authors.html#citation">Citing adrReport</a></li>
 </ul>
 </div>
 

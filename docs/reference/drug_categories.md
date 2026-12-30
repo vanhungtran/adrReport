@@ -1,7 +1,7 @@
 # Available drug categories
 
 Unique therapeutic categories present in
-[`drug_catalog`](https://vanhungtran.github.io/faersReport/reference/drug_catalog.md).
+[`drug_catalog`](https://vanhungtran.github.io/adrReport/reference/drug_catalog.md).
 
 ## Usage
 

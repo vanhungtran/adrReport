@@ -1,5 +1,5 @@
 test_that("phv_analysis returns expected structure on demo data", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   res <- phv_analysis("Atopic dermatitis",
                       c("dupilumab", "tralokinumab", "upadacitinib"),
@@ -18,7 +18,7 @@ test_that("phv_analysis returns expected structure on demo data", {
 })
 
 test_that("comparator restricts the background and drops n_cases_comparator", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
 
   res_all <- phv_analysis("Atopic dermatitis", "dupilumab", data = d)
@@ -41,7 +41,7 @@ test_that("comparator restricts the background and drops n_cases_comparator", {
 })
 
 test_that("case counts are at case level, not row level", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   res <- phv_analysis("Atopic dermatitis", "dupilumab", data = d)
 
@@ -57,7 +57,7 @@ test_that("case counts are at case level, not row level", {
 })
 
 test_that("case counts fall back to rows when primaryid is absent", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   d$primaryid <- NULL
   res <- phv_analysis("Atopic dermatitis", "dupilumab", data = d)
@@ -66,7 +66,7 @@ test_that("case counts fall back to rows when primaryid is absent", {
 })
 
 test_that("faers_phv_signal_report returns rounded data.frame", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   s <- faers_phv_signal_report("Atopic dermatitis", "dupilumab", data = d)
   expect_true("ror" %in% names(s))
@@ -74,7 +74,7 @@ test_that("faers_phv_signal_report returns rounded data.frame", {
 })
 
 test_that("phv_report_ggplot builds a ggplot for each metric", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   sig <- signal_detection(d, c("dupilumab", "tralokinumab"), "Atopic dermatitis")
   p <- phv_report_ggplot(sig, "ror")

@@ -3,17 +3,17 @@
 Unified entry point across all four spontaneous-reporting databases:
 
 - `"faers"`: automated FDA FAERS ASCII download
-  ([`faers_download_ascii`](https://vanhungtran.github.io/faersReport/reference/faers_download_ascii.md)).
+  ([`faers_download_ascii`](https://vanhungtran.github.io/adrReport/reference/faers_download_ascii.md)).
 
 - `"canada"`: automated Health Canada CVARD download
-  ([`canada_download`](https://vanhungtran.github.io/faersReport/reference/canada_download.md)).
+  ([`canada_download`](https://vanhungtran.github.io/adrReport/reference/canada_download.md)).
 
 - `"jader"`: PMDA JADER manual download checklist and URLs
-  ([`jader_download_instructions`](https://vanhungtran.github.io/faersReport/reference/jader_download_instructions.md)).
+  ([`jader_download_instructions`](https://vanhungtran.github.io/adrReport/reference/jader_download_instructions.md)).
 
 - `"eudravigilance"`: EMA EudraVigilance Level 1 export checklist and
   URLs
-  ([`eudravigilance_download_instructions`](https://vanhungtran.github.io/faersReport/reference/eudravigilance_download_instructions.md)).
+  ([`eudravigilance_download_instructions`](https://vanhungtran.github.io/adrReport/reference/eudravigilance_download_instructions.md)).
 
 ## Usage
 

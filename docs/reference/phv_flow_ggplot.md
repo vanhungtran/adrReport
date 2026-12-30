@@ -19,7 +19,7 @@ phv_flow_ggplot(
 - flow:
 
   Output of
-  [`phv_case_flow`](https://vanhungtran.github.io/faersReport/reference/phv_case_flow.md),
+  [`phv_case_flow`](https://vanhungtran.github.io/adrReport/reference/phv_case_flow.md),
   or case-level data passed through to `phv_case_flow` when `drugs` is
   supplied.
 
@@ -34,7 +34,7 @@ phv_flow_ggplot(
 - ...:
 
   Extra arguments to
-  [`phv_case_flow`](https://vanhungtran.github.io/faersReport/reference/phv_case_flow.md).
+  [`phv_case_flow`](https://vanhungtran.github.io/adrReport/reference/phv_case_flow.md).
 
 ## Value
 

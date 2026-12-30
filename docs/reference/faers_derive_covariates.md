@@ -8,7 +8,7 @@ directly: they have to be derived from raw fields (`sex`/`gndr_cod`,
 `age`+`age_cod`, `reporter_country`/`occr_country`, `occp_cod`) and from
 the OUTC outcome-code table. This function does both steps and returns a
 table with exactly the six column names expected by
-[`faers_covariates`](https://vanhungtran.github.io/faersReport/reference/faers_covariates.md)
+[`faers_covariates`](https://vanhungtran.github.io/adrReport/reference/faers_covariates.md)
 (plus `primaryid` and the raw `age` in years), so its output can be
 merged straight onto any case-level drug/event table by `primaryid`.
 
@@ -30,8 +30,7 @@ faers_derive_covariates(
 - demo:
 
   Raw DEMO data.frame (one row per case \*version\*), as parsed from a
-  FAERS ASCII quarterly file or returned by
-  `faers::faers_get(obj, "demo")`.
+  FAERS ASCII quarterly file or Parquet table.
 
 - outc:
 

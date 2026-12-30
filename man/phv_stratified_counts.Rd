@@ -37,7 +37,7 @@ covariate (e.g. \code{sex}, \code{severity}). Useful for stacked-bar plots
 and for checking whether a signal is driven by a particular subgroup.
 }
 \examples{
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
                                "Gastrointestinal haemorrhage", "severity")

@@ -2,7 +2,7 @@
 
 Shared drug / class / domain labels and colours used by the manuscript
 figure builders
-([`generate_bilan_figures`](https://vanhungtran.github.io/faersReport/reference/generate_bilan_figures.md)).
+([`generate_bilan_figures`](https://vanhungtran.github.io/adrReport/reference/generate_bilan_figures.md)).
 
 ## Usage
 

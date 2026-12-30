@@ -39,5 +39,5 @@ extracts and nested zip-inside-zip releases) or an extracted directory of
 \code{drug_product_ingredients.txt}, \code{reactions.txt},
 \code{report_drug_indication.txt}). Merges Health Canada-linked duplicate
 reports via union-find, filters to suspect drugs when requested, and
-returns a tidy \code{data.frame} in the standard \code{faersReport} schema.
+returns a tidy \code{data.frame} in the standard \code{adrReport} schema.
 }

@@ -2,7 +2,7 @@
 
 Convenience helper for route-mix (and other) plots: pick a single drug,
 a subset of drugs, and/or an entire
-[`drug_catalog`](https://vanhungtran.github.io/faersReport/reference/drug_catalog.md)
+[`drug_catalog`](https://vanhungtran.github.io/adrReport/reference/drug_catalog.md)
 category.
 
 ## Usage
@@ -21,7 +21,7 @@ phv_resolve_drugs(drugs = NULL, category = NULL, catalog = drug_catalog())
 - category:
 
   Character; one or more categories from
-  [`drug_categories`](https://vanhungtran.github.io/faersReport/reference/drug_categories.md).
+  [`drug_categories`](https://vanhungtran.github.io/adrReport/reference/drug_categories.md).
   When both `drugs` and `category` are given, the intersection is
   returned.
 
@@ -29,7 +29,7 @@ phv_resolve_drugs(drugs = NULL, category = NULL, catalog = drug_catalog())
 
   Optional catalog `data.frame` with columns `drug` and `category`
   (defaults to
-  [`drug_catalog`](https://vanhungtran.github.io/faersReport/reference/drug_catalog.md)).
+  [`drug_catalog`](https://vanhungtran.github.io/adrReport/reference/drug_catalog.md)).
 
 ## Value
 

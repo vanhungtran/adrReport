@@ -26,9 +26,9 @@
 #' run_dashboard(port = 7788, launch.browser = TRUE)
 #' }
 run_dashboard <- function(...) {
-  app_dir <- system.file("shiny", package = "faersReport")
+  app_dir <- system.file("shiny", package = "adrReport")
   if (app_dir == "") {
-    stop("Shiny app not found; install faersReport from source.")
+    stop("Shiny app not found; install adrReport from source.")
   }
   shiny::runApp(appDir = app_dir, ...)
 }

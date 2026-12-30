@@ -55,7 +55,7 @@ A named numeric vector `c(a = , b = , c = , d = )`.
 ## Examples
 
 ``` r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 contingency_table(d, "aspirin", "Gastrointestinal haemorrhage")
 #>    a    b    c    d 

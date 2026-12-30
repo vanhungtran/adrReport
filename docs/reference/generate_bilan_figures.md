@@ -25,7 +25,7 @@ generate_bilan_figures(
 - which:
 
   Character vector of keys from
-  [`bilan_figure_keys`](https://vanhungtran.github.io/faersReport/reference/bilan_figure_keys.md),
+  [`bilan_figure_keys`](https://vanhungtran.github.io/adrReport/reference/bilan_figure_keys.md),
   or `"all"`.
 
 - out_dir:

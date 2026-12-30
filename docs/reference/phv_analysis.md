@@ -1,7 +1,7 @@
 # Run a full pharmacovigilance analysis for a disease and set of drugs
 
 Loads FAERS data (see
-[`faers_load_data`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)),
+[`faers_load_data`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)),
 filters to the target disease (preferred term) and drugs, and runs
 disproportionality signal detection. This is the main analysis function
 used by both the dashboard and the automatic report.
@@ -48,7 +48,7 @@ phv_analysis(
 - year, quarters:
 
   Period of interest (see
-  [`faers_load_data`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)).
+  [`faers_load_data`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)).
 
 - data:
 
@@ -62,7 +62,7 @@ phv_analysis(
 - methods:
 
   Signal detection methods (see
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)).
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)).
 
 - min_cases:
 
@@ -75,9 +75,9 @@ phv_analysis(
 - drug_dictionary:
 
   Optional drug-name dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
   to canonicalize both `data` and `drugs` before analysis (see
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)).
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)).
   `NULL` (default) preserves today's exact-string-match behavior.
 
 - comparator:
@@ -95,7 +95,7 @@ phv_analysis(
 
   Optional character vector of strict indication terms for
   indication-restricted analysis (see
-  [`flag_indications`](https://vanhungtran.github.io/faersReport/reference/flag_indications.md)).
+  [`flag_indications`](https://vanhungtran.github.io/adrReport/reference/flag_indications.md)).
 
 - expanded_indication:
 
@@ -110,13 +110,13 @@ phv_analysis(
 
   Optional clinical event group dictionary (named list, data.frame, or
   file path; see
-  [`signal_detection_groups`](https://vanhungtran.github.io/faersReport/reference/signal_detection_groups.md)).
+  [`signal_detection_groups`](https://vanhungtran.github.io/adrReport/reference/signal_detection_groups.md)).
 
 - drug_classes:
 
   Optional named list mapping drug classes to drug vectors for
   class-vs-class active-comparator contrasts (see
-  [`active_comparator_signals`](https://vanhungtran.github.io/faersReport/reference/active_comparator_signals.md)).
+  [`active_comparator_signals`](https://vanhungtran.github.io/adrReport/reference/active_comparator_signals.md)).
 
 - reference_drug:
 
@@ -126,28 +126,28 @@ phv_analysis(
 
   Optional regulatory warning date (`"YYYY-MM-DD"`) for pre/post-warning
   analysis
-  ([`warning_period_signals`](https://vanhungtran.github.io/faersReport/reference/warning_period_signals.md)).
+  ([`warning_period_signals`](https://vanhungtran.github.io/adrReport/reference/warning_period_signals.md)).
 
 - role_codes:
 
   Optional FAERS role codes passed to
-  [`faers_load_data`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)
+  [`faers_load_data`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)
   (e.g. `"PS"` or `c("PS", "SS")`).
 
 - download:
 
   Logical; passed to
-  [`faers_load_data`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)
+  [`faers_load_data`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)
   to download missing FDA ASCII zips automatically. Default `FALSE`.
 
 - run_sensitivity:
 
   Logical; if `TRUE`, also runs
-  [`phv_sensitivity_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_sensitivity_analysis.md),
-  [`calendar_year_signals`](https://vanhungtran.github.io/faersReport/reference/calendar_year_signals.md),
-  [`warning_period_signals`](https://vanhungtran.github.io/faersReport/reference/warning_period_signals.md)
+  [`phv_sensitivity_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.md),
+  [`calendar_year_signals`](https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.md),
+  [`warning_period_signals`](https://vanhungtran.github.io/adrReport/reference/warning_period_signals.md)
   (when `warning_date` is set), and
-  [`compute_time_to_onset`](https://vanhungtran.github.io/faersReport/reference/compute_time_to_onset.md)
+  [`compute_time_to_onset`](https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.md)
   (when date columns are present). Default `FALSE`.
 
 ## Value
@@ -182,7 +182,7 @@ A list with components:
 - signals:
 
   data.frame from
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)
 
 - summary:
 
@@ -203,32 +203,32 @@ A list with components:
 - sensitivity:
 
   optional data.frame from
-  [`phv_sensitivity_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_sensitivity_analysis.md)
+  [`phv_sensitivity_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.md)
 
 - calendar_signals:
 
   optional data.frame from
-  [`calendar_year_signals`](https://vanhungtran.github.io/faersReport/reference/calendar_year_signals.md)
+  [`calendar_year_signals`](https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.md)
 
 - warning_signals:
 
   optional data.frame from
-  [`warning_period_signals`](https://vanhungtran.github.io/faersReport/reference/warning_period_signals.md)
+  [`warning_period_signals`](https://vanhungtran.github.io/adrReport/reference/warning_period_signals.md)
 
 - group_signals:
 
   optional data.frame from
-  [`signal_detection_groups`](https://vanhungtran.github.io/faersReport/reference/signal_detection_groups.md)
+  [`signal_detection_groups`](https://vanhungtran.github.io/adrReport/reference/signal_detection_groups.md)
 
 - active_comparator:
 
   optional data.frame from
-  [`active_comparator_signals`](https://vanhungtran.github.io/faersReport/reference/active_comparator_signals.md)
+  [`active_comparator_signals`](https://vanhungtran.github.io/adrReport/reference/active_comparator_signals.md)
 
 - time_to_onset:
 
   optional list from
-  [`compute_time_to_onset`](https://vanhungtran.github.io/faersReport/reference/compute_time_to_onset.md)
+  [`compute_time_to_onset`](https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.md)
 
 ## Examples
 

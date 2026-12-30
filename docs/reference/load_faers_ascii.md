@@ -43,7 +43,7 @@ load_faers_ascii(
 
   Logical; derive covariate columns from DEMO/OUTC and deduplicate FAERS
   case versions across the whole requested period (see
-  [`faers_derive_covariates`](https://vanhungtran.github.io/faersReport/reference/faers_derive_covariates.md)).
+  [`faers_derive_covariates`](https://vanhungtran.github.io/adrReport/reference/faers_derive_covariates.md)).
   Default `TRUE`.
 
 - role_codes:

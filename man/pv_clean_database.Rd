@@ -2,7 +2,7 @@
 % Please edit documentation in R/multidb.R
 \name{pv_clean_database}
 \alias{pv_clean_database}
-\title{Clean and harmonize a pharmacovigilance database into the faersReport schema}
+\title{Clean and harmonize a pharmacovigilance database into the adrReport schema}
 \usage{
 pv_clean_database(db = c("faers", "canada", "jader", "eudravigilance"), ...)
 }

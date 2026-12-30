@@ -50,7 +50,7 @@ compute_time_to_onset(
 - drug_dictionary:
 
   Optional drug dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md).
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md).
 
 - max_days:
 

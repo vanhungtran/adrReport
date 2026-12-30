@@ -50,7 +50,7 @@ active_comparator_signals(
 - event_groups:
 
   Optional clinical event group dictionary accepted by
-  [`read_event_dictionary`](https://vanhungtran.github.io/faersReport/reference/read_event_dictionary.md).
+  [`read_event_dictionary`](https://vanhungtran.github.io/adrReport/reference/read_event_dictionary.md).
 
 - drug_classes:
 
@@ -88,7 +88,7 @@ active_comparator_signals(
 - drug_dictionary:
 
   Optional drug dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md).
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md).
 
 ## Value
 

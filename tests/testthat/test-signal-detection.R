@@ -42,7 +42,7 @@ test_that("bcpnn_signal computes IC bounds", {
 })
 
 test_that("signal_detection returns one row per drug-event pair", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   res <- signal_detection(d, c("aspirin", "ibuprofen"), "Atopic dermatitis")
   expect_equal(nrow(res), 2)
@@ -50,7 +50,7 @@ test_that("signal_detection returns one row per drug-event pair", {
 })
 
 test_that("signal_detection adds BH q-values that never gate `signal`", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   res <- signal_detection(d, c("aspirin", "ibuprofen", "dupilumab"), "Atopic dermatitis")
   expect_true(all(c("ror_q", "prr_q") %in% names(res)))
@@ -78,7 +78,7 @@ test_that("contingency_table background restricts all four cells", {
 })
 
 test_that("signal_detection comparator narrows the background consistently", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   res_all <- signal_detection(d, "dupilumab", "Atopic dermatitis")
   res_cmp <- signal_detection(d, "dupilumab", "Atopic dermatitis",
@@ -89,7 +89,7 @@ test_that("signal_detection comparator narrows the background consistently", {
 })
 
 test_that("a logical comparator that excludes the target drug warns", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   all_false <- rep(FALSE, nrow(d))
   expect_warning(

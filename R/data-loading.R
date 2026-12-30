@@ -182,22 +182,19 @@ faers_available_local <- function(year, quarters = NULL, dir = ".") {
 
 #' Load and parse FAERS data
 #'
-#' This is the primary data-loading entry point. It uses four strategies, in
-#' order of preference:
+#' This is the primary FAERS data-loading entry point. It uses three
+#' self-contained strategies, in order of preference:
 #' \enumerate{
 #'   \item If \code{dir} contains pre-parsed FAERS Parquet tables
 #'         (\code{faers_demo_dedup.parquet} or \code{faers_demo.parquet} plus
 #'         \code{faers_drug.parquet}) and the \pkg{arrow} package is installed,
 #'         loads them with \code{\link{load_faers_parquet}}.
-#'   \item If the Bioconductor \pkg{faers} package is installed, calls
-#'         \code{faers::faers(year, quarters, dir = dir)} to download and parse
-#'         quarterly data (ASCII or XML as supported by the package).
 #'   \item Otherwise, if \code{dir} contains local FDA \code{faers_ascii_*}
 #'         zips covering the requested period (or if \code{download = TRUE},
 #'         after downloading them with \code{\link{faers_download_ascii}}),
 #'         parses them with \code{\link{load_faers_ascii}}.
 #'   \item Otherwise returns the bundled demo dataset
-#'         (\code{system.file("extdata", "faers_demo.csv", package = "faersReport")})
+#'         (\code{system.file("extdata", "faers_demo.csv", package = "adrReport")})
 #'         so downstream code always runs.
 #' }
 #'
@@ -205,23 +202,19 @@ faers_available_local <- function(year, quarters = NULL, dir = ".") {
 #' @param quarters Character vector of quarters (\code{"q1"}..\code{"q4"}).
 #'   Defaults to all four quarters.
 #' @param dir Directory where FAERS files live / will be downloaded to.
-#' @param format Passed to \code{faers::faers} when the Bioconductor package
-#'   is used (\code{"ascii"} or \code{"xml"}).
 #' @param derive_covariates Logical; derive \code{sex}/\code{age_group}/
 #'   \code{region}/\code{reporter_type}/\code{severity}/\code{outcome} from
 #'   the raw DEMO/OUTC tables and deduplicate FAERS case versions (see
 #'   \code{\link{faers_derive_covariates}}). Default \code{TRUE}. Applies to
-#'   Parquet, Bioconductor \code{faers}, and local-ASCII strategies; has no
-#'   effect on the bundled demo dataset (already case-level). Set \code{FALSE}
-#'   to reproduce pre-covariate-derivation behavior.
+#'   Parquet and local-ASCII strategies; has no effect on the bundled demo
+#'   dataset (already case-level). Set \code{FALSE} to reproduce
+#'   pre-covariate-derivation behavior.
 #' @param role_codes Optional character vector of FAERS drug role codes to keep
 #'   (e.g. \code{"PS"} or \code{c("PS", "SS")}). Defaults to \code{"PS"} for
 #'   local ASCII and Parquet ingestion; pass \code{NULL} to keep all roles.
 #' @param download Logical; if \code{TRUE} and local ASCII zips are missing
 #'   for the requested \code{year}/\code{quarters}, download them from FDA via
 #'   \code{\link{faers_download_ascii}} before parsing. Default \code{FALSE}.
-#' @param ... Extra arguments passed to \code{faers::faers} (e.g.
-#'   \code{file = "demo"}).
 #'
 #' @return A \code{data.frame} with at least the columns \code{primaryid},
 #'   \code{year}, \code{quarter}, \code{drugname}, \code{role_cod},
@@ -241,20 +234,20 @@ faers_available_local <- function(year, quarters = NULL, dir = ".") {
 #' d <- faers_load_data(2021, c("q1", "q2"), dir = "./faers_data")
 #' }
 faers_load_data <- function(year = 2021, quarters = NULL,
-                            dir = tempdir(), format = "ascii",
+                            dir = tempdir(),
                             derive_covariates = TRUE,
                             role_codes = "PS",
-                            download = FALSE, ...) {
+                            download = FALSE) {
   quarters <- quarters %||% paste0("q", 1:4)
   quarters <- tolower(quarters)
 
-  # Strategy 0: pre-parsed FAERS Parquet directory ------------------------
+  # Strategy 1: pre-parsed FAERS Parquet directory ------------------------
   has_pq <- (file.exists(file.path(dir, "faers_demo_dedup.parquet")) ||
              file.exists(file.path(dir, "faers_demo.parquet"))) &&
             file.exists(file.path(dir, "faers_drug.parquet")) &&
             file.exists(file.path(dir, "faers_reac.parquet"))
   if (has_pq && requireNamespace("arrow", quietly = TRUE)) {
-    message("faersReport: loading pre-parsed FAERS Parquet files from ", dir)
+    message("adrReport: loading pre-parsed FAERS Parquet files from ", dir)
     df <- load_faers_parquet(dir, role_codes = role_codes,
                              derive_covariates = derive_covariates)
     if (!is.null(df) && nrow(df) > 0) {
@@ -263,29 +256,13 @@ faers_load_data <- function(year = 2021, quarters = NULL,
     }
   }
 
-  # Strategy 1: Bioconductor faers package -------------------------------
-  if (.faers_available()) {
-    message("faersReport: using Bioconductor 'faers' to load data.")
-    tryCatch({
-      obj <- faers::faers(year, quarters, dir = dir, format = format, ...)
-      df <- .faers_to_dataframe(obj, derive_covariates = derive_covariates)
-      if (!is.null(df) && nrow(df) > 0) {
-        .message_dedup_summary(df)
-        return(df)
-      }
-    }, error = function(e) {
-      message("faersReport: faers::faers() failed (", conditionMessage(e),
-              "); trying local ASCII.")
-    })
-  }
-
   # Strategy 2: local FDA ASCII zips (with optional auto-download) --------
   if (isTRUE(download) && !all(faers_available_local(year, quarters, dir = dir))) {
-    message("faersReport: downloading missing FDA FAERS ASCII zips to ", dir)
+    message("adrReport: downloading missing FDA FAERS ASCII zips to ", dir)
     faers_download_ascii(year, quarters, dir = dir)
   }
   if (all(faers_available_local(year, quarters, dir = dir))) {
-    message("faersReport: parsing local FAERS ASCII files in ", dir)
+    message("adrReport: parsing local FAERS ASCII files in ", dir)
     df <- load_faers_ascii(year, quarters, dir = dir,
                            clean_reactions = !is.null(role_codes),
                            role_codes = role_codes,
@@ -297,11 +274,11 @@ faers_load_data <- function(year = 2021, quarters = NULL,
   }
 
   # Strategy 3: bundled demo data ------------------------------------------
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   if (demo == "") {
-    stop("No demo data found; install faersReport from source to bundle it.")
+    stop("No demo data found; install adrReport from source to bundle it.")
   }
-  message("faersReport: no live data found - using bundled demo dataset.")
+  message("adrReport: no live data found - using bundled demo dataset.")
   d <- utils::read.csv(demo, stringsAsFactors = FALSE)
   # respect the requested period when the demo data carries year/quarter cols
   if ("year" %in% names(d) && "quarter" %in% names(d)) {
@@ -310,70 +287,12 @@ faers_load_data <- function(year = 2021, quarters = NULL,
   d
 }
 
-# Convert a faers object (FAERS/FAERSascii S4) into a tidy data.frame ----
-.faers_to_dataframe <- function(obj, derive_covariates = TRUE) {
-  if (is.null(obj)) return(NULL)
-  tryCatch({
-    # faers stores per-field data accessible via faers_get()
-    demo <- tryCatch(faers::faers_get(obj, "demo"), error = function(e) NULL)
-    drug <- tryCatch(faers::faers_get(obj, "drug"), error = function(e) NULL)
-    reac <- tryCatch(faers::faers_get(obj, "reac"), error = function(e) NULL)
-    indi <- tryCatch(faers::faers_get(obj, "indi"), error = function(e) NULL)
-    outc <- tryCatch(faers::faers_get(obj, "outc"), error = function(e) NULL)
-
-    if (is.null(drug) || is.null(reac)) return(NULL)
-
-    # "seq" vs "drug_seq" naming has varied across raw FAERS DRUG.txt
-    # vintages; .pick_col() resolves whichever the faers package returns.
-    seq_col <- .pick_col(drug, c("seq", "drug_seq"))
-    route_col <- .pick_col(drug, c("route", "route_cod"))
-    keep_drug <- c("primaryid", seq_col, "role_cod", "drugname")
-    if (!is.na(route_col)) keep_drug <- c(keep_drug, route_col)
-    dcols <- drug[, keep_drug, drop = FALSE]
-    names(dcols)[names(dcols) == seq_col] <- "seq"
-    if (!is.na(route_col) && route_col != "route") {
-      names(dcols)[names(dcols) == route_col] <- "route"
-    }
-    if (!"route" %in% names(dcols)) dcols$route <- NA_character_
-    # data.table's merge() (via S3 dispatch on its inputs) scales to real
-    # multi-million-row FAERS quarters far better than base merge();
-    # converting straight back to a plain data.frame keeps everything below
-    # identical to before this performance fix.
-    df <- as.data.frame(merge(
-      data.table::as.data.table(dcols),
-      data.table::as.data.table(reac[, c("primaryid", "pt"), drop = FALSE]),
-      by = "primaryid", all = TRUE, allow.cartesian = TRUE
-    ))
-    if (!is.null(indi)) {
-      ind <- unique(indi[, c("primaryid", "indi_pt"), drop = FALSE])
-      df <- as.data.frame(merge(
-        data.table::as.data.table(df), data.table::as.data.table(ind),
-        by = "primaryid", all.x = TRUE, allow.cartesian = TRUE
-      ))
-    }
-    df$year <- tryCatch(faers::faers_year(obj), error = function(e) NA)
-    df$quarter <- tryCatch(faers::faers_quarter(obj), error = function(e) NA)
-
-    if (isTRUE(derive_covariates) && !is.null(demo) && nrow(demo) > 0) {
-      df$primaryid <- as.character(df$primaryid)
-      cov <- faers_derive_covariates(demo, outc)
-      df <- df[df$primaryid %in% cov$data$primaryid, , drop = FALSE]
-      df <- as.data.frame(merge(
-        data.table::as.data.table(df), data.table::as.data.table(cov$data),
-        by = "primaryid", all.x = TRUE, allow.cartesian = TRUE
-      ))
-      attr(df, "dedup_summary") <- cov$dedup_summary
-    }
-    df
-  }, error = function(e) NULL)
-}
-
 # Message the dedup_summary attribute (if any) left by faers_derive_covariates
 .message_dedup_summary <- function(df) {
   ds <- attr(df, "dedup_summary")
   if (!is.null(ds)) {
     message(sprintf(
-      "faersReport: deduplicated %d raw DEMO rows to %d retained cases (%d duplicate case-versions removed).",
+      "adrReport: deduplicated %d raw DEMO rows to %d retained cases (%d duplicate case-versions removed).",
       ds$raw_rows, ds$retained_rows, ds$removed_rows
     ))
   }

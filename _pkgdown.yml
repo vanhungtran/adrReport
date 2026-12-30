@@ -1,12 +1,12 @@
 destination: docs
-url: https://vanhungtran.github.io/faersReport/
+url: https://vanhungtran.github.io/adrReport/
 
 template:
   bootstrap: 5
   bootswatch: flatly
 
 home:
-  title: faersReport
+  title: adrReport
   description: >
     Automated pharmacovigilance reports and dashboard for FDA FAERS -
     disproportionality signal detection (ROR/PRR/BCPNN/EBGM), covariate
@@ -20,7 +20,7 @@ navbar:
 reference:
 - title: Package overview
   contents:
-  - faersReport-package
+  - adrReport-package
 
 - title: Report generation & dashboard
   desc: The main entry points - render an HTML report or launch the Shiny app.
@@ -145,4 +145,4 @@ reference:
 articles:
 - title: Get started
   contents:
-  - faersReport
+  - adrReport

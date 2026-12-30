@@ -1,44 +1,45 @@
-# faersReport: Automated FAERS Pharmacovigilance Reports and Dashboard
+# adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting
 
 ## Introduction
 
-`faersReport` wraps the Bioconductor
-[`faers`](https://github.com/WangLabCSU/faers) framework with an
-interactive Shiny dashboard and automatic HTML report generation. Given
-a **disease** (MedDRA preferred term), a set of **drugs** and an
-analysis **period**, it loads FAERS data and runs disproportionality
-signal detection (ROR, PRR, BCPNN, EBGM), optionally stratified by
-covariates, screened against an active comparator instead of the whole
-database, and recoded through a drug-name dictionary so brand names and
-synonyms count toward their generic.
+`adrReport` is a self-contained multi-database pharmacovigilance package
+for FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA
+EudraVigilance, with an interactive Shiny dashboard and automatic HTML
+report generation. Given a **disease** (MedDRA preferred term or
+clinical event group), a set of **drugs**, and an analysis **period**,
+it downloads or loads spontaneous-report data and runs
+disproportionality signal detection (ROR, PRR, BCPNN, EBGM), optionally
+stratified by covariates, screened against an active comparator, and
+recoded through a drug-name dictionary so brand names and active
+ingredients count toward their generic.
 
 ## Data
 
 ### Loading data
 
-[`faers_load_data()`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)
+[`faers_load_data()`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)
 uses, in order:
 
-1.  the Bioconductor `faers` package (full download/standardise/dedup),
-2.  local FDA FAERS ASCII zips (`faers_ascii_YYYYqN.zip`), or
+1.  pre-parsed Parquet tables
+    ([`load_faers_parquet()`](https://vanhungtran.github.io/adrReport/reference/load_faers_parquet.md)),
+2.  local FDA FAERS ASCII zips (`faers_ascii_YYYYqN.zip`, with optional
+    `download = TRUE`), or
 3.  the bundled demo dataset.
 
-For the first two (real-data) strategies,
-[`faers_derive_covariates()`](https://vanhungtran.github.io/faersReport/reference/faers_derive_covariates.md)
+For real-data strategies,
+[`faers_derive_covariates()`](https://vanhungtran.github.io/adrReport/reference/faers_derive_covariates.md)
 runs automatically: it deduplicates FAERS case versions (keeping the
 latest `caseversion` per `caseid`) and derives
-`sex`/`age_group`/`region`/ `reporter_type`/`severity`/`outcome` from
-the raw DEMO/OUTC tables, so covariate stratification (see below) works
-on real data, not just the bundled demo. Set `derive_covariates = FALSE`
-on
-[`faers_load_data()`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)
+`sex`/`age_group`/`region`/`reporter_type`/`severity`/ `outcome` from
+raw DEMO/OUTC tables. Set `derive_covariates = FALSE` on
+[`faers_load_data()`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)
 /
-[`load_faers_ascii()`](https://vanhungtran.github.io/faersReport/reference/load_faers_ascii.md)
+[`load_faers_ascii()`](https://vanhungtran.github.io/adrReport/reference/load_faers_ascii.md)
 to skip this.
 
 ``` r
 
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo, stringsAsFactors = FALSE)
 head(d)
 ##   primaryid seq role_cod      drugname             drug_category   route
@@ -98,17 +99,17 @@ res$signals[, c("drug", "event", "a", "ror", "prr", "ebgm", "signal")]
 phv_report_ggplot(res$signals, "ror", title = "Reporting Odds Ratio (ROR)")
 ```
 
-![](faersReport_files/figure-html/plots-1.png)
+![](adrReport_files/figure-html/plots-1.png)
 
 ### Dictionary-based drug-name matching
 
 Real FAERS `drugname` values are messy free text - brand names, dose
 strings, manufacturer names - so an exact-string match under-counts a
 drug reported under anything but its bare generic name.
-[`match_drug_names()`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)
+[`match_drug_names()`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
 optionally recodes names through a small dictionary of brand/synonym
 variants;
-[`drug_dictionary_template()`](https://vanhungtran.github.io/faersReport/reference/drug_dictionary_template.md)
+[`drug_dictionary_template()`](https://vanhungtran.github.io/adrReport/reference/drug_dictionary_template.md)
 returns an empty, correctly-shaped skeleton to fill in.
 
 ``` r
@@ -123,7 +124,7 @@ match_drug_names(c("DUPIXENT 300MG/2ML SYRINGE", "aspirin"), dict)
 ```
 
 Pass it to
-[`phv_analysis()`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md)/[`signal_detection()`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)
+[`phv_analysis()`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)/[`signal_detection()`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)
 via `drug_dictionary = dict`. With no dictionary supplied (the default),
 matching is unchanged from a plain `tolower(trimws())` comparison.
 
@@ -166,10 +167,10 @@ res_ind$n_cases_comparator
 
 ### Route-of-administration mix
 
-[`phv_route_ggplot()`](https://vanhungtran.github.io/faersReport/reference/phv_route_ggplot.md)
+[`phv_route_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_route_ggplot.md)
 draws 100% stacked bars of case-level route composition (Oral /
 Subcutaneous / IV–IM / Local / Missing). Choose a single drug, a
-[`drug_catalog()`](https://vanhungtran.github.io/faersReport/reference/drug_catalog.md)
+[`drug_catalog()`](https://vanhungtran.github.io/adrReport/reference/drug_catalog.md)
 category, or any subset:
 
 ``` r
@@ -177,7 +178,7 @@ category, or any subset:
 phv_route_ggplot(d, category = "JAK inhibitors")
 ```
 
-![](faersReport_files/figure-html/route-mix-1.png)
+![](adrReport_files/figure-html/route-mix-1.png)
 
 ``` r
 
@@ -198,20 +199,20 @@ phv_route_counts(d, drugs = c("dupilumab", "methotrexate"))[,
 
 ### Multiplicity: `ror_q` / `prr_q`
 
-[`signal_detection()`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)
+[`signal_detection()`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)
 (and everything built on it) adds Benjamini-Hochberg q-values across the
 drug-event pairs screened in a single call. These rank pairs for
 follow-up; they do not turn the nominal, non-independent-report
 confidence intervals into a population-inference guarantee, and one
 call’s q-values do not bound the error rate across a report’s *other*
 runs (other strata, other comparators). Every report from
-[`generate_report()`](https://vanhungtran.github.io/faersReport/reference/generate_report.md)
+[`generate_report()`](https://vanhungtran.github.io/adrReport/reference/generate_report.md)
 states this, along with three other caveats, in its own “Limitations and
 interpretation caveats” section.
 
 ### Multi-database download and cleaning
 
-`faersReport` supports downloading, cleaning, and harmonizing four major
+`adrReport` supports downloading, cleaning, and harmonizing four major
 spontaneous-reporting databases into the same case-level schema:
 
 ``` r
@@ -239,14 +240,14 @@ d_ev <- pv_clean_database("eudravigilance", path = "./ev_raw")
 ### Clinical event groups, sensitivity, and temporal trends
 
 Beyond single preferred terms,
-[`signal_detection_groups()`](https://vanhungtran.github.io/faersReport/reference/signal_detection_groups.md)
+[`signal_detection_groups()`](https://vanhungtran.github.io/adrReport/reference/signal_detection_groups.md)
 screens curated clinical event domains,
-[`phv_sensitivity_analysis()`](https://vanhungtran.github.io/faersReport/reference/phv_sensitivity_analysis.md)
+[`phv_sensitivity_analysis()`](https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.md)
 checks signal stability across severity/outcome/indication/role
 definitions, and
-[`calendar_year_signals()`](https://vanhungtran.github.io/faersReport/reference/calendar_year_signals.md)
+[`calendar_year_signals()`](https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.md)
 /
-[`warning_period_signals()`](https://vanhungtran.github.io/faersReport/reference/warning_period_signals.md)
+[`warning_period_signals()`](https://vanhungtran.github.io/adrReport/reference/warning_period_signals.md)
 track reporting over time:
 
 ``` r
@@ -268,7 +269,7 @@ head(sens[, c("sensitivity", "drug", "a", "ror", "ror_lower", "ror_upper", "sign
 phv_sensitivity_ggplot(sens, metric = "ror")
 ```
 
-![](faersReport_files/figure-html/paper-modules-1.png)
+![](adrReport_files/figure-html/paper-modules-1.png)
 
 ## Report generation
 
@@ -315,7 +316,7 @@ sessionInfo()
 ## [1] stats     graphics  grDevices utils     datasets  methods   base     
 ## 
 ## other attached packages:
-## [1] faersReport_0.2.0
+## [1] adrReport_0.2.0
 ## 
 ## loaded via a namespace (and not attached):
 ##  [1] gtable_0.3.6       jsonlite_2.0.0     dplyr_1.2.1        compiler_4.6.1    

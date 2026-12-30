@@ -36,5 +36,5 @@ Reads JADER \code{demo*.csv}, \code{drug*.csv}, and \code{reac*.csv} (from
 a folder or directly from a downloaded PMDA ZIP archive), decodes
 CP932/Shift-JIS (with UTF-8 fallback), maps Japanese role, sex, and fiscal
 quarter fields, and returns a tidy \code{data.frame} in the standard
-\code{faersReport} schema.
+\code{adrReport} schema.
 }

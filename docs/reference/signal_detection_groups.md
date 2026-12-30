@@ -2,7 +2,7 @@
 
 Flags each case for presence of any preferred term in each clinical
 event group (via
-[`flag_event_groups`](https://vanhungtran.github.io/faersReport/reference/flag_event_groups.md))
+[`flag_event_groups`](https://vanhungtran.github.io/adrReport/reference/flag_event_groups.md))
 and computes ROR, PRR, BCPNN, and EBGM at the case level (one unit per
 unique `primaryid` when present). Mirrors
 `compute_primary_drug_signals()` in `paper1_faers_r/R/signals.R`.
@@ -36,7 +36,7 @@ signal_detection_groups(
 - event_groups:
 
   Named list, `data.frame`, or dictionary path accepted by
-  [`read_event_dictionary`](https://vanhungtran.github.io/faersReport/reference/read_event_dictionary.md).
+  [`read_event_dictionary`](https://vanhungtran.github.io/adrReport/reference/read_event_dictionary.md).
 
 - min_cases:
 
@@ -53,7 +53,7 @@ signal_detection_groups(
 - drug_dictionary:
 
   Optional drug dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md).
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md).
 
 - comparator:
 

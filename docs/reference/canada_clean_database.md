@@ -6,7 +6,7 @@ of `$`-delimited CVARD text tables (`reports.txt`, `report_links.txt`,
 `report_drug.txt`, `drug_product_ingredients.txt`, `reactions.txt`,
 `report_drug_indication.txt`). Merges Health Canada-linked duplicate
 reports via union-find, filters to suspect drugs when requested, and
-returns a tidy `data.frame` in the standard `faersReport` schema.
+returns a tidy `data.frame` in the standard `adrReport` schema.
 
 ## Usage
 

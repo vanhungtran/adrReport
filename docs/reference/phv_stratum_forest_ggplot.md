@@ -17,7 +17,7 @@ phv_stratum_forest_ggplot(
 - strat_signals:
 
   Output of
-  [`stratified_signal`](https://vanhungtran.github.io/faersReport/reference/stratified_signal.md).
+  [`stratified_signal`](https://vanhungtran.github.io/adrReport/reference/stratified_signal.md).
 
 - metric:
 

@@ -15,7 +15,7 @@
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo)
 #' sig <- signal_detection(d, c("aspirin", "ibuprofen"), "Gastrointestinal haemorrhage")
 #' phv_report_ggplot(sig, "ror")

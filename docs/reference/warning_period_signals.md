@@ -60,7 +60,7 @@ warning_period_signals(
 - drug_dictionary:
 
   Optional drug-name dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
   to canonicalize `data[[drug_col]]` and `drugs` before counting (e.g.
   so `"Dupixent"` rows count toward `"dupilumab"`). `NULL` (default)
   preserves today's exact-string-match behavior.
@@ -68,7 +68,7 @@ warning_period_signals(
 - comparator:
 
   Background/comparator passed to
-  [`contingency_table`](https://vanhungtran.github.io/faersReport/reference/contingency_table.md).
+  [`contingency_table`](https://vanhungtran.github.io/adrReport/reference/contingency_table.md).
   `NULL` (default) uses the whole of `data` as background, reproducing
   today's behavior. A character vector names comparator drug(s) - the
   background becomes that group's reports unioned with the target
@@ -79,4 +79,4 @@ warning_period_signals(
 ## Value
 
 A `data.frame` with column `warning_period` and all columns from
-[`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md).
+[`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md).

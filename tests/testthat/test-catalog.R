@@ -18,14 +18,14 @@ test_that("drug_categories returns sorted unique categories", {
 })
 
 test_that("demo data is annotated with drug_category", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   expect_true("drug_category" %in% names(d))
   expect_true(all(nzchar(d$drug_category)))
 })
 
 test_that("phv_analysis annotates signals with drug_category", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   res <- phv_analysis("Atopic dermatitis",
                       c("dupilumab", "upadacitinib"),

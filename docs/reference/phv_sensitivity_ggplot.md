@@ -1,7 +1,7 @@
 # Forest plot comparing signal estimates across sensitivity analyses
 
 Visualizes output from
-[`phv_sensitivity_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_sensitivity_analysis.md)
+[`phv_sensitivity_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.md)
 as a dodged horizontal forest plot across sensitivity definitions (e.g.
 primary, strict vs expanded indication, serious-only,
 hospitalization/death, PS vs PS+SS).
@@ -21,7 +21,7 @@ phv_sensitivity_ggplot(
 - sensitivity:
 
   Output of
-  [`phv_sensitivity_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_sensitivity_analysis.md).
+  [`phv_sensitivity_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.md).
 
 - metric:
 

@@ -1,7 +1,7 @@
 # Produce a formatted signal table for a report
 
 Wraps
-[`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md)
+[`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)
 and returns a clean, rounded data.frame ready to be printed by
 [`knitr::kable`](https://rdrr.io/pkg/knitr/man/kable.html) /
 [`DT::datatable`](https://rdrr.io/pkg/DT/man/datatable.html).
@@ -35,7 +35,7 @@ faers_phv_signal_report(
 - year, quarters:
 
   Period of interest (see
-  [`faers_load_data`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)).
+  [`faers_load_data`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)).
 
 - data:
 
@@ -53,9 +53,9 @@ faers_phv_signal_report(
 - drug_dictionary:
 
   Optional drug-name dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
   to canonicalize both `data` and `drugs` before analysis (see
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)).
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)).
   `NULL` (default) preserves today's exact-string-match behavior.
 
 - comparator:

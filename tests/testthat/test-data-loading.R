@@ -69,7 +69,7 @@ test_that("derive_covariates = FALSE reproduces the pre-derivation shape", {
 })
 
 test_that("demo fallback filters by year and quarter", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   full <- utils::read.csv(demo, stringsAsFactors = FALSE)
 
   expect_true(all(c("year", "quarter") %in% names(full)))

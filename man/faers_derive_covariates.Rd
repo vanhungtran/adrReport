@@ -15,8 +15,7 @@ faers_derive_covariates(
 }
 \arguments{
 \item{demo}{Raw DEMO data.frame (one row per case *version*), as parsed
-from a FAERS ASCII quarterly file or returned by
-\code{faers::faers_get(obj, "demo")}.}
+from a FAERS ASCII quarterly file or Parquet table.}
 
 \item{outc}{Optional raw OUTC data.frame (one or more outcome-code rows per
 \code{primaryid}). If \code{NULL}, every case is treated as not having a

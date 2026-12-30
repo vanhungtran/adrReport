@@ -20,7 +20,7 @@ phv_stacked_ggplot(
 - strat:
 
   Output of
-  [`phv_stratified_counts`](https://vanhungtran.github.io/faersReport/reference/phv_stratified_counts.md).
+  [`phv_stratified_counts`](https://vanhungtran.github.io/adrReport/reference/phv_stratified_counts.md).
 
 - disease:
 
@@ -42,7 +42,7 @@ A `ggplot` object.
 ## Examples
 
 ``` r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
                                "Gastrointestinal haemorrhage", "severity")

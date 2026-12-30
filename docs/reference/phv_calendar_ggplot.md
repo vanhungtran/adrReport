@@ -1,7 +1,7 @@
 # Calendar-year disproportionality trajectory plot
 
 Plots year-by-year signal estimates with 95
-[`calendar_year_signals`](https://vanhungtran.github.io/faersReport/reference/calendar_year_signals.md),
+[`calendar_year_signals`](https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.md),
 with an optional vertical reference line marking a regulatory warning
 date.
 
@@ -21,7 +21,7 @@ phv_calendar_ggplot(
 - cal_signals:
 
   Output of
-  [`calendar_year_signals`](https://vanhungtran.github.io/faersReport/reference/calendar_year_signals.md).
+  [`calendar_year_signals`](https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.md).
 
 - metric:
 

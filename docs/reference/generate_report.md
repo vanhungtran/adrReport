@@ -19,7 +19,7 @@ generate_report(
   output_dir = ".",
   methods = c("ROR", "PRR", "BCPNN", "EBGM"),
   min_cases = 3,
-  author = "faersReport",
+  author = "adrReport",
   drug_dictionary = NULL,
   comparator = NULL,
   indication_terms = NULL,
@@ -51,7 +51,7 @@ generate_report(
 - year, quarters:
 
   Period of interest (see
-  [`faers_load_data`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)).
+  [`faers_load_data`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)).
 
 - data:
 
@@ -87,41 +87,41 @@ generate_report(
 - drug_dictionary:
 
   Optional drug-name dictionary passed to
-  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md)
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)
   (see
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)).
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)).
 
 - comparator:
 
   Optional comparator/background passed to
-  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md)
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)
   (see its documentation for the accepted `NULL`/character/logical
   forms).
 
 - indication_terms, expanded_indication, exclude_indication:
 
   Optional indication restriction arguments forwarded to
-  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
 
 - event_groups:
 
   Optional clinical event group dictionary forwarded to
-  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
 
 - drug_classes, reference_drug:
 
   Optional active-comparator class/reference arguments forwarded to
-  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
 
 - warning_date:
 
   Optional regulatory warning date (`"YYYY-MM-DD"`) forwarded to
-  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
 
 - role_codes, download:
 
   Optional data-loading arguments forwarded to
-  [`phv_analysis`](https://vanhungtran.github.io/faersReport/reference/phv_analysis.md).
+  [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
 
 - run_sensitivity:
 
@@ -132,7 +132,7 @@ generate_report(
 
   Optional path to an ideaB/BILAN analysis repository. When provided,
   manuscript-style figures are regenerated via
-  [`generate_bilan_figures`](https://vanhungtran.github.io/faersReport/reference/generate_bilan_figures.md)
+  [`generate_bilan_figures`](https://vanhungtran.github.io/adrReport/reference/generate_bilan_figures.md)
   and embedded in the HTML report.
 
 - quiet:

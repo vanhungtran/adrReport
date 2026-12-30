@@ -59,7 +59,7 @@ Computes a 2x2 contingency table for every requested drug-event combination
 and applies ROR, PRR, BCPNN and EBGM, returning one row per pair.
 }
 \examples{
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 signal_detection(d, c("aspirin", "ibuprofen"), "Gastrointestinal haemorrhage")
 }

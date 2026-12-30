@@ -50,7 +50,7 @@ signal_detection(
 - drug_dictionary:
 
   Optional drug-name dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
   to canonicalize `data[[drug_col]]` and `drugs` before counting (e.g.
   so `"Dupixent"` rows count toward `"dupilumab"`). `NULL` (default)
   preserves today's exact-string-match behavior.
@@ -58,7 +58,7 @@ signal_detection(
 - comparator:
 
   Background/comparator passed to
-  [`contingency_table`](https://vanhungtran.github.io/faersReport/reference/contingency_table.md).
+  [`contingency_table`](https://vanhungtran.github.io/adrReport/reference/contingency_table.md).
   `NULL` (default) uses the whole of `data` as background, reproducing
   today's behavior. A character vector names comparator drug(s) - the
   background becomes that group's reports unioned with the target
@@ -78,7 +78,7 @@ never gate this flag).
 ## Examples
 
 ``` r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 signal_detection(d, c("aspirin", "ibuprofen"), "Gastrointestinal haemorrhage")
 #>         drug                        event  a  b   c    d    n      ror

@@ -1,15 +1,16 @@
-#' faersReport: Automated Pharmacovigilance Reports and Dashboard for FAERS
+#' adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting
 #'
-#' An end-to-end wrapper around the Bioconductor \code{faers} package that
-#' adds an interactive Shiny dashboard and parameterised report generation.
-#' Given analysis options (year/quarter), a disease (MedDRA preferred term or
-#' FAERS reaction term) and a set of drugs, the package loads FAERS data,
-#' runs disproportionality signal detection (ROR, PRR, chi-square, BCPNN,
-#' EBGM) and renders an automatic HTML report.
+#' Self-contained multi-database pharmacovigilance toolkit for downloading,
+#' cleaning, and harmonizing spontaneous adverse drug reaction reports from
+#' FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA
+#' EudraVigilance, running disproportionality signal detection (ROR, PRR,
+#' BCPNN, EBGM), sensitivity, temporal, and time-to-onset analyses, and
+#' rendering automated HTML reports or launching an interactive Shiny
+#' dashboard.
 #'
 #' @docType package
-#' @name faersReport-package
-#' @aliases faersReport
+#' @name adrReport-package
+#' @aliases adrReport
 #' @keywords internal
 "_PACKAGE"
 
@@ -22,17 +23,8 @@ utils::globalVariables(c(
 ))
 
 .onAttach <- function(libname, pkgname) {
-  faers_ok <- requireNamespace("faers", quietly = TRUE)
-  if (faers_ok) {
-    packageStartupMessage(
-      "faersReport: Bioconductor 'faers' detected - full pipeline available.\n",
-      "Use faers_load_data() to pull raw FAERS data, or run_dashboard() for the GUI."
-    )
-  } else {
-    packageStartupMessage(
-      "faersReport: Bioconductor 'faers' not installed - using self-contained mode\n",
-      "(local ASCII parsing + bundled demo data). Install it via:\n",
-      "  BiocManager::install('faers')"
-    )
-  }
+  packageStartupMessage(
+    "adrReport: multi-database pharmacovigilance ETL, signal detection & reporting.\n",
+    "Use pv_download_database() / pv_clean_database(), phv_analysis(), or run_dashboard()."
+  )
 }

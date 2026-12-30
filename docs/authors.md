@@ -6,12 +6,17 @@
 
 ## Citation
 
-Huynh-Tran V (2026). *faersReport: Automated Pharmacovigilance Reports
-and Dashboard for FAERS*. R package version 0.2.0.
+Source:
+[`DESCRIPTION`](https://github.com/vanhungtran/adrReport/blob/HEAD/DESCRIPTION)
+
+Huynh-Tran V (2026). *adrReport: Multi-Database Pharmacovigilance ETL,
+Signal Detection, and Reporting*. R package version 0.2.0,
+<https://vanhungtran.github.io/adrReport>.
 
     @Manual{,
-      title = {faersReport: Automated Pharmacovigilance Reports and Dashboard for FAERS},
+      title = {adrReport: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting},
       author = {Van Hung Huynh-Tran},
       year = {2026},
       note = {R package version 0.2.0},
+      url = {https://vanhungtran.github.io/adrReport},
     }

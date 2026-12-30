@@ -63,14 +63,14 @@ phv_sensitivity_analysis(
 - methods:
 
   Signal detection methods (see
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)).
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)).
 
 - drug_dictionary:
 
   Optional drug-name dictionary passed to
-  [`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)
+  [`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
   to canonicalize both `data` and `drugs` before analysis (see
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)).
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)).
   `NULL` (default) preserves today's exact-string-match behavior.
 
 - comparator:
@@ -87,7 +87,7 @@ phv_sensitivity_analysis(
 - strict_indication:
 
   Optional character vector of strict indication terms (passed to
-  [`flag_indications`](https://vanhungtran.github.io/faersReport/reference/flag_indications.md)).
+  [`flag_indications`](https://vanhungtran.github.io/adrReport/reference/flag_indications.md)).
 
 - expanded_indication:
 
@@ -100,6 +100,6 @@ phv_sensitivity_analysis(
 ## Value
 
 A `data.frame` combining
-[`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)
+[`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)
 results across all applicable sensitivity definitions, with a
 `sensitivity` column identifying each run.

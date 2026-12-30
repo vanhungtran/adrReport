@@ -1,11 +1,10 @@
-# faersReport
+# adrReport
 
-Automated pharmacovigilance reports and dashboard for **FDA FAERS** and
-multi-database spontaneous reporting (**Canada Vigilance**, **Japan PMDA JADER**,
-and **Europe EMA EudraVigilance**), built on top of the Bioconductor
-[`faers`](https://github.com/WangLabCSU/faers) framework.
+Self-contained multi-database pharmacovigilance toolkit for **FDA FAERS**,
+**Canada Vigilance (CVARD)**, **Japan PMDA JADER**, and **Europe EMA
+EudraVigilance**.
 
-`faersReport` turns pharmacovigilance analysis into a reproducible pipeline:
+`adrReport` turns pharmacovigilance analysis into a reproducible pipeline:
 download and clean raw databases, canonicalize drug names, restrict by
 indication or clinical event groups, run disproportionality signal detection
 (ROR, PRR, BCPNN, EBGM), sensitivity analyses, temporal/warning-period trends,
@@ -22,9 +21,9 @@ dashboard.
   EudraVigilance** (`eudravigilance_download_instructions()`,
   `eudravigilance_clean_database()`), plus unified dispatchers
   `pv_download_database()` and `pv_clean_database()`.
-- **Flexible data loading** — loads pre-parsed Parquet tables, Bioconductor
-  `faers`, local FDA FAERS ASCII zips (with optional `download = TRUE`), or the
-  bundled demo dataset so everything always runs.
+- **Flexible data loading** — loads pre-parsed Parquet tables, local FDA FAERS
+  ASCII zips (with optional `download = TRUE`), or the bundled demo dataset so
+  everything always runs.
 - **Real-data covariates & deduplication** — `faers_clean_database()` removes
   FDA-deleted case IDs (`*dele*.txt`), deduplicates case versions (`caseid` ->
   latest `caseversion`/`fda_dt`/`init_fda_dt`/`primaryid`), and
@@ -64,21 +63,13 @@ dashboard.
 ```r
 # install from GitHub
 install.packages("devtools")
-devtools::install_github("vanhungtran/faersReport")
-```
-
-Optionally install the underlying Bioconductor `faers` package:
-
-```r
-if (!requireNamespace("BiocManager", quietly = TRUE))
-  install.packages("BiocManager")
-BiocManager::install("faers")
+devtools::install_github("vanhungtran/adrReport")
 ```
 
 ## Quick start
 
 ```r
-library(faersReport)
+library(adrReport)
 
 # 1) Launch the interactive dashboard
 run_dashboard()
@@ -119,7 +110,7 @@ d_ev <- eudravigilance_clean_database("./ev_raw")
 Case-level route composition for one drug, a catalog class, or a custom subset:
 
 ```r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 
 # one drug
@@ -167,7 +158,7 @@ You can also upload a case-level CSV directly in the dashboard (columns
 ## Package layout
 
 ```
-faersReport/
+adrReport/
 ├── DESCRIPTION / NAMESPACE       # package metadata
 ├── R/                             # core functions
 │   ├── data-loading.R             # faers_download_ascii, faers_clean_database, load_faers_ascii/parquet

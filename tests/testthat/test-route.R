@@ -29,7 +29,7 @@ test_that("phv_resolve_drugs handles drug, class, and intersection", {
 })
 
 test_that("phv_route_counts and ggplot work for class and subset", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   expect_true("route" %in% names(d))
 

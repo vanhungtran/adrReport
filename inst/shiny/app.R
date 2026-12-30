@@ -1,5 +1,5 @@
 # FAERS Pharmacovigilance Dashboard -----------------------------------------
-# Part of the faersReport package. Launched via faersReport::run_dashboard().
+# Part of the adrReport package. Launched via adrReport::run_dashboard().
 
 suppressPackageStartupMessages({
   library(shiny)
@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
   library(plotly)
   library(ggplot2)
   library(dplyr)
-  library(faersReport)
+  library(adrReport)
 })
 
 # --- helpers --------------------------------------------------------------
@@ -29,7 +29,7 @@ suppressPackageStartupMessages({
 }
 
 .demo_data <- function() {
-  system.file("extdata", "faers_demo.csv", package = "faersReport")
+  system.file("extdata", "faers_demo.csv", package = "adrReport")
 }
 
 # --- UI -------------------------------------------------------------------
@@ -93,7 +93,7 @@ ui <- page_sidebar(
                   accept = c(".csv", "text/csv")),
         p(style = "font-size:0.85em; color:#888; margin-top:8px;",
           "If no CSV is uploaded, data is loaded from the selected period
-          (Bioconductor 'faers' or local ASCII), falling back to the bundled demo set.")
+          (Parquet tables or local ASCII zips), falling back to the bundled demo set.")
       )
     ),
     hr(),
@@ -171,7 +171,7 @@ server <- function(input, output, session) {
   report_url <- reactiveVal(NULL)
 
   # serve generated reports over HTTP so the iframe preview works
-  report_res_path <- file.path(tempdir(), "faersReport_www")
+  report_res_path <- file.path(tempdir(), "adrReport_www")
   dir.create(report_res_path, showWarnings = FALSE, recursive = TRUE)
   shiny::addResourcePath("faers_report_www", report_res_path)
   onStop(function() shiny::removeResourcePath("faers_report_www"))
@@ -200,7 +200,7 @@ server <- function(input, output, session) {
     faers_load_data(
       year = pd$year,
       quarters = pd$quarters,
-      dir = file.path(tempdir(), "faersReport_data")
+      dir = file.path(tempdir(), "adrReport_data")
     )
   }
 

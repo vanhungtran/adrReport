@@ -18,7 +18,7 @@ faers_route_bucket(route)
 ## Value
 
 A character vector the same length as `route`, with values in
-[`faers_route_buckets`](https://vanhungtran.github.io/faersReport/reference/faers_route_buckets.md)`()$levels`.
+[`faers_route_buckets`](https://vanhungtran.github.io/adrReport/reference/faers_route_buckets.md)`()$levels`.
 
 ## Examples
 

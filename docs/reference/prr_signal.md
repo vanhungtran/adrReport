@@ -13,7 +13,7 @@ prr_signal(a, b, c, d)
 - a, b, c, d:
 
   Cells of the 2x2 table (see
-  [`contingency_table`](https://vanhungtran.github.io/faersReport/reference/contingency_table.md)).
+  [`contingency_table`](https://vanhungtran.github.io/adrReport/reference/contingency_table.md)).
 
 ## Value
 

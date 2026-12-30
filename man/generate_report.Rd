@@ -15,7 +15,7 @@ generate_report(
   output_dir = ".",
   methods = c("ROR", "PRR", "BCPNN", "EBGM"),
   min_cases = 3,
-  author = "faersReport",
+  author = "adrReport",
   drug_dictionary = NULL,
   comparator = NULL,
   indication_terms = NULL,

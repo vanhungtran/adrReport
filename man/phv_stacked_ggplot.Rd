@@ -30,7 +30,7 @@ a stack of its covariate-level segments. Two panels are shown when
 \code{metric = "disease"} (disease reports vs total reports).
 }
 \examples{
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
                                "Gastrointestinal haemorrhage", "severity")

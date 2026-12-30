@@ -40,7 +40,7 @@ faers_covariates <- function() {
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo)
 #' strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
 #'                                "Gastrointestinal haemorrhage", "severity")
@@ -91,7 +91,7 @@ phv_stratified_counts <- function(data, drugs, disease, covariate,
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo)
 #' strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
 #'                                "Gastrointestinal haemorrhage", "severity")
@@ -155,7 +155,7 @@ phv_stacked_ggplot <- function(strat, disease = "disease",
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo)
 #' s <- stratified_signal(d, c("aspirin", "warfarin"),
 #'                        "Gastrointestinal haemorrhage", "severity")

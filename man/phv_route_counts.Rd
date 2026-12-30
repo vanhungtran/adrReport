@@ -49,7 +49,7 @@ Target drugs can be supplied as a vector (\code{drugs}), a therapeutic
 \code{category} from \code{\link{drug_catalog}}, or both (intersection).
 }
 \examples{
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo, stringsAsFactors = FALSE)
 mix <- phv_route_counts(d, category = "JAK inhibitors")
 head(mix)

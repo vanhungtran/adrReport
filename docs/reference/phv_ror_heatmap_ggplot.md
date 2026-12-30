@@ -17,7 +17,7 @@ phv_ror_heatmap_ggplot(
 - signals:
 
   Output of
-  [`signal_detection`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md)
+  [`signal_detection`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md)
   spanning multiple events, or case-level `data` with `drugs`/`events`.
 
 - metric:

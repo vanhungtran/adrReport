@@ -1,21 +1,21 @@
-Package: faersReport
+Package: adrReport
 Type: Package
-Title: Automated Pharmacovigilance Reports and Dashboard for FAERS
+Title: Multi-Database Pharmacovigilance ETL, Signal Detection, and Reporting
 Version: 0.2.0
 Authors@R: person("Van Hung", "Huynh-Tran", email = "tranhungydhcm@gmail.com",
     role = c("aut", "cre"))
-Description: An end-to-end wrapper around the Bioconductor 'faers' package
-    (WangLabCSU/faers) that adds an interactive Shiny dashboard and
-    parameterised report generation. Given analysis options (year/quarter),
-    a disease (MedDRA preferred term or FAERS reaction term) and a set of
-    drugs, the package downloads or loads FAERS data, runs disproportionality
-    signal detection (ROR, PRR, chi-square, BCPNN, EBGM) and renders an
-    automatic HTML report. Includes a self-contained fallback that parses raw
-    FDA FAERS ASCII quarterly files and a bundled demo dataset so it works
-    even when the Bioconductor 'faers' package is not installed.
+Description: Self-contained multi-database pharmacovigilance toolkit for
+    downloading, cleaning, and harmonizing spontaneous adverse drug reaction
+    reports from FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and
+    EMA EudraVigilance. Provides case-version deduplication, FDA deleted-case
+    removal, covariate derivation, drug-name and active-ingredient matching,
+    indication restriction, clinical event-group and active-comparator
+    disproportionality analysis (ROR, PRR, chi-square, BCPNN, EBGM),
+    sensitivity and temporal/warning-period analyses, time-to-onset, an
+    interactive Shiny dashboard, and automated HTML report generation.
 License: MIT + file LICENSE
-URL: https://vanhungtran.github.io/faersReport, https://github.com/vanhungtran/faersReport
-BugReports: https://github.com/vanhungtran/faersReport/issues
+URL: https://vanhungtran.github.io/adrReport, https://github.com/vanhungtran/adrReport
+BugReports: https://github.com/vanhungtran/adrReport/issues
 Encoding: UTF-8
 Depends:
     R (>= 4.1.0)
@@ -40,8 +40,6 @@ Imports:
     scales,
     grid
 Suggests:
-    BiocManager,
-    faers,
     knitr,
     kableExtra,
     testthat (>= 3.0.0),

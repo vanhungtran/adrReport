@@ -24,14 +24,14 @@ phv_route_ggplot(
 - mix:
 
   Output of
-  [`phv_route_counts`](https://vanhungtran.github.io/faersReport/reference/phv_route_counts.md),
+  [`phv_route_counts`](https://vanhungtran.github.io/adrReport/reference/phv_route_counts.md),
   or a case-level `data.frame` passed through to `phv_route_counts` when
   `drugs`/`category` are supplied.
 
 - drugs, category:
 
   Forwarded to
-  [`phv_route_counts`](https://vanhungtran.github.io/faersReport/reference/phv_route_counts.md)
+  [`phv_route_counts`](https://vanhungtran.github.io/adrReport/reference/phv_route_counts.md)
   when `mix` is raw case data.
 
 - title, subtitle:
@@ -45,12 +45,12 @@ phv_route_ggplot(
 - palette:
 
   Optional named colours for buckets; defaults to
-  [`faers_route_buckets`](https://vanhungtran.github.io/faersReport/reference/faers_route_buckets.md)`()$colours`.
+  [`faers_route_buckets`](https://vanhungtran.github.io/adrReport/reference/faers_route_buckets.md)`()$colours`.
 
 - ...:
 
   Extra arguments forwarded to
-  [`phv_route_counts`](https://vanhungtran.github.io/faersReport/reference/phv_route_counts.md)
+  [`phv_route_counts`](https://vanhungtran.github.io/adrReport/reference/phv_route_counts.md)
   when building counts from raw data.
 
 ## Value
@@ -60,7 +60,7 @@ A `ggplot` object.
 ## Examples
 
 ``` r
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo, stringsAsFactors = FALSE)
 phv_route_ggplot(d, category = "JAK inhibitors")
 

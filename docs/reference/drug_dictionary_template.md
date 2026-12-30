@@ -2,7 +2,7 @@
 
 Returns a correctly-shaped, empty data.frame for the long-form
 dictionary input accepted by
-[`match_drug_names`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md) -
+[`match_drug_names`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md) -
 no drug content, just the expected column names, ready to be filled in
 and written to a `.csv`.
 

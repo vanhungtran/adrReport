@@ -31,7 +31,7 @@ phv_bubble_ggplot(
 - events:
 
   Optional event list; default
-  [`phv_top_events`](https://vanhungtran.github.io/faersReport/reference/phv_top_events.md).
+  [`phv_top_events`](https://vanhungtran.github.io/adrReport/reference/phv_top_events.md).
 
 - n_events:
 

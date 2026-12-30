@@ -1,11 +1,10 @@
-# faersReport
+# adrReport
 
-Automated pharmacovigilance reports and dashboard for **FDA FAERS** and
-multi-database spontaneous reporting (**Canada Vigilance**, **Japan PMDA
-JADER**, and **Europe EMA EudraVigilance**), built on top of the
-Bioconductor [`faers`](https://github.com/WangLabCSU/faers) framework.
+Self-contained multi-database pharmacovigilance toolkit for **FDA
+FAERS**, **Canada Vigilance (CVARD)**, **Japan PMDA JADER**, and
+**Europe EMA EudraVigilance**.
 
-`faersReport` turns pharmacovigilance analysis into a reproducible
+`adrReport` turns pharmacovigilance analysis into a reproducible
 pipeline: download and clean raw databases, canonicalize drug names,
 restrict by indication or clinical event groups, run disproportionality
 signal detection (ROR, PRR, BCPNN, EBGM), sensitivity analyses,
@@ -16,77 +15,76 @@ automatic HTML report or launch the Shiny dashboard.
 
 - **Multi-database download & cleaning** — direct downloaders and
   harmonized cleaners for **FDA FAERS**
-  ([`faers_download_ascii()`](https://vanhungtran.github.io/faersReport/reference/faers_download_ascii.md),
-  [`faers_clean_database()`](https://vanhungtran.github.io/faersReport/reference/faers_clean_database.md),
-  [`load_faers_parquet()`](https://vanhungtran.github.io/faersReport/reference/load_faers_parquet.md)),
+  ([`faers_download_ascii()`](https://vanhungtran.github.io/adrReport/reference/faers_download_ascii.md),
+  [`faers_clean_database()`](https://vanhungtran.github.io/adrReport/reference/faers_clean_database.md),
+  [`load_faers_parquet()`](https://vanhungtran.github.io/adrReport/reference/load_faers_parquet.md)),
   **Canada Vigilance**
-  ([`canada_download()`](https://vanhungtran.github.io/faersReport/reference/canada_download.md),
-  [`canada_clean_database()`](https://vanhungtran.github.io/faersReport/reference/canada_clean_database.md)),
+  ([`canada_download()`](https://vanhungtran.github.io/adrReport/reference/canada_download.md),
+  [`canada_clean_database()`](https://vanhungtran.github.io/adrReport/reference/canada_clean_database.md)),
   **Japan PMDA JADER**
-  ([`jader_download_instructions()`](https://vanhungtran.github.io/faersReport/reference/jader_download_instructions.md),
-  [`jader_clean_database()`](https://vanhungtran.github.io/faersReport/reference/jader_clean_database.md)),
+  ([`jader_download_instructions()`](https://vanhungtran.github.io/adrReport/reference/jader_download_instructions.md),
+  [`jader_clean_database()`](https://vanhungtran.github.io/adrReport/reference/jader_clean_database.md)),
   and **EMA EudraVigilance**
-  ([`eudravigilance_download_instructions()`](https://vanhungtran.github.io/faersReport/reference/eudravigilance_download_instructions.md),
-  [`eudravigilance_clean_database()`](https://vanhungtran.github.io/faersReport/reference/eudravigilance_clean_database.md)),
+  ([`eudravigilance_download_instructions()`](https://vanhungtran.github.io/adrReport/reference/eudravigilance_download_instructions.md),
+  [`eudravigilance_clean_database()`](https://vanhungtran.github.io/adrReport/reference/eudravigilance_clean_database.md)),
   plus unified dispatchers
-  [`pv_download_database()`](https://vanhungtran.github.io/faersReport/reference/pv_download_database.md)
+  [`pv_download_database()`](https://vanhungtran.github.io/adrReport/reference/pv_download_database.md)
   and
-  [`pv_clean_database()`](https://vanhungtran.github.io/faersReport/reference/pv_clean_database.md).
-- **Flexible data loading** — loads pre-parsed Parquet tables,
-  Bioconductor `faers`, local FDA FAERS ASCII zips (with optional
-  `download = TRUE`), or the bundled demo dataset so everything always
-  runs.
+  [`pv_clean_database()`](https://vanhungtran.github.io/adrReport/reference/pv_clean_database.md).
+- **Flexible data loading** — loads pre-parsed Parquet tables, local FDA
+  FAERS ASCII zips (with optional `download = TRUE`), or the bundled
+  demo dataset so everything always runs.
 - **Real-data covariates & deduplication** —
-  [`faers_clean_database()`](https://vanhungtran.github.io/faersReport/reference/faers_clean_database.md)
+  [`faers_clean_database()`](https://vanhungtran.github.io/adrReport/reference/faers_clean_database.md)
   removes FDA-deleted case IDs (`*dele*.txt`), deduplicates case
   versions (`caseid` -\> latest
   `caseversion`/`fda_dt`/`init_fda_dt`/`primaryid`), and
-  [`faers_derive_covariates()`](https://vanhungtran.github.io/faersReport/reference/faers_derive_covariates.md)
+  [`faers_derive_covariates()`](https://vanhungtran.github.io/adrReport/reference/faers_derive_covariates.md)
   derives `sex`/`age_group`/`region`/
   `reporter_type`/`severity`/`outcome` from raw DEMO/OUTC tables.
 - **Drug-name & active-ingredient matching** —
-  [`match_drug_names()`](https://vanhungtran.github.io/faersReport/reference/match_drug_names.md)
+  [`match_drug_names()`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
   recodes messy free-text `drugname` (and optional `prod_ai`) to
   canonical generics via a brand/synonym dictionary.
 - **Indication restriction & clinical event groups** —
-  [`flag_indications()`](https://vanhungtran.github.io/faersReport/reference/flag_indications.md)
+  [`flag_indications()`](https://vanhungtran.github.io/adrReport/reference/flag_indications.md)
   supports strict/expanded indications with word-order-free matching and
   exclusions;
-  [`read_event_dictionary()`](https://vanhungtran.github.io/faersReport/reference/read_event_dictionary.md)
+  [`read_event_dictionary()`](https://vanhungtran.github.io/adrReport/reference/read_event_dictionary.md)
   and
-  [`flag_event_groups()`](https://vanhungtran.github.io/faersReport/reference/flag_event_groups.md)
+  [`flag_event_groups()`](https://vanhungtran.github.io/adrReport/reference/flag_event_groups.md)
   group MedDRA preferred terms into clinical safety domains;
-  [`exclude_multi_target_cases()`](https://vanhungtran.github.io/faersReport/reference/exclude_multi_target_cases.md)
+  [`exclude_multi_target_cases()`](https://vanhungtran.github.io/adrReport/reference/exclude_multi_target_cases.md)
   enforces clean single-agent exposures.
 - **Drug catalogue with therapeutic categories** — 130+ drugs grouped
   into 25 categories (NSAIDs, statins, anticoagulants, biologics, JAK
   inhibitors, checkpoint inhibitors, …).
 - **Disproportionality & paper-grade analyses** — ROR, PRR (+
   chi-square), BCPNN (IC), and EBGM with 95% CIs and BH FDR q-values
-  ([`signal_detection()`](https://vanhungtran.github.io/faersReport/reference/signal_detection.md),
-  [`signal_detection_groups()`](https://vanhungtran.github.io/faersReport/reference/signal_detection_groups.md)),
+  ([`signal_detection()`](https://vanhungtran.github.io/adrReport/reference/signal_detection.md),
+  [`signal_detection_groups()`](https://vanhungtran.github.io/adrReport/reference/signal_detection_groups.md)),
   structured active-comparator contrasts
-  ([`active_comparator_signals()`](https://vanhungtran.github.io/faersReport/reference/active_comparator_signals.md)),
+  ([`active_comparator_signals()`](https://vanhungtran.github.io/adrReport/reference/active_comparator_signals.md)),
   sensitivity analyses
-  ([`phv_sensitivity_analysis()`](https://vanhungtran.github.io/faersReport/reference/phv_sensitivity_analysis.md)),
+  ([`phv_sensitivity_analysis()`](https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.md)),
   calendar-year and pre/post regulatory warning-period trends
-  ([`calendar_year_signals()`](https://vanhungtran.github.io/faersReport/reference/calendar_year_signals.md),
-  [`warning_period_signals()`](https://vanhungtran.github.io/faersReport/reference/warning_period_signals.md)),
+  ([`calendar_year_signals()`](https://vanhungtran.github.io/adrReport/reference/calendar_year_signals.md),
+  [`warning_period_signals()`](https://vanhungtran.github.io/adrReport/reference/warning_period_signals.md)),
   and exact calendar-day time-to-onset
-  ([`compute_time_to_onset()`](https://vanhungtran.github.io/faersReport/reference/compute_time_to_onset.md)).
+  ([`compute_time_to_onset()`](https://vanhungtran.github.io/adrReport/reference/compute_time_to_onset.md)).
 - **Stratification & route-of-administration mix** —
   covariate-stratified counts and signals
-  ([`phv_stratified_counts()`](https://vanhungtran.github.io/faersReport/reference/phv_stratified_counts.md),
-  [`stratified_signal()`](https://vanhungtran.github.io/faersReport/reference/stratified_signal.md))
+  ([`phv_stratified_counts()`](https://vanhungtran.github.io/adrReport/reference/phv_stratified_counts.md),
+  [`stratified_signal()`](https://vanhungtran.github.io/adrReport/reference/stratified_signal.md))
   and case-level route composition
-  ([`phv_route_counts()`](https://vanhungtran.github.io/faersReport/reference/phv_route_counts.md),
-  [`phv_route_ggplot()`](https://vanhungtran.github.io/faersReport/reference/phv_route_ggplot.md)).
+  ([`phv_route_counts()`](https://vanhungtran.github.io/adrReport/reference/phv_route_counts.md),
+  [`phv_route_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_route_ggplot.md)).
 - **BILAN manuscript figures** — `generate_bilan_figures(bilan_root)`
   regenerates manuscript figures and tables from an ideaB results pack.
 - **Interactive dashboard & automatic HTML reports** —
-  [`run_dashboard()`](https://vanhungtran.github.io/faersReport/reference/run_dashboard.md)
+  [`run_dashboard()`](https://vanhungtran.github.io/adrReport/reference/run_dashboard.md)
   Shiny app and
-  [`generate_report()`](https://vanhungtran.github.io/faersReport/reference/generate_report.md)
+  [`generate_report()`](https://vanhungtran.github.io/adrReport/reference/generate_report.md)
   parameterised R Markdown report covering primary signals, event
   groups, active comparators, sensitivity analyses, calendar/warning
   trends, and time-to-onset.
@@ -97,23 +95,14 @@ automatic HTML report or launch the Shiny dashboard.
 
 # install from GitHub
 install.packages("devtools")
-devtools::install_github("vanhungtran/faersReport")
-```
-
-Optionally install the underlying Bioconductor `faers` package:
-
-``` r
-
-if (!requireNamespace("BiocManager", quietly = TRUE))
-  install.packages("BiocManager")
-BiocManager::install("faers")
+devtools::install_github("vanhungtran/adrReport")
 ```
 
 ## Quick start
 
 ``` r
 
-library(faersReport)
+library(adrReport)
 
 # 1) Launch the interactive dashboard
 run_dashboard()
@@ -157,7 +146,7 @@ subset:
 
 ``` r
 
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo)
 
 # one drug
@@ -176,9 +165,9 @@ phv_route_counts(d, category = "DMARDs/Immunosuppressants")
 ## Using real FAERS data
 
 Point
-[`faers_load_data()`](https://vanhungtran.github.io/faersReport/reference/faers_load_data.md)
+[`faers_load_data()`](https://vanhungtran.github.io/adrReport/reference/faers_load_data.md)
 /
-[`generate_report()`](https://vanhungtran.github.io/faersReport/reference/generate_report.md)
+[`generate_report()`](https://vanhungtran.github.io/adrReport/reference/generate_report.md)
 at a directory containing FDA ASCII quarterly zips
 (`faers_ascii_YYYYqN.zip`) or cleaned Parquet tables:
 
@@ -209,7 +198,7 @@ You can also upload a case-level CSV directly in the dashboard (columns
 
 ## Package layout
 
-    faersReport/
+    adrReport/
     ├── DESCRIPTION / NAMESPACE       # package metadata
     ├── R/                             # core functions
     │   ├── data-loading.R             # faers_download_ascii, faers_clean_database, load_faers_ascii/parquet

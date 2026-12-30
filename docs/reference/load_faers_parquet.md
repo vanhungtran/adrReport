@@ -32,7 +32,7 @@ load_faers_parquet(parquet_dir, role_codes = "PS", derive_covariates = TRUE)
 ## Value
 
 A `data.frame` with the same schema as
-[`load_faers_ascii`](https://vanhungtran.github.io/faersReport/reference/load_faers_ascii.md).
+[`load_faers_ascii`](https://vanhungtran.github.io/adrReport/reference/load_faers_ascii.md).
 
 ## Examples
 

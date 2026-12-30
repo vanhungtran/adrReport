@@ -24,7 +24,7 @@
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo)
 #' contingency_table(d, "aspirin", "Gastrointestinal haemorrhage")
 contingency_table <- function(data, drug, event,
@@ -187,7 +187,7 @@ expected_count <- function(a, b, c, d) {
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo)
 #' signal_detection(d, c("aspirin", "ibuprofen"), "Gastrointestinal haemorrhage")
 signal_detection <- function(data, drugs, events, min_cases = 3,

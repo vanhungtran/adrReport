@@ -170,7 +170,7 @@ phv_resolve_drugs <- function(drugs = NULL, category = NULL,
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo, stringsAsFactors = FALSE)
 #' mix <- phv_route_counts(d, category = "JAK inhibitors")
 #' head(mix)
@@ -282,7 +282,7 @@ phv_route_counts <- function(data, drugs = NULL, category = NULL,
 #' @export
 #'
 #' @examples
-#' demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+#' demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 #' d <- read.csv(demo, stringsAsFactors = FALSE)
 #' phv_route_ggplot(d, category = "JAK inhibitors")
 #' phv_route_ggplot(d, drugs = c("dupilumab", "tralokinumab", "upadacitinib"))

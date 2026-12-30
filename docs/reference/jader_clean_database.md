@@ -3,7 +3,7 @@
 Reads JADER `demo*.csv`, `drug*.csv`, and `reac*.csv` (from a folder or
 directly from a downloaded PMDA ZIP archive), decodes CP932/Shift-JIS
 (with UTF-8 fallback), maps Japanese role, sex, and fiscal quarter
-fields, and returns a tidy `data.frame` in the standard `faersReport`
+fields, and returns a tidy `data.frame` in the standard `adrReport`
 schema.
 
 ## Usage

@@ -1,7 +1,7 @@
 # Multi-database pharmacovigilance downloaders & cleaners ------------------
 # Supports Canada Vigilance (Health Canada CVARD), Japan PMDA JADER, and
 # Europe EMA EudraVigilance (Level 1 public line listings), harmonized to
-# the faersReport case-level schema so all downstream signal detection,
+# the adrReport case-level schema so all downstream signal detection,
 # sensitivity, and reporting functions work identically across databases.
 
 # =========================================================================
@@ -171,7 +171,7 @@ canada_download <- function(
 #' \code{drug_product_ingredients.txt}, \code{reactions.txt},
 #' \code{report_drug_indication.txt}). Merges Health Canada-linked duplicate
 #' reports via union-find, filters to suspect drugs when requested, and
-#' returns a tidy \code{data.frame} in the standard \code{faersReport} schema.
+#' returns a tidy \code{data.frame} in the standard \code{adrReport} schema.
 #'
 #' @param path Path to \code{extract_extrait.zip} or an extracted directory.
 #' @param suspect_only Logical; retain only suspect drug entries (default
@@ -432,7 +432,7 @@ jader_download_instructions <- function(dir = ".", quiet = FALSE) {
 #' a folder or directly from a downloaded PMDA ZIP archive), decodes
 #' CP932/Shift-JIS (with UTF-8 fallback), maps Japanese role, sex, and fiscal
 #' quarter fields, and returns a tidy \code{data.frame} in the standard
-#' \code{faersReport} schema.
+#' \code{adrReport} schema.
 #'
 #' @param path Path to a directory containing JADER CSVs or a JADER release
 #'   \code{.zip}.
@@ -614,7 +614,7 @@ eudravigilance_download_instructions <- function(dir = ".", quiet = FALSE) {
 #' (\code{spontaneous_only = TRUE}), deduplicates across substance files by
 #' \code{EU Local Number}, expands \code{<BR><BR>}-delimited suspect drug and
 #' reaction lists, and returns a tidy \code{data.frame} in the standard
-#' \code{faersReport} schema.
+#' \code{adrReport} schema.
 #'
 #' @param path Path to a single EudraVigilance CSV file or a directory
 #'   containing CSV files (searched recursively).
@@ -851,7 +851,7 @@ pv_download_database <- function(db = c("faers", "canada", "jader", "eudravigila
   )
 }
 
-#' Clean and harmonize a pharmacovigilance database into the faersReport schema
+#' Clean and harmonize a pharmacovigilance database into the adrReport schema
 #'
 #' Unified cleaner across FDA FAERS (\code{\link{faers_clean_database}}),
 #' Canada Vigilance (\code{\link{canada_clean_database}}), Japan PMDA JADER

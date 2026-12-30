@@ -7,7 +7,7 @@ test_that("faers_covariates lists standard covariates", {
 })
 
 test_that("phv_stratified_counts returns per-drug x level counts", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
                                  "Gastrointestinal haemorrhage", "severity")
@@ -21,7 +21,7 @@ test_that("phv_stratified_counts returns per-drug x level counts", {
 })
 
 test_that("phv_stacked_ggplot returns a ggplot", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   strat <- phv_stratified_counts(d, c("aspirin", "warfarin"),
                                  "Gastrointestinal haemorrhage", "severity")
@@ -32,7 +32,7 @@ test_that("phv_stacked_ggplot returns a ggplot", {
 })
 
 test_that("stratified_signal returns a level column and runs per stratum", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   s <- stratified_signal(d, c("aspirin", "warfarin"),
                          "Gastrointestinal haemorrhage", "severity")
@@ -43,7 +43,7 @@ test_that("stratified_signal returns a level column and runs per stratum", {
 })
 
 test_that("stratified_signal re-indexes a logical comparator per stratum", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   # a data-wide logical flag (e.g. an indication restriction) must not error
   # out with a length mismatch once subset to each stratum's rows
@@ -56,7 +56,7 @@ test_that("stratified_signal re-indexes a logical comparator per stratum", {
 })
 
 test_that("stratified_signal accepts a character comparator per stratum", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   s <- stratified_signal(d, "dupilumab", "Atopic dermatitis", "severity",
                          comparator = c("upadacitinib", "abrocitinib"))
@@ -65,7 +65,7 @@ test_that("stratified_signal accepts a character comparator per stratum", {
 })
 
 test_that("phv_analysis exposes stratified counts and covariates", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   res <- phv_analysis("Atopic dermatitis",
                       c("dupilumab", "upadacitinib"),

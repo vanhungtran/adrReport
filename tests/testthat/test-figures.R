@@ -1,5 +1,5 @@
 test_that("new manuscript-style figures return ggplots on demo data", {
-  demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
   d <- read.csv(demo, stringsAsFactors = FALSE)
   drugs <- c("dupilumab", "upadacitinib", "methotrexate")
 

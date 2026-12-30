@@ -42,7 +42,7 @@ a drug class (\code{category}), or an arbitrary subset. Segment labels show
 percent and \code{n} for chunks at or above \code{label_min_pct}.
 }
 \examples{
-demo <- system.file("extdata", "faers_demo.csv", package = "faersReport")
+demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo, stringsAsFactors = FALSE)
 phv_route_ggplot(d, category = "JAK inhibitors")
 phv_route_ggplot(d, drugs = c("dupilumab", "tralokinumab", "upadacitinib"))

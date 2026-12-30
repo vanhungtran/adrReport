@@ -31,7 +31,7 @@ match_drug_names(x, drug_dictionary = NULL, prod_ai = NULL)
 
   - Long form: columns `generic`, `variant`, and optional `match_type`
     (`"exact"` or `"word"`; defaults to `"word"`). See
-    [`drug_dictionary_template`](https://vanhungtran.github.io/faersReport/reference/drug_dictionary_template.md).
+    [`drug_dictionary_template`](https://vanhungtran.github.io/adrReport/reference/drug_dictionary_template.md).
 
   - Wide form: a `generic` column plus `brand` and/or `synonym` columns
     (one row per generic).
@@ -52,7 +52,7 @@ match_drug_names(x, drug_dictionary = NULL, prod_ai = NULL)
 
 A character vector the same length as `x`: the matched canonical generic
 name (lowercase, matching
-[`drug_catalog`](https://vanhungtran.github.io/faersReport/reference/drug_catalog.md)'s
+[`drug_catalog`](https://vanhungtran.github.io/adrReport/reference/drug_catalog.md)'s
 convention) where the dictionary recognized it, else
 `tolower(trimws(x))`.
 
