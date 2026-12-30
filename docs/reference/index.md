@@ -265,6 +265,28 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
 - [`phv_concordance_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_concordance_ggplot.md)
   : Cross-database signal concordance tile plot
 
+- [`phv_fourdb_design_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_fourdb_design_ggplot.md)
+  : Four-database study design and harmonization flow diagram
+
+- [`phv_fourdb_heatmap_grid_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_fourdb_heatmap_grid_ggplot.md)
+  : Four-database 2x2 paneled drug x domain ROR heatmap grid
+
+- [`phv_fourdb_agreement_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_fourdb_agreement_ggplot.md)
+  : Cross-database agreement composite (vs. reference database)
+
+- [`phv_two_contrasts_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_two_contrasts_heatmap_ggplot.md)
+  : Dual-value two-contrast tile heatmap (active comparator vs.
+  classical)
+
+- [`phv_domain_forest_grid_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_domain_forest_grid_ggplot.md)
+  : Multi-column domain-faceted horizontal log10 forest grid
+
+- [`phv_route_contamination_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_route_contamination_ggplot.md)
+  : Route-contamination gradient scatter plot
+
+- [`phv_local_fraction_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_local_fraction_heatmap_ggplot.md)
+  : Domain-conditional local-route fraction heatmap
+
 - [`phv_class_domain_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_class_domain_heatmap_ggplot.md)
   : Drug x clinical event domain ROR heatmap
 

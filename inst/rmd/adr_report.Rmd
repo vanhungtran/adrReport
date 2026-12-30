@@ -545,6 +545,8 @@ if (!is.null(res$ror_comparison) && nrow(res$ror_comparison) > 0) {
     print(phv_ror_modes_ggplot(res$ror_comparison, metric = "ror")),
     error = function(e) cat("ROR mode comparison plot unavailable: ", conditionMessage(e), "\n")
   )
+  tryCatch(print(phv_two_contrasts_heatmap_ggplot(res$ror_comparison)),
+           error = function(e) NULL)
   mcols <- intersect(c("ror_mode", "comparator_label", "drug", "event",
                        "a", "b", "c", "d", "ror", "ror_lower", "ror_upper",
                        "ror_q", "signal", "adj_ror", "adj_lower", "adj_upper"),
@@ -570,7 +572,11 @@ if (!is.null(res$cross_database) && nrow(res$cross_database$signals) > 0) {
   )
   tryCatch(print(phv_crossdb_heatmap_ggplot(res$cross_database, metric = "ror")),
            error = function(e) NULL)
+  tryCatch(print(phv_fourdb_heatmap_grid_ggplot(res$cross_database)),
+           error = function(e) NULL)
   tryCatch(print(phv_concordance_ggplot(res$cross_database)),
+           error = function(e) NULL)
+  tryCatch(print(phv_fourdb_agreement_ggplot(res$cross_database)),
            error = function(e) NULL)
   knitr::kable(res$cross_database$concordance, digits = 2, format = "html", align = "c",
                caption = "Cross-database signal concordance summary.")
@@ -589,6 +595,8 @@ if (!is.null(res$cross_database) && nrow(res$cross_database$signals) > 0) {
 ```{r group-signals, fig.height=5.0, fig.cap="Drug x adverse event domain ROR atlas"}
 if (!is.null(res$group_signals) && nrow(res$group_signals) > 0) {
   tryCatch(print(phv_class_domain_heatmap_ggplot(res$group_signals, metric = "ror")),
+           error = function(e) NULL)
+  tryCatch(print(phv_domain_forest_grid_ggplot(res$group_signals)),
            error = function(e) NULL)
   gs <- res$group_signals
   gcols <- intersect(c("drug", "event", "a", "b", "c", "d", "reporting_proportion",

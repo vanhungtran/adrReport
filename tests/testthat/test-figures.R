@@ -63,7 +63,27 @@ test_that("extended paper-style plot gallery builds all 8 figure families cleanl
     label = c("aspirin", "ibuprofen"), before = c(60, 45), after = c(20, 15)
   )), "ggplot")
 
+  expect_s3_class(phv_fourdb_design_ggplot(data = res$data), "ggplot")
+  expect_s3_class(phv_fourdb_heatmap_grid_ggplot(res$cross_database), "ggplot")
+  expect_s3_class(phv_fourdb_agreement_ggplot(res$cross_database, ref_db = "FAERS"), "ggplot")
+  expect_s3_class(phv_two_contrasts_heatmap_ggplot(res$ror_comparison), "ggplot")
+  expect_s3_class(phv_domain_forest_grid_ggplot(res$group_signals), "ggplot")
+  expect_s3_class(phv_route_contamination_ggplot(data.frame(
+    drug = c("pimecrolimus", "tacrolimus", "dupilumab"),
+    local_fraction = c(0.95, 0.30, 0.01),
+    ror_ratio = c(0.45, 0.90, 1.01),
+    group = c("Local-only", "Dual", "Systemic-only"),
+    stringsAsFactors = FALSE
+  )), "ggplot")
+  d_rt <- d
+  d_rt$route <- rep(c("ORAL", "TOPICAL", "SUBCUTANEOUS"), length.out = nrow(d_rt))
+  expect_s3_class(phv_local_fraction_heatmap_ggplot(
+    d_rt,
+    drugs = c("aspirin", "ibuprofen"),
+    event_groups = ae_domain_terms(c("gastrointestinal", "cardiovascular"))
+  ), "ggplot")
+
   gal <- phv_plot_gallery(res)
-  expect_true(length(gal) >= 16)
+  expect_true(length(gal) >= 20)
   expect_true(all(vapply(gal, inherits, logical(1), "ggplot")))
 })

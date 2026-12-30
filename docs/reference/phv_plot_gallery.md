@@ -40,6 +40,8 @@ demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
 d <- read.csv(demo, stringsAsFactors = FALSE)
 res <- phv_analysis("Gastrointestinal haemorrhage", c("aspirin", "ibuprofen"), data = d)
 gal <- phv_plot_gallery(res)
+#> Scale for x is already present.
+#> Adding another scale for x, which will replace the existing scale.
 names(gal)
 #>  [1] "summary_composite"  "baseline_dashboard" "multimetric_forest"
 #>  [4] "counts"             "top_events_bar"     "forest"            

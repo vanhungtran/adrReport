@@ -5,15 +5,16 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>adrReport • adrReport</title>
+<title>adrReport — Multi-Database Pharmacovigilance in R • adrReport</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="adrReport">
-<meta name="description" content="Automated pharmacovigilance reports and dashboard for FDA FAERS - disproportionality signal detection (ROR/PRR/BCPNN/EBGM), covariate stratification, active comparators, and drug-name dictionary matching.
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<script src="extra.js"></script><meta property="og:title" content="adrReport — Multi-Database Pharmacovigilance in R">
+<meta name="description" content="Self-contained R toolkit for FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance: ETL, disproportionality (ROR, PRR, BCPNN, EBGM), covariate adjustment, active comparators, 30+ publication figures, automated HTML reports, and Shiny dashboard.
 ">
-<meta property="og:description" content="Automated pharmacovigilance reports and dashboard for FDA FAERS - disproportionality signal detection (ROR/PRR/BCPNN/EBGM), covariate stratification, active comparators, and drug-name dictionary matching.
+<meta property="og:description" content="Self-contained R toolkit for FDA FAERS, Canada Vigilance (CVARD), Japan PMDA JADER, and EMA EudraVigilance: ETL, disproportionality (ROR, PRR, BCPNN, EBGM), covariate adjustment, active comparators, 30+ publication figures, automated HTML reports, and Shiny dashboard.
 ">
 </head>
 <body>
@@ -49,168 +50,112 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="adrreport">adrReport<a class="anchor" aria-label="anchor" href="#adrreport"></a>
+  <main id="main" class="col-md-9"><div class="adr-hero">
+<div class="page-header"><h1>
+adrReport
 </h1></div>
-<p>Self-contained multi-database pharmacovigilance toolkit for <strong>FDA FAERS</strong>, <strong>Canada Vigilance (CVARD)</strong>, <strong>Japan PMDA JADER</strong>, and <strong>Europe EMA EudraVigilance</strong>.</p>
-<p><code>adrReport</code> turns pharmacovigilance analysis into a reproducible pipeline: download and clean raw databases, canonicalize drug names, restrict by indication or clinical event groups, run disproportionality signal detection (ROR, PRR, BCPNN, EBGM), sensitivity analyses, temporal/warning-period trends, and time-to-onset, and render an automatic HTML report or launch the Shiny dashboard.</p>
-<div class="section level2">
-<h2 id="key-features">Key features<a class="anchor" aria-label="anchor" href="#key-features"></a>
-</h2>
-<ul>
-<li>
-<strong>Multi-database download &amp; cleaning</strong> — direct downloaders and harmonized cleaners for <strong>FDA FAERS</strong> (<code><a href="reference/faers_download_ascii.html">faers_download_ascii()</a></code>, <code><a href="reference/faers_clean_database.html">faers_clean_database()</a></code>, <code><a href="reference/load_faers_parquet.html">load_faers_parquet()</a></code>), <strong>Canada Vigilance</strong> (<code><a href="reference/canada_download.html">canada_download()</a></code>, <code><a href="reference/canada_clean_database.html">canada_clean_database()</a></code>), <strong>Japan PMDA JADER</strong> (<code><a href="reference/jader_download_instructions.html">jader_download_instructions()</a></code>, <code><a href="reference/jader_clean_database.html">jader_clean_database()</a></code>), and <strong>EMA EudraVigilance</strong> (<code><a href="reference/eudravigilance_download_instructions.html">eudravigilance_download_instructions()</a></code>, <code><a href="reference/eudravigilance_clean_database.html">eudravigilance_clean_database()</a></code>), plus unified dispatchers <code><a href="reference/pv_download_database.html">pv_download_database()</a></code> and <code><a href="reference/pv_clean_database.html">pv_clean_database()</a></code>.</li>
-<li>
-<strong>Flexible data loading</strong> — loads pre-parsed Parquet tables, local FDA FAERS ASCII zips (with optional <code>download = TRUE</code>), or the bundled demo dataset so everything always runs.</li>
-<li>
-<strong>Real-data covariates &amp; deduplication</strong> — <code><a href="reference/faers_clean_database.html">faers_clean_database()</a></code> removes FDA-deleted case IDs (<code>*dele*.txt</code>), deduplicates case versions (<code>caseid</code> -&gt; latest <code>caseversion</code>/<code>fda_dt</code>/<code>init_fda_dt</code>/<code>primaryid</code>), and <code><a href="reference/faers_derive_covariates.html">faers_derive_covariates()</a></code> derives <code>sex</code>/<code>age_group</code>/<code>region</code>/ <code>reporter_type</code>/<code>severity</code>/<code>outcome</code> from raw DEMO/OUTC tables.</li>
-<li>
-<strong>Drug-name &amp; active-ingredient matching</strong> — <code><a href="reference/match_drug_names.html">match_drug_names()</a></code> recodes messy free-text <code>drugname</code> (and optional <code>prod_ai</code>) to canonical generics via a brand/synonym dictionary.</li>
-<li>
-<strong>Indication restriction &amp; clinical event groups</strong> — <code><a href="reference/flag_indications.html">flag_indications()</a></code> supports strict/expanded indications with word-order-free matching and exclusions; <code><a href="reference/read_event_dictionary.html">read_event_dictionary()</a></code> and <code><a href="reference/flag_event_groups.html">flag_event_groups()</a></code> group MedDRA preferred terms into clinical safety domains; <code><a href="reference/exclude_multi_target_cases.html">exclude_multi_target_cases()</a></code> enforces clean single-agent exposures.</li>
-<li>
-<strong>Drug catalogue with therapeutic categories</strong> — 130+ drugs grouped into 25 categories (NSAIDs, statins, anticoagulants, biologics, JAK inhibitors, checkpoint inhibitors, …).</li>
-<li>
-<strong>Disproportionality &amp; paper-grade analyses</strong> — ROR, PRR (+ chi-square), BCPNN (IC), and EBGM with 95% CIs and BH FDR q-values (<code><a href="reference/signal_detection.html">signal_detection()</a></code>, <code><a href="reference/signal_detection_groups.html">signal_detection_groups()</a></code>), structured active-comparator contrasts (<code><a href="reference/active_comparator_signals.html">active_comparator_signals()</a></code>), sensitivity analyses (<code><a href="reference/phv_sensitivity_analysis.html">phv_sensitivity_analysis()</a></code>), calendar-year and pre/post regulatory warning-period trends (<code><a href="reference/calendar_year_signals.html">calendar_year_signals()</a></code>, <code><a href="reference/warning_period_signals.html">warning_period_signals()</a></code>), and exact calendar-day time-to-onset (<code><a href="reference/compute_time_to_onset.html">compute_time_to_onset()</a></code>).</li>
-<li>
-<strong>Stratification &amp; route-of-administration mix</strong> — covariate-stratified counts and signals (<code><a href="reference/phv_stratified_counts.html">phv_stratified_counts()</a></code>, <code><a href="reference/stratified_signal.html">stratified_signal()</a></code>) and case-level route composition (<code><a href="reference/phv_route_counts.html">phv_route_counts()</a></code>, <code><a href="reference/phv_route_ggplot.html">phv_route_ggplot()</a></code>).</li>
-<li>
-<strong>BILAN manuscript figures</strong> — <code>generate_bilan_figures(bilan_root)</code> regenerates manuscript figures and tables from an ideaB results pack.</li>
-<li>
-<strong>Interactive dashboard &amp; automatic HTML reports</strong> — <code><a href="reference/run_dashboard.html">run_dashboard()</a></code> Shiny app and <code><a href="reference/generate_report.html">generate_report()</a></code> parameterised R Markdown report covering primary signals, event groups, active comparators, sensitivity analyses, calendar/warning trends, and time-to-onset.</li>
-</ul>
+<p class="adr-lead">
+Self-contained R toolkit for multi-database spontaneous-reporting pharmacovigilance: raw data download and cleaning, drug-name and MedDRA-domain harmonization, classical and active-comparator disproportionality (ROR, PRR, BCPNN, EBGM), covariate adjustment, 30+ publication-grade figures, automated HTML reports, and an interactive Shiny dashboard.
+</p>
+<div class="adr-db-pills">
+<div class="sourceCode" id="cb1"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="sc">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-faers"</span><span class="sc">&gt;</span>FDA <span class="fu">FAERS</span> (US)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="er">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-ev"</span><span class="sc">&gt;</span>EMA <span class="fu">EudraVigilance</span> (EEA)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="er">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-cvard"</span><span class="sc">&gt;</span>Canada <span class="fu">Vigilance</span> (CVARD)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="er">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-jader"</span><span class="sc">&gt;</span>PMDA <span class="fu">JADER</span> (Japan)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div class="adr-cta-row">
+<div class="sourceCode" id="cb2"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="sc">&lt;</span>a class<span class="ot">=</span><span class="st">"adr-btn adr-btn-primary"</span> href<span class="ot">=</span><span class="st">"articles/adrReport.html"</span><span class="sc">&gt;</span>Get Started <span class="sc">&amp;</span>amp; Plot Gallery<span class="sc">&lt;</span><span class="er">/</span>a<span class="sc">&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="er">&lt;</span>a class<span class="ot">=</span><span class="st">"adr-btn adr-btn-ghost"</span> href<span class="ot">=</span><span class="st">"reference/index.html"</span><span class="sc">&gt;</span>Function Reference<span class="sc">&lt;</span><span class="er">/</span>a<span class="sc">&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="er">&lt;</span>a class<span class="ot">=</span><span class="st">"adr-btn adr-btn-ghost"</span> href<span class="ot">=</span><span class="st">"https://github.com/vanhungtran/adrReport"</span><span class="sc">&gt;</span>GitHub Repository<span class="sc">&lt;</span><span class="er">/</span>a<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+</div>
+<div class="adr-kpi-grid">
+<div class="adr-kpi">
+<div class="sourceCode" id="cb3"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">4</span> Registries<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>FAERS, EudraVigilance, CVARD <span class="sc">&amp;</span>amp; JADER with auto directory detection<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div class="adr-kpi">
+<div class="sourceCode" id="cb4"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">4</span> Metrics<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>ROR, PRR, <span class="fu">BCPNN</span> (IC) <span class="sc">&amp;</span>amp; EBGM with classical, comparator <span class="sc">&amp;</span>amp; adjusted modes<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div class="adr-kpi">
+<div class="sourceCode" id="cb5"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">18</span> Domains <span class="sc">&amp;</span>middot; <span class="dv">25</span> Classes<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>Curated MedDRA safety domains and <span class="dv">130</span><span class="sc">+</span> cataloged drugs<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div class="adr-kpi">
+<div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">30</span><span class="sc">+</span> Figures<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>Click any plot below or <span class="cf">in</span> Articles <span class="cf">for</span> curtain<span class="sc">-</span>lightbox zoom<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+<h2 id="publication-figure-showcase-click-any-figure-to-zoom">Publication figure showcase (click any figure to zoom)<a class="anchor" aria-label="anchor" href="#publication-figure-showcase-click-any-figure-to-zoom"></a>
 </h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install from GitHub</span></span>
+<div class="adr-fig-grid">
+<figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-1.png" alt="Four-database study design and harmonization flow diagram"><figcaption>
+Four-database study design &amp; harmonization flow
+</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/gallery-demo-10.png" alt="World geographic case-reporting choropleth map"><figcaption>
+Global case-reporting map (log10 RdYlBu)
+</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/baseline-dashboard-demo-1.png" alt="Six-panel baseline characteristics dashboard"><figcaption>
+6-panel baseline characteristics dashboard
+</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-5.png" alt="Domain-stratified disproportionality forest grid"><figcaption>
+Domain-stratified ROR forest grid
+</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/gallery-demo-22.png" alt="Circular drug by adverse event domain reporting atlas"><figcaption>
+Circular drug × domain reporting atlas
+</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-7.png" alt="Domain-conditional local-route fraction heatmap"><figcaption>
+Domain-conditional local-route fraction heatmap
+</figcaption></figure>
+</div>
+</div>
+<div class="section level2">
+<h2 id="core-capabilities">Core capabilities<a class="anchor" aria-label="anchor" href="#core-capabilities"></a>
+</h2>
+<div class="adr-card-grid">
+<div class="adr-card">
+<div class="sourceCode" id="cb7"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>Multi<span class="sc">-</span>database ETL <span class="sc">&amp;</span>amp; deduplication<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Download and clean FDA <span class="fu">FAERS</span> (removing FDA<span class="sc">-</span>deleted case IDs and deduplicating versions into Parquet), Canada <span class="fu">Vigilance</span> (union<span class="sc">-</span>find duplicate linking), PMDA JADER, and EMA EudraVigilance into one harmonized schema.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div class="adr-card">
+<div class="sourceCode" id="cb8"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>Classical vs. active comparator <span class="sc">&amp;</span>amp; adjustment<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Compute disproportionality against all drugs <span class="cf">in</span> each registry, against a clinical active comparator, or side<span class="sc">-</span>by<span class="sc">-</span><span class="fu">side</span> (<span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="at">ror_mode =</span> <span class="st">"both"</span><span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>), with case<span class="sc">-</span>level Table <span class="dv">1</span> and logistic or Mantel<span class="sc">-</span>Haenszel covariate adjustment.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div class="adr-card">
+<div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>Sensitivity, temporal <span class="sc">&amp;</span>amp; route analyses<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Run strict<span class="sc">/</span>expanded indication restriction, seriousness and role<span class="sc">-</span>code sensitivity cascades, calendar<span class="sc">-</span>year and warning<span class="sc">-</span>period trends, exact calendar<span class="sc">-</span>day time<span class="sc">-</span>to<span class="sc">-</span>onset, and route<span class="sc">-</span>of<span class="sc">-</span>administration contamination diagnostics.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div class="adr-card">
+<div class="sourceCode" id="cb10"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>One<span class="sc">-</span>call reports <span class="sc">&amp;</span>amp; Shiny dashboard<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Render a standalone HTML report via <span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="fu">generate_report</span>()<span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>, build all applicable figures via <span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="fu">phv_plot_gallery</span>()<span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>, or explore signals interactively with <span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="fu">run_dashboard</span>()<span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="section level2">
+<h2 id="installation--quick-start">Installation &amp; quick start<a class="anchor" aria-label="anchor" href="#installation--quick-start"></a>
+</h2>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Install from GitHub</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"vanhungtran/adrReport"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
-</h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://vanhungtran.github.io/adrReport">adrReport</a></span><span class="op">)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"vanhungtran/adrReport"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 1) Inspect all selectable options (databases, 18 AE domains, 25 drug categories,</span></span>
-<span><span class="co">#    130+ drugs, covariates, methods, role codes, routes, ROR modes, adjustment)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://vanhungtran.github.io/adrReport">adrReport</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># List all selectable databases, 18 AE domains, 25 drug categories, and 130+ drugs</span></span>
 <span><span class="va">opts</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/pv_list_options.html">pv_list_options</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">opts</span><span class="op">$</span><span class="va">databases</span></span>
-<span><span class="va">opts</span><span class="op">$</span><span class="va">ae_domains</span></span>
-<span><span class="va">opts</span><span class="op">$</span><span class="va">drug_categories</span></span>
-<span><span class="fu"><a href="reference/drug_names.html">drug_names</a></span><span class="op">(</span><span class="st">"JAK inhibitors"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 2) Launch the interactive multi-database dashboard</span></span>
-<span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 3) Run a full cross-database analysis (auto-detects local database folders)</span></span>
+<span><span class="co"># Run a multi-database analysis with classical + comparator ROR and covariate adjustment</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/phv_analysis.html">phv_analysis</a></span><span class="op">(</span></span>
-<span>  ae_domain      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"herpesvirus"</span>, <span class="st">"ocular"</span>, <span class="st">"thromboembolism"</span><span class="op">)</span>,</span>
-<span>  drug_category  <span class="op">=</span> <span class="st">"JAK inhibitors"</span>,</span>
-<span>  databases      <span class="op">=</span> <span class="st">"all"</span>,                  <span class="co"># any subset or "all"</span></span>
-<span>  reference_drug <span class="op">=</span> <span class="st">"dupilumab"</span>,            <span class="co"># active comparator</span></span>
-<span>  ror_mode       <span class="op">=</span> <span class="st">"both"</span>,                 <span class="co"># "classical", "comparator", or "both"</span></span>
-<span>  describe_by    <span class="op">=</span> <span class="st">"drug"</span>,                 <span class="co"># baseline Table 1 by group/covariate</span></span>
-<span>  adjust_by      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sex"</span>, <span class="st">"age_group"</span><span class="op">)</span>,  <span class="co"># multivariable adjusted ROR</span></span>
-<span>  adjust_method  <span class="op">=</span> <span class="st">"logistic"</span>              <span class="co"># "logistic" or "mh" (Mantel-Haenszel)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 4) Or generate a complete HTML report directly</span></span>
-<span><span class="fu"><a href="reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
-<span>  disease        <span class="op">=</span> <span class="st">"Gastrointestinal haemorrhage"</span>,</span>
-<span>  drugs          <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"aspirin"</span>, <span class="st">"ibuprofen"</span>, <span class="st">"warfarin"</span>, <span class="st">"clopidogrel"</span><span class="op">)</span>,</span>
+<span>  ae_domain      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gastrointestinal"</span>, <span class="st">"cardiovascular"</span>, <span class="st">"hematologic"</span><span class="op">)</span>,</span>
+<span>  drug_category  <span class="op">=</span> <span class="st">"NSAIDs"</span>,</span>
 <span>  databases      <span class="op">=</span> <span class="st">"all"</span>,</span>
 <span>  comparator     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"atorvastatin"</span>, <span class="st">"metformin"</span><span class="op">)</span>,</span>
 <span>  ror_mode       <span class="op">=</span> <span class="st">"both"</span>,</span>
 <span>  describe_by    <span class="op">=</span> <span class="st">"drug"</span>,</span>
 <span>  adjust_by      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sex"</span>, <span class="st">"age_group"</span><span class="op">)</span>,</span>
-<span>  output_dir     <span class="op">=</span> <span class="st">"reports"</span>,</span>
-<span>  author         <span class="op">=</span> <span class="st">"Your Name"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="two-complementary-ror-backgrounds-ror_mode">Two complementary ROR backgrounds (<code>ror_mode</code>)<a class="anchor" aria-label="anchor" href="#two-complementary-ror-backgrounds-ror_mode"></a>
-</h2>
-<p>Spontaneous-reporting disproportionality depends on the choice of background denominator. <code>adrReport</code> supports both standard approaches — separately or side-by-side (<code>ror_mode = "both"</code>, <code><a href="reference/compare_ror_modes.html">compare_ror_modes()</a></code>):</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Classical ROR (<code>ror_mode = "classical"</code>)</strong>: compares each target drug against <strong>all other drugs in each database</strong>. This maximizes sample size and detects broad safety signals, but can be influenced by confounding by indication or differences in reporting volume across therapeutic areas.</li>
-<li>
-<strong>Active-comparator ROR (<code>ror_mode = "comparator"</code>)</strong>: compares each target drug (or drug class) against a <strong>clinically relevant comparator</strong> (e.g. <code>reference_drug = "dupilumab"</code>, a comparator drug vector, or class-vs-class such as JAK inhibitors vs. biologics), optionally restricted to a shared indication (<code>indication_terms</code>). This reduces confounding by indication.</li>
-<li>
-<strong>Side-by-side (<code>ror_mode = "both"</code>)</strong>: computes both backgrounds in one call (<code>res$ror_comparison</code>) and plots them together with <code><a href="reference/phv_ror_modes_ggplot.html">phv_ror_modes_ggplot()</a></code> so you can see immediately whether a signal persists after restricting to an active comparator.</li>
-</ol>
-</div>
-<div class="section level2">
-<h2 id="baseline-covariates-table-1-and-covariate-adjustment">Baseline covariates (Table 1) and covariate adjustment<a class="anchor" aria-label="anchor" href="#baseline-covariates-table-1-and-covariate-adjustment"></a>
-</h2>
-<ul>
-<li>
-<strong>Baseline description (<code><a href="reference/phv_describe_covariates.html">phv_describe_covariates()</a></code>, <code>describe_by =</code>)</strong>: deduplicates to one row per unique case (<code>primaryid</code>) within each group (<code>"drug"</code>, <code>"drug_category"</code>, <code>"source_db"</code>, <code>"severity"</code>, <code>"sex"</code>, or any column) and reports <code>n (%)</code> for categorical covariates and <code>median (IQR)</code> / <code>mean (SD)</code> for continuous covariates (<code>age</code>).</li>
-<li>
-<strong>Covariate-adjusted ROR (<code><a href="reference/adjusted_signal_detection.html">adjusted_signal_detection()</a></code>, <code>adjust_by =</code>)</strong>: adjusts crude ROR for measured reporting covariates (e.g. <code>sex</code>, <code>age_group</code>, <code>region</code>, <code>reporter_type</code>) using either case-level multivariable logistic regression (<code>adjust_method = "logistic"</code>) or Mantel-Haenszel stratified pooling (<code>adjust_method = "mh"</code>), and plots crude vs. adjusted ROR with <code><a href="reference/phv_adjusted_ggplot.html">phv_adjusted_ggplot()</a></code>.</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="downloading-and-cleaning-databases">Downloading and cleaning databases<a class="anchor" aria-label="anchor" href="#downloading-and-cleaning-databases"></a>
-</h2>
-<p>Local database folders are auto-detected by <code><a href="reference/pv_detect_dirs.html">pv_detect_dirs()</a></code> when <code>db_dirs = NULL</code> (checking the working directory, <code>dir</code>, <code>options(adrReport.data_dir = ...)</code>, or <code>ADRREPORT_DATA_DIR</code>).</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># 1) FDA FAERS: download quarterly ASCII zips, remove FDA deleted cases,</span></span>
-<span><span class="co">#    deduplicate across quarters, and write clean Parquet tables</span></span>
-<span><span class="fu"><a href="reference/faers_download_ascii.html">faers_download_ascii</a></span><span class="op">(</span><span class="fl">2023</span><span class="op">:</span><span class="fl">2024</span>, quarters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"q1"</span>, <span class="st">"q2"</span>, <span class="st">"q3"</span>, <span class="st">"q4"</span><span class="op">)</span>, dir <span class="op">=</span> <span class="st">"./faers_raw"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/faers_clean_database.html">faers_clean_database</a></span><span class="op">(</span><span class="fl">2023</span><span class="op">:</span><span class="fl">2024</span>, raw_dir <span class="op">=</span> <span class="st">"./faers_raw"</span>, out_dir <span class="op">=</span> <span class="st">"./faers_clean"</span><span class="op">)</span></span>
-<span><span class="va">d_faers</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/load_faers_parquet.html">load_faers_parquet</a></span><span class="op">(</span><span class="st">"./faers_clean"</span><span class="op">)</span></span>
+<span>  adjust_method  <span class="op">=</span> <span class="st">"logistic"</span></span>
+<span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 2) Canada Vigilance (Health Canada CVARD)</span></span>
-<span><span class="fu"><a href="reference/canada_download.html">canada_download</a></span><span class="op">(</span>dir <span class="op">=</span> <span class="st">"./canada_raw"</span><span class="op">)</span></span>
-<span><span class="va">d_canada</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/canada_clean_database.html">canada_clean_database</a></span><span class="op">(</span><span class="st">"./canada_raw/extract_extrait.zip"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 3) Japan PMDA JADER (manual terms/CAPTCHA portal -&gt; local clean)</span></span>
-<span><span class="fu"><a href="reference/jader_download_instructions.html">jader_download_instructions</a></span><span class="op">(</span>dir <span class="op">=</span> <span class="st">"./jader_raw"</span><span class="op">)</span></span>
-<span><span class="va">d_jader</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/jader_clean_database.html">jader_clean_database</a></span><span class="op">(</span><span class="st">"./jader_raw"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 4) Europe EMA EudraVigilance (Level 1 CSV exports -&gt; local clean)</span></span>
-<span><span class="fu"><a href="reference/eudravigilance_download_instructions.html">eudravigilance_download_instructions</a></span><span class="op">(</span>dir <span class="op">=</span> <span class="st">"./ev_raw"</span><span class="op">)</span></span>
-<span><span class="va">d_ev</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/eudravigilance_clean_database.html">eudravigilance_clean_database</a></span><span class="op">(</span><span class="st">"./ev_raw"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="route-mix-plots">Route mix plots<a class="anchor" aria-label="anchor" href="#route-mix-plots"></a>
-</h2>
-<p>Case-level route composition for one drug, a catalog class, or a custom subset:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"faers_demo.csv"</span>, package <span class="op">=</span> <span class="st">"adrReport"</span><span class="op">)</span></span>
-<span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">demo</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># one drug</span></span>
-<span><span class="fu"><a href="reference/phv_route_ggplot.html">phv_route_ggplot</a></span><span class="op">(</span><span class="va">d</span>, drugs <span class="op">=</span> <span class="st">"dupilumab"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># a therapeutic class</span></span>
-<span><span class="fu"><a href="reference/phv_route_ggplot.html">phv_route_ggplot</a></span><span class="op">(</span><span class="va">d</span>, category <span class="op">=</span> <span class="st">"JAK inhibitors"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># arbitrary subset</span></span>
-<span><span class="fu"><a href="reference/phv_route_ggplot.html">phv_route_ggplot</a></span><span class="op">(</span><span class="va">d</span>, drugs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dupilumab"</span>, <span class="st">"upadacitinib"</span>, <span class="st">"methotrexate"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># counts table (same rule as the plot)</span></span>
-<span><span class="fu"><a href="reference/phv_route_counts.html">phv_route_counts</a></span><span class="op">(</span><span class="va">d</span>, category <span class="op">=</span> <span class="st">"DMARDs/Immunosuppressants"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="using-real-faers-data">Using real FAERS data<a class="anchor" aria-label="anchor" href="#using-real-faers-data"></a>
-</h2>
-<p>Point <code><a href="reference/faers_load_data.html">faers_load_data()</a></code> / <code><a href="reference/generate_report.html">generate_report()</a></code> at a directory containing FDA ASCII quarterly zips (<code>faers_ascii_YYYYqN.zip</code>) or cleaned Parquet tables:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/generate_report.html">generate_report</a></span><span class="op">(</span></span>
-<span>  disease    <span class="op">=</span> <span class="st">"Interstitial lung disease"</span>,</span>
-<span>  drugs      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pembrolizumab"</span>, <span class="st">"nivolumab"</span><span class="op">)</span>,</span>
-<span>  year       <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2023</span>,</span>
-<span>  quarters   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"q1"</span>, <span class="st">"q2"</span>, <span class="st">"q3"</span>, <span class="st">"q4"</span><span class="op">)</span>,</span>
-<span>  dir        <span class="op">=</span> <span class="st">"./faers_data"</span>,</span>
-<span>  download   <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  output_dir <span class="op">=</span> <span class="st">"reports"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>You can also upload a case-level CSV directly in the dashboard (columns <code>primaryid</code>, <code>drugname</code>, <code>pt</code>).</p>
+<span><span class="co"># Generate all applicable publication figures or launch the Shiny dashboard</span></span>
+<span><span class="va">plots</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/phv_plot_gallery.html">phv_plot_gallery</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/run_dashboard.html">run_dashboard</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="signal-detection-methods">Signal detection methods<a class="anchor" aria-label="anchor" href="#signal-detection-methods"></a>
@@ -228,74 +173,29 @@
 </tr></thead>
 <tbody>
 <tr>
-<td align="left">ROR</td>
-<td align="left">Reporting odds ratio</td>
-<td align="left">lower 95% CI &gt; 1</td>
+<td align="left"><strong>ROR</strong></td>
+<td align="left">Reporting Odds Ratio</td>
+<td align="left">Lower 95% CI &gt; 1</td>
 </tr>
 <tr>
-<td align="left">PRR</td>
-<td align="left">Proportional reporting ratio</td>
-<td align="left">PRR &gt;= 2, chi-square &gt;= 4, a &gt;= 3</td>
+<td align="left"><strong>PRR</strong></td>
+<td align="left">Proportional Reporting Ratio</td>
+<td align="left">PRR ≥ 2, χ² ≥ 4, a ≥ 3</td>
 </tr>
 <tr>
-<td align="left">BCPNN</td>
-<td align="left">Information component (IC)</td>
-<td align="left">IC lower bound &gt; 0</td>
+<td align="left"><strong>BCPNN</strong></td>
+<td align="left">Information Component (IC)</td>
+<td align="left">IC025 &gt; 0</td>
 </tr>
 <tr>
-<td align="left">EBGM</td>
-<td align="left">Empirical Bayes geometric mean</td>
+<td align="left"><strong>EBGM</strong></td>
+<td align="left">Empirical Bayes Geometric Mean</td>
 <td align="left">EB05 &gt; 1</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="section level2">
-<h2 id="package-layout">Package layout<a class="anchor" aria-label="anchor" href="#package-layout"></a>
-</h2>
-<pre><code>adrReport/
-├── DESCRIPTION / NAMESPACE       # package metadata
-├── R/                             # core functions
-│   ├── data-loading.R             # faers_download_ascii, faers_clean_database, load_faers_ascii/parquet
-│   ├── multidb.R                  # Canada Vigilance, JADER, EudraVigilance + pv_* dispatchers
-│   ├── covariates.R               # faers_derive_covariates (dedup + DEMO/OUTC derivation)
-│   ├── matching.R                 # match_drug_names (drugname + prod_ai dictionary matching)
-│   ├── indication-events.R        # flag_indications, read_event_dictionary, flag_event_groups
-│   ├── signal-detection.R         # ROR / PRR / BCPNN / EBGM + FDR q-values + comparator
-│   ├── paper-analyses.R           # event groups, active comparators, sensitivity, calendar, TTO
-│   ├── analysis.R                 # phv_analysis, faers_phv_signal_report
-│   ├── stratify.R                 # stratified counts, stacked bars, stratified signals
-│   ├── plots.R / figures.R        # forest, sensitivity, calendar, TTO, flow, atlas plots
-│   ├── route.R                    # route-of-administration bucketing and stacked bars
-│   ├── bilan_*.R                  # BILAN manuscript figure/table builders
-│   ├── report.R                   # generate_report()
-│   └── dashboard.R                # run_dashboard()
-├── inst/
-│   ├── shiny/app.R                # the Shiny dashboard
-│   ├── rmd/faers_report.Rmd       # report template
-│   └── extdata/faers_demo.csv     # bundled demo dataset
-├── man/                           # Rd documentation
-├── vignettes/                     # usage guide
-├── tests/                         # unit tests
-└── docs/                          # pkgdown GitHub Pages site</code></pre>
-</div>
-<div class="section level2">
-<h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
-</h2>
-<ul>
-<li>Reports are screening-level signals from spontaneous reports; they indicate disproportionality, not causation. Every generated report also states, in its own “Limitations and interpretation caveats” section:
-<ul>
-<li>Confidence intervals are <strong>nominal</strong> — model-based, not adjusted for report clustering or the non-independence of FAERS reports.</li>
-<li>This is a <strong>reported-case contrast, not a new-user cohort study</strong> — it supports no claim about comparative risk, incidence, or a protective effect between the drugs screened.</li>
-<li>Case-version deduplication does <strong>not</strong> detect the same real-world event filed under two different case IDs by independent reporters.</li>
-<li>
-<code>ror_q</code>/<code>prr_q</code> (Benjamini-Hochberg FDR) are a <strong>within-run ranking aid</strong>, not a family-wise guarantee across a report’s multiple runs (strata, comparators, etc.).</li>
-</ul>
-</li>
-<li>If you see a <code>pandoc not found</code> error, run from RStudio (which bundles pandoc) or install pandoc separately.</li>
-</ul>
-</div>
-</div>
+
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">

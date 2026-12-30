@@ -614,18 +614,89 @@ phv_resolution_bar_ggplot(res_df)
 ``` r
 
 
-# 10. Multi-panel baseline dashboard & 2x2 executive summary composite
-phv_baseline_dashboard_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+# 10. 2x2 executive summary composite
+phv_summary_composite_ggplot(res_all)
 ```
 
 ![](adrReport_files/figure-html/gallery-demo-24.png)
 
 ``` r
 
-phv_summary_composite_ggplot(res_all)
+# Multi-panel baseline characteristics dashboard (6 panels)
+phv_baseline_dashboard_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 ```
 
-![](adrReport_files/figure-html/gallery-demo-25.png)
+![](adrReport_files/figure-html/baseline-dashboard-demo-1.png)
+
+``` r
+
+# 11. Four-database study design flow, 2x2 ROR grid & agreement composite
+phv_fourdb_design_ggplot(data = res_all$data)
+```
+
+![](adrReport_files/figure-html/multidb-paper-figs-1.png)
+
+``` r
+
+phv_fourdb_heatmap_grid_ggplot(res_all$cross_database)
+```
+
+![](adrReport_files/figure-html/multidb-paper-figs-2.png)
+
+``` r
+
+phv_fourdb_agreement_ggplot(res_all$cross_database, ref_db = "FAERS")
+```
+
+![](adrReport_files/figure-html/multidb-paper-figs-3.png)
+
+``` r
+
+
+# 12. Dual-value two-contrast heatmap (active comparator vs. classical) & domain forest grid
+phv_two_contrasts_heatmap_ggplot(cmp_modes)
+```
+
+![](adrReport_files/figure-html/multidb-paper-figs-4.png)
+
+``` r
+
+phv_domain_forest_grid_ggplot(res_dom$group_signals)
+```
+
+![](adrReport_files/figure-html/multidb-paper-figs-5.png)
+
+``` r
+
+
+# 13. Route-contamination gradient & domain-conditional local-route fraction heatmap
+rc_df <- data.frame(
+  drug = c("pimecrolimus", "tacrolimus", "cyclosporine", "dupilumab", "baricitinib", "upadacitinib"),
+  local_fraction = c(0.95, 0.28, 0.14, 0.01, 0.02, 0.01),
+  ror_ratio = c(0.45, 0.88, 1.04, 1.01, 0.99, 1.00),
+  group = c("Local-only", "Dual-formulation", "Dual-formulation",
+            "Systemic-only", "Systemic-only", "Systemic-only"),
+  stringsAsFactors = FALSE
+)
+phv_route_contamination_ggplot(rc_df)
+```
+
+![](adrReport_files/figure-html/multidb-paper-figs-6.png)
+
+``` r
+
+
+d_route <- d
+d_route$route <- rep(c("ORAL", "TOPICAL", "SUBCUTANEOUS", "OPHTHALMIC", "ORAL"),
+                     length.out = nrow(d_route))
+phv_local_fraction_heatmap_ggplot(
+  d_route,
+  drugs = c("aspirin", "ibuprofen", "warfarin", "clopidogrel"),
+  event_groups = ae_domain_terms(c("gastrointestinal", "cardiovascular", "hematologic", "neurologic"))
+)
+```
+
+![](adrReport_files/figure-html/multidb-paper-figs-7.png)
 
 ### Multi-database download and cleaning
 

@@ -4,15 +4,23 @@ url: https://vanhungtran.github.io/adrReport/
 template:
   bootstrap: 5
   bootswatch: flatly
+  bslib:
+    primary: "#103F6F"
+    secondary: "#0F766E"
+    link-color: "#0F766E"
+    code-bg: "#F4F7FB"
 
 home:
-  title: adrReport
+  title: adrReport — Multi-Database Pharmacovigilance in R
   description: >
-    Automated pharmacovigilance reports and dashboard for FDA FAERS -
-    disproportionality signal detection (ROR/PRR/BCPNN/EBGM), covariate
-    stratification, active comparators, and drug-name dictionary matching.
+    Self-contained R toolkit for FDA FAERS, Canada Vigilance (CVARD),
+    Japan PMDA JADER, and EMA EudraVigilance: ETL, disproportionality
+    (ROR, PRR, BCPNN, EBGM), covariate adjustment, active comparators,
+    30+ publication figures, automated HTML reports, and Shiny dashboard.
 
 navbar:
+  bg: primary
+  type: dark
   structure:
     left: [intro, reference, articles, news]
     right: [search, github]
@@ -143,6 +151,13 @@ reference:
   - phv_crossdb_ggplot
   - phv_crossdb_heatmap_ggplot
   - phv_concordance_ggplot
+  - phv_fourdb_design_ggplot
+  - phv_fourdb_heatmap_grid_ggplot
+  - phv_fourdb_agreement_ggplot
+  - phv_two_contrasts_heatmap_ggplot
+  - phv_domain_forest_grid_ggplot
+  - phv_route_contamination_ggplot
+  - phv_local_fraction_heatmap_ggplot
   - phv_class_domain_heatmap_ggplot
   - phv_adjustment_shift_ggplot
   - phv_cascade_ggplot

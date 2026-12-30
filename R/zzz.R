@@ -28,7 +28,10 @@ utils::globalVariables(c(
   "drug_f", "ymin", "ymax", "cat", "inline_lbl", "metric", "norm_v",
   "drug_lbl", "pct_vol", "pct_lbl", "txt_col", "x", "y", "edge_id", "weight",
   "tot", "lx", "ly", "value", "stage", "year", "outcome", "f_face",
-  "ic", "ic025", "ic975", "ev_lbl", "drug_category", "q25_days", "q75_days", "median_days"
+  "ic", "ic025", "ic975", "ev_lbl", "drug_category", "q25_days", "q75_days", "median_days",
+  "xmin", "xmax", "xc", "hcol", "title", "body", "dir_cat", "db", "chance_pct",
+  "all_pct", "all_lbl", "sig_pct", "side", "ci_excl1", "local_fraction", "ror_ratio",
+  "domain", "local_frac", "y_pos"
 ))
 
 .onAttach <- function(libname, pkgname) {

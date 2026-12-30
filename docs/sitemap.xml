@@ -83,9 +83,14 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_crossdb_heatmap_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_cumulative_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_describe_covariates.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_domain_forest_grid_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_event_mix_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_flow_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_fourdb_agreement_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_fourdb_design_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_fourdb_heatmap_grid_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_geo_map_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_local_fraction_heatmap_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_multimetric_forest_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_paired_heatmap_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_plot_gallery.html</loc></url>
@@ -95,6 +100,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_resolve_drugs.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_ror_heatmap_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_ror_modes_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_route_contamination_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_route_counts.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_route_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_sensitivity_analysis.html</loc></url>
@@ -108,6 +114,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_top_events.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_top_events_bar_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_tto_ggplot.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/phv_two_contrasts_heatmap_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/phv_volcano_ggplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pipe.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/prr_signal.html</loc></url>

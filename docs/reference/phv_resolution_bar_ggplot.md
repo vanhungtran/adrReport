@@ -32,6 +32,10 @@ phv_resolution_bar_ggplot(
 
   Legend label for the green foreground bar.
 
+- xlab:
+
+  X-axis label (default `"Unresolved cases (%)"`).
+
 - title:
 
   Optional plot title.
