@@ -51,59 +51,44 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="adr-hero">
-<div class="page-header"><h1>
-adrReport
-</h1></div>
-<p class="adr-lead">
-Self-contained R toolkit for multi-database spontaneous-reporting pharmacovigilance: raw data download and cleaning, drug-name and MedDRA-domain harmonization, classical and active-comparator disproportionality (ROR, PRR, BCPNN, EBGM), covariate adjustment, 30+ publication-grade figures, automated HTML reports, and an interactive Shiny dashboard.
-</p>
+<div class="page-header"><h1>adrReport</h1></div>
+<p class="adr-lead">Self-contained R toolkit for multi-database spontaneous-reporting pharmacovigilance: raw data download and cleaning, drug-name and MedDRA-domain harmonization, classical and active-comparator disproportionality (ROR, PRR, BCPNN, EBGM), covariate adjustment, 30+ publication-grade figures, automated HTML reports, and an interactive Shiny dashboard.</p>
 <div class="adr-db-pills">
-<div class="sourceCode" id="cb1"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="sc">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-faers"</span><span class="sc">&gt;</span>FDA <span class="fu">FAERS</span> (US)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="er">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-ev"</span><span class="sc">&gt;</span>EMA <span class="fu">EudraVigilance</span> (EEA)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="er">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-cvard"</span><span class="sc">&gt;</span>Canada <span class="fu">Vigilance</span> (CVARD)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="er">&lt;</span>span class<span class="ot">=</span><span class="st">"adr-pill adr-pill-jader"</span><span class="sc">&gt;</span>PMDA <span class="fu">JADER</span> (Japan)<span class="sc">&lt;</span><span class="er">/</span>span<span class="sc">&gt;</span></span></code></pre></div>
+<span class="adr-pill adr-pill-faers">FDA FAERS (US)</span>
+<span class="adr-pill adr-pill-ev">EMA EudraVigilance (EEA)</span>
+<span class="adr-pill adr-pill-cvard">Canada Vigilance (CVARD)</span>
+<span class="adr-pill adr-pill-jader">PMDA JADER (Japan)</span>
 </div>
 <div class="adr-cta-row">
-<div class="sourceCode" id="cb2"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="sc">&lt;</span>a class<span class="ot">=</span><span class="st">"adr-btn adr-btn-primary"</span> href<span class="ot">=</span><span class="st">"articles/adrReport.html"</span><span class="sc">&gt;</span>Get Started <span class="sc">&amp;</span>amp; Plot Gallery<span class="sc">&lt;</span><span class="er">/</span>a<span class="sc">&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="er">&lt;</span>a class<span class="ot">=</span><span class="st">"adr-btn adr-btn-ghost"</span> href<span class="ot">=</span><span class="st">"reference/index.html"</span><span class="sc">&gt;</span>Function Reference<span class="sc">&lt;</span><span class="er">/</span>a<span class="sc">&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="er">&lt;</span>a class<span class="ot">=</span><span class="st">"adr-btn adr-btn-ghost"</span> href<span class="ot">=</span><span class="st">"https://github.com/vanhungtran/adrReport"</span><span class="sc">&gt;</span>GitHub Repository<span class="sc">&lt;</span><span class="er">/</span>a<span class="sc">&gt;</span></span></code></pre></div>
+<a class="adr-btn adr-btn-primary" href="articles/adrReport.html">Get Started &amp; Plot Gallery</a>
+<a class="adr-btn adr-btn-ghost" href="reference/index.html">Function Reference</a>
+<a class="external-link adr-btn adr-btn-ghost" href="https://github.com/vanhungtran/adrReport">GitHub Repository</a>
 </div>
 </div>
+
 <div class="adr-kpi-grid">
 <div class="adr-kpi">
-<div class="sourceCode" id="cb3"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">4</span> Registries<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>FAERS, EudraVigilance, CVARD <span class="sc">&amp;</span>amp; JADER with auto directory detection<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+<div class="adr-kpi-num">4 Registries</div>
+<div class="adr-kpi-lbl">FAERS, EudraVigilance, CVARD &amp; JADER with auto directory detection</div>
 </div>
 <div class="adr-kpi">
-<div class="sourceCode" id="cb4"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">4</span> Metrics<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>ROR, PRR, <span class="fu">BCPNN</span> (IC) <span class="sc">&amp;</span>amp; EBGM with classical, comparator <span class="sc">&amp;</span>amp; adjusted modes<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+<div class="adr-kpi-num">4 Metrics</div>
+<div class="adr-kpi-lbl">ROR, PRR, BCPNN (IC) &amp; EBGM with classical, comparator &amp; adjusted modes</div>
 </div>
 <div class="adr-kpi">
-<div class="sourceCode" id="cb5"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">18</span> Domains <span class="sc">&amp;</span>middot; <span class="dv">25</span> Classes<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>Curated MedDRA safety domains and <span class="dv">130</span><span class="sc">+</span> cataloged drugs<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+<div class="adr-kpi-num">18 Domains · 25 Classes</div>
+<div class="adr-kpi-lbl">Curated MedDRA safety domains and 130+ cataloged drugs</div>
 </div>
 <div class="adr-kpi">
-<div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="sc">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-num"</span><span class="sc">&gt;</span><span class="dv">30</span><span class="sc">+</span> Figures<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="er">&lt;</span>div class<span class="ot">=</span><span class="st">"adr-kpi-lbl"</span><span class="sc">&gt;</span>Click any plot below or <span class="cf">in</span> Articles <span class="cf">for</span> curtain<span class="sc">-</span>lightbox zoom<span class="sc">&lt;</span><span class="er">/</span>div<span class="sc">&gt;</span></span></code></pre></div>
+<div class="adr-kpi-num">30+ Figures</div>
+<div class="adr-kpi-lbl">Click any plot below or in Articles for curtain-lightbox zoom</div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="publication-figure-showcase-click-any-figure-to-zoom">Publication figure showcase (click any figure to zoom)<a class="anchor" aria-label="anchor" href="#publication-figure-showcase-click-any-figure-to-zoom"></a>
 </h2>
 <div class="adr-fig-grid">
-<figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-1.png" alt="Four-database study design and harmonization flow diagram"><figcaption>
-Four-database study design &amp; harmonization flow
-</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/gallery-demo-10.png" alt="World geographic case-reporting choropleth map"><figcaption>
-Global case-reporting map (log10 RdYlBu)
-</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/baseline-dashboard-demo-1.png" alt="Six-panel baseline characteristics dashboard"><figcaption>
-6-panel baseline characteristics dashboard
-</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-5.png" alt="Domain-stratified disproportionality forest grid"><figcaption>
-Domain-stratified ROR forest grid
-</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/gallery-demo-22.png" alt="Circular drug by adverse event domain reporting atlas"><figcaption>
-Circular drug × domain reporting atlas
-</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-7.png" alt="Domain-conditional local-route fraction heatmap"><figcaption>
-Domain-conditional local-route fraction heatmap
-</figcaption></figure>
+<figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-1.png" alt="Four-database study design and harmonization flow diagram"><figcaption>Four-database study design &amp; harmonization flow</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/gallery-demo-10.png" alt="World geographic case-reporting choropleth map"><figcaption>Global case-reporting map (log10 RdYlBu)</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/baseline-dashboard-demo-1.png" alt="Six-panel baseline characteristics dashboard"><figcaption>6-panel baseline characteristics dashboard</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-5.png" alt="Domain-stratified disproportionality forest grid"><figcaption>Domain-stratified ROR forest grid</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/gallery-demo-22.png" alt="Circular drug by adverse event domain reporting atlas"><figcaption>Circular drug × domain reporting atlas</figcaption></figure><figure class="adr-fig-card"><img src="articles/adrReport_files/figure-html/multidb-paper-figs-7.png" alt="Domain-conditional local-route fraction heatmap"><figcaption>Domain-conditional local-route fraction heatmap</figcaption></figure>
 </div>
 </div>
 <div class="section level2">
@@ -111,31 +96,28 @@ Domain-conditional local-route fraction heatmap
 </h2>
 <div class="adr-card-grid">
 <div class="adr-card">
-<div class="sourceCode" id="cb7"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>Multi<span class="sc">-</span>database ETL <span class="sc">&amp;</span>amp; deduplication<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Download and clean FDA <span class="fu">FAERS</span> (removing FDA<span class="sc">-</span>deleted case IDs and deduplicating versions into Parquet), Canada <span class="fu">Vigilance</span> (union<span class="sc">-</span>find duplicate linking), PMDA JADER, and EMA EudraVigilance into one harmonized schema.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+<h3>Multi-database ETL &amp; deduplication</h3>
+<p>Download and clean FDA FAERS (removing FDA-deleted case IDs and deduplicating versions into Parquet), Canada Vigilance (union-find duplicate linking), PMDA JADER, and EMA EudraVigilance into one harmonized schema.</p>
 </div>
 <div class="adr-card">
-<div class="sourceCode" id="cb8"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>Classical vs. active comparator <span class="sc">&amp;</span>amp; adjustment<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Compute disproportionality against all drugs <span class="cf">in</span> each registry, against a clinical active comparator, or side<span class="sc">-</span>by<span class="sc">-</span><span class="fu">side</span> (<span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="at">ror_mode =</span> <span class="st">"both"</span><span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>), with case<span class="sc">-</span>level Table <span class="dv">1</span> and logistic or Mantel<span class="sc">-</span>Haenszel covariate adjustment.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+<h3>Classical vs. active comparator &amp; adjustment</h3>
+<p>Compute disproportionality against all drugs in each registry, against a clinical active comparator, or side-by-side (<code>ror_mode = "both"</code>), with case-level Table 1 and logistic or Mantel-Haenszel covariate adjustment.</p>
 </div>
 <div class="adr-card">
-<div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>Sensitivity, temporal <span class="sc">&amp;</span>amp; route analyses<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Run strict<span class="sc">/</span>expanded indication restriction, seriousness and role<span class="sc">-</span>code sensitivity cascades, calendar<span class="sc">-</span>year and warning<span class="sc">-</span>period trends, exact calendar<span class="sc">-</span>day time<span class="sc">-</span>to<span class="sc">-</span>onset, and route<span class="sc">-</span>of<span class="sc">-</span>administration contamination diagnostics.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+<h3>Sensitivity, temporal &amp; route analyses</h3>
+<p>Run strict/expanded indication restriction, seriousness and role-code sensitivity cascades, calendar-year and warning-period trends, exact calendar-day time-to-onset, and route-of-administration contamination diagnostics.</p>
 </div>
 <div class="adr-card">
-<div class="sourceCode" id="cb10"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="sc">&lt;</span>h3<span class="sc">&gt;</span>One<span class="sc">-</span>call reports <span class="sc">&amp;</span>amp; Shiny dashboard<span class="sc">&lt;</span><span class="er">/</span>h3<span class="sc">&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="er">&lt;</span>p<span class="sc">&gt;</span>Render a standalone HTML report via <span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="fu">generate_report</span>()<span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>, build all applicable figures via <span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="fu">phv_plot_gallery</span>()<span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>, or explore signals interactively with <span class="sc">&lt;</span>code<span class="sc">&gt;</span><span class="fu">run_dashboard</span>()<span class="sc">&lt;</span><span class="er">/</span>code<span class="sc">&gt;</span>.<span class="sc">&lt;</span><span class="er">/</span>p<span class="sc">&gt;</span></span></code></pre></div>
+<h3>One-call reports &amp; Shiny dashboard</h3>
+<p>Render a standalone HTML report via <code><a href="reference/generate_report.html">generate_report()</a></code>, build all applicable figures via <code><a href="reference/phv_plot_gallery.html">phv_plot_gallery()</a></code>, or explore signals interactively with <code><a href="reference/run_dashboard.html">run_dashboard()</a></code>.</p>
 </div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="installation--quick-start">Installation &amp; quick start<a class="anchor" aria-label="anchor" href="#installation--quick-start"></a>
 </h2>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install from GitHub</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"vanhungtran/adrReport"</span><span class="op">)</span></span>
-<span></span>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Install from GitHub or local source</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://vanhungtran.github.io/adrReport">adrReport</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># List all selectable databases, 18 AE domains, 25 drug categories, and 130+ drugs</span></span>
@@ -180,7 +162,7 @@ Domain-conditional local-route fraction heatmap
 <tr>
 <td align="left"><strong>PRR</strong></td>
 <td align="left">Proportional Reporting Ratio</td>
-<td align="left">PRR ≥ 2, χ² ≥ 4, a ≥ 3</td>
+<td align="left">PRR &gt;= 2, chi-square &gt;= 4, a &gt;= 3</td>
 </tr>
 <tr>
 <td align="left"><strong>BCPNN</strong></td>
