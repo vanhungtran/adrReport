@@ -43,8 +43,18 @@ is available.
 }
 \examples{
 if (requireNamespace("maps", quietly = TRUE)) {
-  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
-  d <- read.csv(demo, stringsAsFactors = FALSE)
-  phv_geo_map_ggplot(d, drugs = c("aspirin", "ibuprofen"))
+  # Country-level example (matching real FAERS reporter_country)
+  ctry_demo <- data.frame(
+    primaryid = as.character(seq_len(1200)),
+    drugname = rep("dupilumab", 1200),
+    reporter_country = c(
+      rep("US", 520), rep("CA", 130), rep("JP", 110), rep("DE", 85),
+      rep("GB", 75), rep("FR", 65), rep("CN", 55), rep("AU", 40),
+      rep("IT", 35), rep("ES", 28), rep("BR", 22), rep("KR", 15),
+      rep("NL", 8), rep("CH", 6), rep("MX", 4), rep("IN", 2)
+    ),
+    stringsAsFactors = FALSE
+  )
+  phv_geo_map_ggplot(ctry_demo)
 }
 }

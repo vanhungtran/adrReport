@@ -678,9 +678,19 @@ phv_bcpnn_tto_ggplot <- function(signals, tto, title = NULL) {
 #'
 #' @examples
 #' if (requireNamespace("maps", quietly = TRUE)) {
-#'   demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
-#'   d <- read.csv(demo, stringsAsFactors = FALSE)
-#'   phv_geo_map_ggplot(d, drugs = c("aspirin", "ibuprofen"))
+#'   # Country-level example (matching real FAERS reporter_country)
+#'   ctry_demo <- data.frame(
+#'     primaryid = as.character(seq_len(1200)),
+#'     drugname = rep("dupilumab", 1200),
+#'     reporter_country = c(
+#'       rep("US", 520), rep("CA", 130), rep("JP", 110), rep("DE", 85),
+#'       rep("GB", 75), rep("FR", 65), rep("CN", 55), rep("AU", 40),
+#'       rep("IT", 35), rep("ES", 28), rep("BR", 22), rep("KR", 15),
+#'       rep("NL", 8), rep("CH", 6), rep("MX", 4), rep("IN", 2)
+#'     ),
+#'     stringsAsFactors = FALSE
+#'   )
+#'   phv_geo_map_ggplot(ctry_demo)
 #' }
 phv_geo_map_ggplot <- function(data, drugs = NULL, country_col = NULL,
                                region_col = "region", drug_col = "drugname",
@@ -726,19 +736,21 @@ phv_geo_map_ggplot <- function(data, drugs = NULL, country_col = NULL,
       RU = "Russia", RUSSIA = "Russia", TW = "Taiwan", TAIWAN = "Taiwan",
       DK = "Denmark", DENMARK = "Denmark", NO = "Norway", NORWAY = "Norway",
       FI = "Finland", FINLAND = "Finland", IE = "Ireland", IRELAND = "Ireland",
-      PT = "Portugal", PORTUGAL = "Portugal", GR = "Greece", GREECE = "Greece"
+      PT = "Portugal", PORTUGAL = "Portugal", GR = "Greece", GREECE = "Greece",
+      AR = "Argentina", ARGENTINA = "Argentina", CL = "Chile", CHILE = "Chile",
+      CO = "Colombia", COLOMBIA = "Colombia", ZA = "South Africa", "SOUTH AFRICA" = "South Africa",
+      NZ = "New Zealand", "NEW ZEALAND" = "New Zealand", TR = "Turkey", TURKEY = "Turkey",
+      SA = "Saudi Arabia", "SAUDI ARABIA" = "Saudi Arabia", IL = "Israel", ISRAEL = "Israel"
     )
     mapped <- unname(iso_map[raw_c])
-    # Fallback: title-case country name match against world$region
     world_lu <- stats::setNames(unique(world$region), toupper(unique(world$region)))
     miss <- is.na(mapped) & !is.na(raw_c)
     mapped[miss] <- unname(world_lu[raw_c[miss]])
     cnt <- as.data.frame(table(region = mapped[!is.na(mapped)]), stringsAsFactors = FALSE)
     names(cnt)[2] <- "cases"
     map_df <- merge(world, cnt, by = "region", all.x = TRUE, sort = FALSE)
-    sub_lbl <- "Country-level unique case counts"
+    sub_lbl <- NULL
   } else if (region_col %in% names(d)) {
-    # Map world countries to macro-regions (Americas, Europe, Asia, Other)
     w_reg <- .map_region(world$region)
     w_reg[is.na(w_reg)] <- "Other"
     world$macro_region <- w_reg
@@ -746,34 +758,64 @@ phv_geo_map_ggplot <- function(data, drugs = NULL, country_col = NULL,
                          stringsAsFactors = FALSE)
     names(cnt)[2] <- "cases"
     map_df <- merge(world, cnt, by = "macro_region", all.x = TRUE, sort = FALSE)
-    sub_lbl <- "Macro-region unique case counts (Americas, Europe, Asia, Other)"
+    sub_lbl <- "Macro-region case counts (provide reporter_country for country-level detail)"
   } else {
     stop("Data must contain a country column or `", region_col, "` for phv_geo_map_ggplot().",
          call. = FALSE)
   }
 
   map_df <- map_df[order(map_df$order), , drop = FALSE]
-  map_df$cases[is.na(map_df$cases)] <- 0
+  map_df$cases_pos <- ifelse(!is.na(map_df$cases) & map_df$cases > 0, map_df$cases, NA_real_)
+  has_cases <- map_df[!is.na(map_df$cases_pos), , drop = FALSE]
 
-  ggplot2::ggplot(map_df, ggplot2::aes(x = long, y = lat, group = group, fill = cases)) +
-    ggplot2::geom_polygon(colour = "white", linewidth = 0.15) +
-    ggplot2::coord_quickmap(ylim = c(-55, 82)) +
+  # Clean log10 breaks (1, 10, 100, 1k, 10k, 100k, 1m) matching BILAN map
+  max_c <- max(map_df$cases_pos, na.rm = TRUE)
+  cand_brks <- c(1, 10, 100, 1000, 10000, 100000, 1000000)
+  brks <- cand_brks[cand_brks <= max(10, max_c * 1.5)]
+  if (length(brks) < 2) brks <- c(1, max(2, round(max_c)))
+  fmt_brk <- function(x) {
+    ifelse(x >= 1e6, paste0(x / 1e6, "m"),
+    ifelse(x >= 1e3, paste0(x / 1e3, "k"), as.character(x)))
+  }
+
+  # RdYlBu-reversed palette matching bilan_fig_baseline_supp_map_panel.png
+  rdylbu_rev <- c("#2C7BB6", "#74ADD1", "#ABD9E9", "#E0F3F8",
+                  "#FFFFBF", "#FEE090", "#FDAE61", "#F46D43", "#D7191C")
+
+  p <- ggplot2::ggplot(map_df, ggplot2::aes(x = long, y = lat, group = group)) +
+    ggplot2::geom_polygon(fill = "#E5E7EB", colour = "white", linewidth = 0.18) +
+    ggplot2::geom_polygon(
+      data = has_cases,
+      ggplot2::aes(fill = cases_pos),
+      colour = "#374151", linewidth = 0.22
+    ) +
+    ggplot2::coord_quickmap(xlim = c(-170, 180), ylim = c(-56, 78)) +
     ggplot2::scale_fill_gradientn(
-      colours = c("#EFF3F8", "#9ECAE1", "#2969B0", "#103F6F"),
-      trans = "log1p",
-      name = "Cases"
+      colours = rdylbu_rev,
+      trans = "log10",
+      breaks = brks,
+      labels = fmt_brk,
+      na.value = "#E5E7EB",
+      name = "Unique\ncases",
+      guide = ggplot2::guide_colorbar(
+        barwidth = grid::unit(0.35, "cm"),
+        barheight = grid::unit(5.5, "cm"),
+        ticks = FALSE
+      )
     ) +
-    ggplot2::labs(
-      title = title %||% "Global geographic distribution of ADR reports",
-      subtitle = sub_lbl,
-      x = NULL, y = NULL
-    ) +
-    ggplot2::theme_void(base_size = 12) +
+    ggplot2::labs(title = title, subtitle = sub_lbl, x = NULL, y = NULL) +
+    ggplot2::theme_void(base_size = 11) +
     ggplot2::theme(
-      legend.position = "bottom",
-      plot.title = ggplot2::element_text(face = "bold", hjust = 0.02),
-      plot.subtitle = ggplot2::element_text(hjust = 0.02, colour = "grey35")
+      legend.position = "right",
+      legend.title = ggplot2::element_text(size = 10, colour = "#374151"),
+      legend.text = ggplot2::element_text(size = 9, colour = "#374151"),
+      plot.title = ggplot2::element_text(face = "bold", hjust = 0.01, size = 12),
+      plot.subtitle = ggplot2::element_text(hjust = 0.01, colour = "grey40", size = 9.5),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.margin = ggplot2::margin(4, 6, 4, 4)
     )
+  p
 }
 
 #' Multi-panel executive summary composite figure

@@ -469,7 +469,18 @@ phv_region_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
 ``` r
 
 if (requireNamespace("maps", quietly = TRUE)) {
-  phv_geo_map_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+  ctry_demo <- data.frame(
+    primaryid = as.character(seq_len(2000)),
+    drugname = rep("dupilumab", 2000),
+    reporter_country = c(
+      rep("US", 900), rep("CA", 220), rep("JP", 180), rep("DE", 140),
+      rep("GB", 120), rep("FR", 100), rep("CN", 90), rep("AU", 60),
+      rep("IT", 50), rep("ES", 40), rep("BR", 35), rep("KR", 25),
+      rep("NL", 15), rep("CH", 10), rep("MX", 8), rep("IN", 5), rep("SE", 2)
+    ),
+    stringsAsFactors = FALSE
+  )
+  phv_geo_map_ggplot(ctry_demo)
 }
 ```
 
