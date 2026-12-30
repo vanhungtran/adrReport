@@ -37,3 +37,32 @@ test_that("phv_analysis annotates signals with drug_category", {
     "Interleukin inhibitors"
   )
 })
+
+test_that("ae_domain_catalog, ae_domains, ae_domain_terms, drug_names, and pv_list_options work", {
+  opts <- pv_list_options()
+  expect_true(all(c("databases", "ae_domains", "ae_catalog",
+                    "drug_categories", "drug_names", "drug_catalog") %in% names(opts)))
+  expect_true(all(c("herpesvirus", "ocular", "gastrointestinal", "cardiovascular") %in% ae_domains()))
+  expect_true("upadacitinib" %in% drug_names("JAK inhibitors"))
+  expect_error(drug_names("NotARealCategory"), "Unknown drug category")
+  expect_error(ae_domain_terms("not_a_domain"), "Unknown adverse event domain")
+
+  dom_list <- ae_domain_terms(c("ocular", "herpesvirus"))
+  expect_named(dom_list, c("ocular", "herpesvirus"))
+  expect_true("Conjunctivitis" %in% dom_list$ocular)
+})
+
+test_that("phv_analysis accepts drug_category and ae_domain directly", {
+  demo <- system.file("extdata", "faers_demo.csv", package = "adrReport")
+  d <- read.csv(demo, stringsAsFactors = FALSE)
+
+  res <- phv_analysis(
+    ae_domain = c("gastrointestinal", "cardiovascular"),
+    drug_category = "NSAIDs",
+    data = d
+  )
+  expect_true("aspirin" %in% res$drugs)
+  expect_true("ibuprofen" %in% res$drugs)
+  expect_true(!is.null(res$group_signals))
+  expect_setequal(unique(res$group_signals$event), c("gastrointestinal", "cardiovascular"))
+})

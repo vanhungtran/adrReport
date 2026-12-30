@@ -8,7 +8,17 @@
 #' and the automatic report.
 #'
 #' @param disease Character; adverse event / MedDRA preferred term of interest.
-#' @param drugs Character vector of drugs to screen.
+#'   Optional when \code{ae_domain} is supplied.
+#' @param drugs Character vector of drugs to screen. Optional when
+#'   \code{drug_category} is supplied.
+#' @param drug_category Optional character vector of therapeutic categories
+#'   from \code{\link{drug_categories}} (or \code{"all"}). Automatically
+#'   expands to matching drugs via \code{\link{drug_names}} and unions with
+#'   any explicitly named \code{drugs}.
+#' @param ae_domain Optional character vector of adverse event domain keys
+#'   from \code{\link{ae_domains}} (or \code{"all"}). Automatically populates
+#'   \code{event_groups} via \code{\link{ae_domain_terms}} so domain-level
+#'   disproportionality signals are computed in \code{res$group_signals}.
 #' @param year,quarters Period of interest (see \code{\link{faers_load_data}}).
 #' @param data Optional pre-loaded case-level data.frame; if given, \code{year}
 #'   and \code{quarters} are ignored.
@@ -95,7 +105,7 @@
 #' phv_analysis("Gastrointestinal haemorrhage", c("aspirin", "ibuprofen"),
 #'              year = 2021, quarter = "q1")
 #' }
-phv_analysis <- function(disease, drugs,
+phv_analysis <- function(disease = NULL, drugs = NULL,
                          year = 2021, quarters = NULL, data = NULL,
                          dir = tempdir(),
                          methods = c("ROR", "PRR", "BCPNN", "EBGM"),
@@ -107,7 +117,36 @@ phv_analysis <- function(disease, drugs,
                          drug_classes = NULL, reference_drug = NULL,
                          warning_date = NULL, role_codes = "PS",
                          download = FALSE, run_sensitivity = FALSE,
-                         databases = "faers", db_dirs = NULL) {
+                         databases = "faers", db_dirs = NULL,
+                         drug_category = NULL, ae_domain = NULL) {
+  # Resolve drug_category -> drugs and ae_domain -> event_groups
+  if (!is.null(drug_category) && length(drug_category) > 0) {
+    cat_drugs <- drug_names(drug_category)
+    drugs <- unique(c(as.character(drugs), cat_drugs))
+  }
+  if (is.null(drugs) || length(drugs) == 0) {
+    stop("Provide `drugs`, `drug_category`, or both. See drug_categories() and drug_names().",
+         call. = FALSE)
+  }
+
+  if (!is.null(ae_domain) && length(ae_domain) > 0) {
+    dom_terms <- ae_domain_terms(ae_domain)
+    event_groups <- if (is.null(event_groups)) {
+      dom_terms
+    } else if (is.list(event_groups) && !is.data.frame(event_groups)) {
+      c(event_groups, dom_terms[setdiff(names(dom_terms), names(event_groups))])
+    } else {
+      dom_terms
+    }
+    if (is.null(disease) || length(disease) == 0 || !nzchar(disease[1])) {
+      disease <- dom_terms[[1]][1]
+    }
+  }
+  if (is.null(disease) || length(disease) == 0) {
+    stop("Provide `disease`, `ae_domain`, or both. See ae_domains() and standard_meddra_terms().",
+         call. = FALSE)
+  }
+
   if (is.null(data)) {
     use_multi <- !identical(tolower(databases), "faers") || !is.null(db_dirs)
     if (use_multi) {

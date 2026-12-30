@@ -5,8 +5,8 @@
 \title{Run a full pharmacovigilance analysis for a disease and set of drugs}
 \usage{
 phv_analysis(
-  disease,
-  drugs,
+  disease = NULL,
+  drugs = NULL,
   year = 2021,
   quarters = NULL,
   data = NULL,
@@ -28,13 +28,17 @@ phv_analysis(
   download = FALSE,
   run_sensitivity = FALSE,
   databases = "faers",
-  db_dirs = NULL
+  db_dirs = NULL,
+  drug_category = NULL,
+  ae_domain = NULL
 )
 }
 \arguments{
-\item{disease}{Character; adverse event / MedDRA preferred term of interest.}
+\item{disease}{Character; adverse event / MedDRA preferred term of interest.
+Optional when \code{ae_domain} is supplied.}
 
-\item{drugs}{Character vector of drugs to screen.}
+\item{drugs}{Character vector of drugs to screen. Optional when
+\code{drug_category} is supplied.}
 
 \item{year, quarters}{Period of interest (see \code{\link{faers_load_data}}).}
 
@@ -105,6 +109,16 @@ single-database behavior.}
 
 \item{db_dirs}{Optional named list of per-database directories or archive
 paths passed to \code{\link{pv_load_databases}}.}
+
+\item{drug_category}{Optional character vector of therapeutic categories
+from \code{\link{drug_categories}} (or \code{"all"}). Automatically
+expands to matching drugs via \code{\link{drug_names}} and unions with
+any explicitly named \code{drugs}.}
+
+\item{ae_domain}{Optional character vector of adverse event domain keys
+from \code{\link{ae_domains}} (or \code{"all"}). Automatically populates
+\code{event_groups} via \code{\link{ae_domain_terms}} so domain-level
+disproportionality signals are computed in \code{res$group_signals}.}
 }
 \value{
 A list with components:

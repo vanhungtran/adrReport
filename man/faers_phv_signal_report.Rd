@@ -17,9 +17,11 @@ faers_phv_signal_report(
 )
 }
 \arguments{
-\item{disease}{Character; adverse event / MedDRA preferred term of interest.}
+\item{disease}{Character; adverse event / MedDRA preferred term of interest.
+Optional when \code{ae_domain} is supplied.}
 
-\item{drugs}{Character vector of drugs to screen.}
+\item{drugs}{Character vector of drugs to screen. Optional when
+\code{drug_category} is supplied.}
 
 \item{year, quarters}{Period of interest (see \code{\link{faers_load_data}}).}
 

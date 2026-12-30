@@ -50,8 +50,8 @@ EBGM) and forest plots.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">generate_report</span><span class="op">(</span></span>
-<span>  <span class="va">disease</span>,</span>
-<span>  <span class="va">drugs</span>,</span>
+<span>  disease <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  drugs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year <span class="op">=</span> <span class="fl">2021</span>,</span>
 <span>  quarters <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -75,6 +75,8 @@ EBGM) and forest plots.</p>
 <span>  run_sensitivity <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  databases <span class="op">=</span> <span class="st">"faers"</span>,</span>
 <span>  db_dirs <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  drug_category <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ae_domain <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  bilan_root <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  quiet <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -86,11 +88,13 @@ EBGM) and forest plots.</p>
 
 
 <dl><dt id="arg-disease">disease<a class="anchor" aria-label="anchor" href="#arg-disease"></a></dt>
-<dd><p>Character; adverse event / MedDRA preferred term of interest.</p></dd>
+<dd><p>Character; adverse event / MedDRA preferred term of interest.
+Optional when <code>ae_domain</code> is supplied.</p></dd>
 
 
 <dt id="arg-drugs">drugs<a class="anchor" aria-label="anchor" href="#arg-drugs"></a></dt>
-<dd><p>Character vector of drugs to screen.</p></dd>
+<dd><p>Character vector of drugs to screen. Optional when
+<code>drug_category</code> is supplied.</p></dd>
 
 
 <dt id="arg-year-quarters">year, quarters<a class="anchor" aria-label="anchor" href="#arg-year-quarters"></a></dt>
@@ -179,6 +183,16 @@ Default <code>"faers"</code>.</p></dd>
 <dt id="arg-db-dirs">db_dirs<a class="anchor" aria-label="anchor" href="#arg-db-dirs"></a></dt>
 <dd><p>Optional named list of per-database directories or archive
 paths forwarded to <code><a href="phv_analysis.html">phv_analysis</a></code>.</p></dd>
+
+
+<dt id="arg-drug-category">drug_category<a class="anchor" aria-label="anchor" href="#arg-drug-category"></a></dt>
+<dd><p>Optional character vector of drug categories from
+<code><a href="drug_categories.html">drug_categories</a></code> (or <code>"all"</code>).</p></dd>
+
+
+<dt id="arg-ae-domain">ae_domain<a class="anchor" aria-label="anchor" href="#arg-ae-domain"></a></dt>
+<dd><p>Optional character vector of adverse event domain keys from
+<code><a href="ae_domains.html">ae_domains</a></code> (or <code>"all"</code>).</p></dd>
 
 
 <dt id="arg-bilan-root">bilan_root<a class="anchor" aria-label="anchor" href="#arg-bilan-root"></a></dt>

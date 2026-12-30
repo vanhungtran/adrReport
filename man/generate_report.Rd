@@ -5,8 +5,8 @@
 \title{Generate an automatic pharmacovigilance report}
 \usage{
 generate_report(
-  disease,
-  drugs,
+  disease = NULL,
+  drugs = NULL,
   year = 2021,
   quarters = NULL,
   data = NULL,
@@ -30,15 +30,19 @@ generate_report(
   run_sensitivity = TRUE,
   databases = "faers",
   db_dirs = NULL,
+  drug_category = NULL,
+  ae_domain = NULL,
   bilan_root = NULL,
   quiet = TRUE,
   ...
 )
 }
 \arguments{
-\item{disease}{Character; adverse event / MedDRA preferred term of interest.}
+\item{disease}{Character; adverse event / MedDRA preferred term of interest.
+Optional when \code{ae_domain} is supplied.}
 
-\item{drugs}{Character vector of drugs to screen.}
+\item{drugs}{Character vector of drugs to screen. Optional when
+\code{drug_category} is supplied.}
 
 \item{year, quarters}{Period of interest (see \code{\link{faers_load_data}}).}
 
@@ -91,6 +95,12 @@ Default \code{"faers"}.}
 
 \item{db_dirs}{Optional named list of per-database directories or archive
 paths forwarded to \code{\link{phv_analysis}}.}
+
+\item{drug_category}{Optional character vector of drug categories from
+\code{\link{drug_categories}} (or \code{"all"}).}
+
+\item{ae_domain}{Optional character vector of adverse event domain keys from
+\code{\link{ae_domains}} (or \code{"all"}).}
 
 \item{bilan_root}{Optional path to an ideaB/BILAN analysis repository. When
 provided, manuscript-style figures are regenerated via

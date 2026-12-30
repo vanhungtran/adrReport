@@ -35,6 +35,8 @@ params:
   run_sensitivity: TRUE
   databases: "faers"
   db_dirs: NULL
+  drug_category: NULL
+  ae_domain: NULL
   bilan_root: NULL
 ---
 
@@ -79,7 +81,9 @@ fmt_comparator <- function(cmp) {
 | Setting | Value |
 |:--------|:------|
 | Databases | `r paste(params$databases, collapse = ", ")` |
+| Adverse event domain(s) | `r if (!is.null(params$ae_domain)) paste(params$ae_domain, collapse = ", ") else "Not specified"` |
 | Disease / adverse event | `r params$disease` |
+| Drug category | `r if (!is.null(params$drug_category)) paste(params$drug_category, collapse = ", ") else "Custom selection"` |
 | Drugs screened | `r paste(params$drugs, collapse = ", ")` |
 | Comparator background | `r fmt_comparator(params$comparator)` |
 | Period | `r fmt_period(params$year, params$quarters)` |
@@ -161,7 +165,9 @@ res <- phv_analysis(
   download = params$download,
   run_sensitivity = isTRUE(params$run_sensitivity),
   databases = params$databases,
-  db_dirs = params$db_dirs
+  db_dirs = params$db_dirs,
+  drug_category = params$drug_category,
+  ae_domain = params$ae_domain
 )
 ```
 

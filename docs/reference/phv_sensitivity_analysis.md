@@ -46,11 +46,13 @@ phv_sensitivity_analysis(
 
 - drugs:
 
-  Character vector of drugs to screen.
+  Character vector of drugs to screen. Optional when `drug_category` is
+  supplied.
 
 - disease:
 
-  Character; adverse event / MedDRA preferred term of interest.
+  Character; adverse event / MedDRA preferred term of interest. Optional
+  when `ae_domain` is supplied.
 
 - drug_col, event_col:
 

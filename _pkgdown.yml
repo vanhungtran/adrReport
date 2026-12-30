@@ -86,13 +86,18 @@ reference:
   - flag_event_groups
   - exclude_multi_target_cases
 
-- title: Drug names & catalog
-  desc: Canonicalize messy drug names and browse the curated therapeutic-category catalog.
+- title: Catalogs & selectable options
+  desc: List all databases, adverse event domains/categories, drug categories, and drug names, and canonicalize free-text drug names.
   contents:
-  - match_drug_names
-  - drug_dictionary_template
+  - pv_list_options
+  - ae_domain_catalog
+  - ae_domains
+  - ae_domain_terms
   - drug_catalog
   - drug_categories
+  - drug_names
+  - match_drug_names
+  - drug_dictionary_template
 
 - title: Reference data
   contents:

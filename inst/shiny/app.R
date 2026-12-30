@@ -54,6 +54,9 @@ ui <- page_sidebar(
       ),
       accordion_panel(
         "Analysis",
+        selectizeInput("ae_domains", "Adverse event domain(s) (optional)",
+                       choices = ae_domains(labeled = TRUE),
+                       selected = NULL, multiple = TRUE),
         selectInput("disease", "Disease / adverse event (MedDRA PT)",
                     choices = .disease_choices(), selected = "Gastrointestinal haemorrhage"),
         selectInput("drug_category", "Drug category",
@@ -247,7 +250,8 @@ server <- function(input, output, session) {
         drugs = input$drugs,
         data = data_rv(),
         methods = input$methods,
-        min_cases = input$min_cases
+        min_cases = input$min_cases,
+        ae_domain = if (length(input$ae_domains)) input$ae_domains else NULL
       ),
       error = function(e) {
         showNotification(paste("Analysis failed:", conditionMessage(e)),
@@ -462,6 +466,7 @@ server <- function(input, output, session) {
         data = data_rv(), methods = input$methods,
         min_cases = input$min_cases,
         databases = if (length(input$databases)) input$databases else "all",
+        ae_domain = if (length(input$ae_domains)) input$ae_domains else NULL,
         output_dir = tempdir(), quiet = TRUE
       ),
       error = function(e) {

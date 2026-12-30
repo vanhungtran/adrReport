@@ -134,19 +134,31 @@ Select, download, clean, and harmonize FDA FAERS, Canada Vigilance
   : Exclude multi-target exposed cases for clean single-agent
   comparisons
 
-## Drug names & catalog
+## Catalogs & selectable options
 
-Canonicalize messy drug names and browse the curated
-therapeutic-category catalog.
+List all databases, adverse event domains/categories, drug categories,
+and drug names, and canonicalize free-text drug names.
 
-- [`match_drug_names()`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
-  : Match free-text drug names to a canonical generic name
-- [`drug_dictionary_template()`](https://vanhungtran.github.io/adrReport/reference/drug_dictionary_template.md)
-  : Empty skeleton for a long-form drug dictionary
+- [`pv_list_options()`](https://vanhungtran.github.io/adrReport/reference/pv_list_options.md)
+  : List all selectable databases, adverse event domains, drug
+  categories, and drugs
+- [`ae_domain_catalog()`](https://vanhungtran.github.io/adrReport/reference/ae_domain_catalog.md)
+  : Curated adverse event domain / category catalog
+- [`ae_domains()`](https://vanhungtran.github.io/adrReport/reference/ae_domains.md)
+  : Available adverse event domains / categories
+- [`ae_domain_terms()`](https://vanhungtran.github.io/adrReport/reference/ae_domain_terms.md)
+  : Retrieve preferred terms for one, several, or all adverse event
+  domains
 - [`drug_catalog()`](https://vanhungtran.github.io/adrReport/reference/drug_catalog.md)
   : Drug catalog grouped by therapeutic category
 - [`drug_categories()`](https://vanhungtran.github.io/adrReport/reference/drug_categories.md)
   : Available drug categories
+- [`drug_names()`](https://vanhungtran.github.io/adrReport/reference/drug_names.md)
+  : Available drug names, optionally filtered by therapeutic category
+- [`match_drug_names()`](https://vanhungtran.github.io/adrReport/reference/match_drug_names.md)
+  : Match free-text drug names to a canonical generic name
+- [`drug_dictionary_template()`](https://vanhungtran.github.io/adrReport/reference/drug_dictionary_template.md)
+  : Empty skeleton for a long-form drug dictionary
 
 ## Reference data
 

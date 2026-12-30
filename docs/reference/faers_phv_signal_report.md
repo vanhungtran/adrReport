@@ -26,11 +26,13 @@ faers_phv_signal_report(
 
 - disease:
 
-  Character; adverse event / MedDRA preferred term of interest.
+  Character; adverse event / MedDRA preferred term of interest. Optional
+  when `ae_domain` is supplied.
 
 - drugs:
 
-  Character vector of drugs to screen.
+  Character vector of drugs to screen. Optional when `drug_category` is
+  supplied.
 
 - year, quarters:
 

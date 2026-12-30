@@ -9,8 +9,8 @@ BCPNN / EBGM) and forest plots.
 
 ``` r
 generate_report(
-  disease,
-  drugs,
+  disease = NULL,
+  drugs = NULL,
   year = 2021,
   quarters = NULL,
   data = NULL,
@@ -34,6 +34,8 @@ generate_report(
   run_sensitivity = TRUE,
   databases = "faers",
   db_dirs = NULL,
+  drug_category = NULL,
+  ae_domain = NULL,
   bilan_root = NULL,
   quiet = TRUE,
   ...
@@ -44,11 +46,13 @@ generate_report(
 
 - disease:
 
-  Character; adverse event / MedDRA preferred term of interest.
+  Character; adverse event / MedDRA preferred term of interest. Optional
+  when `ae_domain` is supplied.
 
 - drugs:
 
-  Character vector of drugs to screen.
+  Character vector of drugs to screen. Optional when `drug_category` is
+  supplied.
 
 - year, quarters:
 
@@ -141,6 +145,18 @@ generate_report(
   Optional named list of per-database directories or archive paths
   forwarded to
   [`phv_analysis`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md).
+
+- drug_category:
+
+  Optional character vector of drug categories from
+  [`drug_categories`](https://vanhungtran.github.io/adrReport/reference/drug_categories.md)
+  (or `"all"`).
+
+- ae_domain:
+
+  Optional character vector of adverse event domain keys from
+  [`ae_domains`](https://vanhungtran.github.io/adrReport/reference/ae_domains.md)
+  (or `"all"`).
 
 - bilan_root:
 

@@ -7,6 +7,9 @@
 <url><loc>https://vanhungtran.github.io/adrReport/LICENSE-text.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/active_comparator_signals.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/adrReport-package.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/ae_domains.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/ae_domain_catalog.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/ae_domain_terms.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/bcpnn_signal.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/bilan_config.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/bilan_figure_keys.html</loc></url>
@@ -32,6 +35,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/drug_catalog.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/drug_categories.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/drug_dictionary_template.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/drug_names.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/ebgm_signal.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/eudravigilance_clean_database.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/eudravigilance_download_instructions.html</loc></url>
@@ -86,6 +90,7 @@
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pv_databases.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pv_detect_dirs.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pv_download_database.html</loc></url>
+<url><loc>https://vanhungtran.github.io/adrReport/reference/pv_list_options.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/pv_load_databases.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/read_event_dictionary.html</loc></url>
 <url><loc>https://vanhungtran.github.io/adrReport/reference/ror_signal.html</loc></url>

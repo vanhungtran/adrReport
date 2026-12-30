@@ -23,9 +23,11 @@ phv_sensitivity_analysis(
 \item{data}{Optional pre-loaded case-level data.frame; if given, \code{year}
 and \code{quarters} are ignored.}
 
-\item{drugs}{Character vector of drugs to screen.}
+\item{drugs}{Character vector of drugs to screen. Optional when
+\code{drug_category} is supplied.}
 
-\item{disease}{Character; adverse event / MedDRA preferred term of interest.}
+\item{disease}{Character; adverse event / MedDRA preferred term of interest.
+Optional when \code{ae_domain} is supplied.}
 
 \item{drug_col, event_col}{Column names for drug and event.}
 

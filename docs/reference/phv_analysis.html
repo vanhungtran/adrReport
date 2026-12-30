@@ -50,8 +50,8 @@ and the automatic report.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">phv_analysis</span><span class="op">(</span></span>
-<span>  <span class="va">disease</span>,</span>
-<span>  <span class="va">drugs</span>,</span>
+<span>  disease <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  drugs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  year <span class="op">=</span> <span class="fl">2021</span>,</span>
 <span>  quarters <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -73,7 +73,9 @@ and the automatic report.</p>
 <span>  download <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  run_sensitivity <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  databases <span class="op">=</span> <span class="st">"faers"</span>,</span>
-<span>  db_dirs <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  db_dirs <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  drug_category <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ae_domain <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -82,11 +84,13 @@ and the automatic report.</p>
 
 
 <dl><dt id="arg-disease">disease<a class="anchor" aria-label="anchor" href="#arg-disease"></a></dt>
-<dd><p>Character; adverse event / MedDRA preferred term of interest.</p></dd>
+<dd><p>Character; adverse event / MedDRA preferred term of interest.
+Optional when <code>ae_domain</code> is supplied.</p></dd>
 
 
 <dt id="arg-drugs">drugs<a class="anchor" aria-label="anchor" href="#arg-drugs"></a></dt>
-<dd><p>Character vector of drugs to screen.</p></dd>
+<dd><p>Character vector of drugs to screen. Optional when
+<code>drug_category</code> is supplied.</p></dd>
 
 
 <dt id="arg-year-quarters">year, quarters<a class="anchor" aria-label="anchor" href="#arg-year-quarters"></a></dt>
@@ -197,6 +201,20 @@ single-database behavior.</p></dd>
 <dt id="arg-db-dirs">db_dirs<a class="anchor" aria-label="anchor" href="#arg-db-dirs"></a></dt>
 <dd><p>Optional named list of per-database directories or archive
 paths passed to <code><a href="pv_load_databases.html">pv_load_databases</a></code>.</p></dd>
+
+
+<dt id="arg-drug-category">drug_category<a class="anchor" aria-label="anchor" href="#arg-drug-category"></a></dt>
+<dd><p>Optional character vector of therapeutic categories
+from <code><a href="drug_categories.html">drug_categories</a></code> (or <code>"all"</code>). Automatically
+expands to matching drugs via <code><a href="drug_names.html">drug_names</a></code> and unions with
+any explicitly named <code>drugs</code>.</p></dd>
+
+
+<dt id="arg-ae-domain">ae_domain<a class="anchor" aria-label="anchor" href="#arg-ae-domain"></a></dt>
+<dd><p>Optional character vector of adverse event domain keys
+from <code><a href="ae_domains.html">ae_domains</a></code> (or <code>"all"</code>). Automatically populates
+<code>event_groups</code> via <code><a href="ae_domain_terms.html">ae_domain_terms</a></code> so domain-level
+disproportionality signals are computed in <code>res$group_signals</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

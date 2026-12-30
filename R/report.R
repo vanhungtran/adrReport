@@ -8,7 +8,13 @@
 #' EBGM) and forest plots.
 #'
 #' @param disease Character; adverse event / MedDRA preferred term of interest.
-#' @param drugs Character vector of drugs to screen.
+#'   Optional when \code{ae_domain} is supplied.
+#' @param drugs Character vector of drugs to screen. Optional when
+#'   \code{drug_category} is supplied.
+#' @param drug_category Optional character vector of drug categories from
+#'   \code{\link{drug_categories}} (or \code{"all"}).
+#' @param ae_domain Optional character vector of adverse event domain keys from
+#'   \code{\link{ae_domains}} (or \code{"all"}).
 #' @param year,quarters Period of interest (see \code{\link{faers_load_data}}).
 #' @param data Optional pre-loaded case-level data.frame; if given, \code{year}
 #'   and \code{quarters} are ignored.
@@ -61,7 +67,7 @@
 #'   output_dir = "reports"
 #' )
 #' }
-generate_report <- function(disease, drugs,
+generate_report <- function(disease = NULL, drugs = NULL,
                             year = 2021, quarters = NULL, data = NULL,
                             dir = tempdir(),
                             output_file = NULL, output_dir = ".",
@@ -74,6 +80,7 @@ generate_report <- function(disease, drugs,
                             warning_date = NULL, role_codes = "PS",
                             download = FALSE, run_sensitivity = TRUE,
                             databases = "faers", db_dirs = NULL,
+                            drug_category = NULL, ae_domain = NULL,
                             bilan_root = NULL,
                             quiet = TRUE, ...) {
   template <- system.file("rmd", "adr_report.Rmd", package = "adrReport")
@@ -81,9 +88,25 @@ generate_report <- function(disease, drugs,
     stop("Report template not found; install adrReport from source.")
   }
 
+  if (!is.null(drug_category) && length(drug_category) > 0) {
+    drugs <- unique(c(as.character(drugs), drug_names(drug_category)))
+  }
+  if (!is.null(ae_domain) && length(ae_domain) > 0 &&
+      (is.null(disease) || length(disease) == 0 || !nzchar(disease[1]))) {
+    disease <- ae_domain_terms(ae_domain)[[1]][1]
+  }
+  if (is.null(disease) || is.null(drugs) || length(drugs) == 0) {
+    stop("Provide `disease`/`ae_domain` and `drugs`/`drug_category`.", call. = FALSE)
+  }
+
   if (is.null(output_file)) {
     ts <- format(Sys.time(), "%Y%m%d-%H%M%S")
-    slug <- gsub("[^a-zA-Z0-9]+", "_", tolower(disease))
+    slug_src <- if (!is.null(ae_domain) && length(ae_domain) > 0) {
+      paste(ae_domain, collapse = "_")
+    } else {
+      disease[1]
+    }
+    slug <- gsub("[^a-zA-Z0-9]+", "_", tolower(slug_src))
     output_file <- paste0("adr_report_", slug, "_", ts, ".html")
   }
 
@@ -114,6 +137,8 @@ generate_report <- function(disease, drugs,
     run_sensitivity = run_sensitivity,
     databases = databases,
     db_dirs = db_dirs,
+    drug_category = drug_category,
+    ae_domain = ae_domain,
     bilan_root = bilan_root
   )
 

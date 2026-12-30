@@ -10,8 +10,8 @@ used by both the dashboard and the automatic report.
 
 ``` r
 phv_analysis(
-  disease,
-  drugs,
+  disease = NULL,
+  drugs = NULL,
   year = 2021,
   quarters = NULL,
   data = NULL,
@@ -33,7 +33,9 @@ phv_analysis(
   download = FALSE,
   run_sensitivity = FALSE,
   databases = "faers",
-  db_dirs = NULL
+  db_dirs = NULL,
+  drug_category = NULL,
+  ae_domain = NULL
 )
 ```
 
@@ -41,11 +43,13 @@ phv_analysis(
 
 - disease:
 
-  Character; adverse event / MedDRA preferred term of interest.
+  Character; adverse event / MedDRA preferred term of interest. Optional
+  when `ae_domain` is supplied.
 
 - drugs:
 
-  Character vector of drugs to screen.
+  Character vector of drugs to screen. Optional when `drug_category` is
+  supplied.
 
 - year, quarters:
 
@@ -163,6 +167,23 @@ phv_analysis(
   Optional named list of per-database directories or archive paths
   passed to
   [`pv_load_databases`](https://vanhungtran.github.io/adrReport/reference/pv_load_databases.md).
+
+- drug_category:
+
+  Optional character vector of therapeutic categories from
+  [`drug_categories`](https://vanhungtran.github.io/adrReport/reference/drug_categories.md)
+  (or `"all"`). Automatically expands to matching drugs via
+  [`drug_names`](https://vanhungtran.github.io/adrReport/reference/drug_names.md)
+  and unions with any explicitly named `drugs`.
+
+- ae_domain:
+
+  Optional character vector of adverse event domain keys from
+  [`ae_domains`](https://vanhungtran.github.io/adrReport/reference/ae_domains.md)
+  (or `"all"`). Automatically populates `event_groups` via
+  [`ae_domain_terms`](https://vanhungtran.github.io/adrReport/reference/ae_domain_terms.md)
+  so domain-level disproportionality signals are computed in
+  `res$group_signals`.
 
 ## Value
 
