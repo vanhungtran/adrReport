@@ -232,6 +232,23 @@ res_all <- phv_analysis(
 )
 res_all$cross_database$concordance
 phv_crossdb_ggplot(res_all$cross_database, metric = "ror")
+phv_crossdb_heatmap_ggplot(res_all$cross_database, metric = "ror")
+phv_concordance_ggplot(res_all$cross_database)
+```
+
+## Full publication plot gallery (`phv_plot_gallery()`)
+
+`phv_plot_gallery()` builds all applicable figures for any `phv_analysis()`
+result in one call — including volcano plots (`phv_volcano_ggplot()`),
+drug × adverse-event-domain heatmaps (`phv_class_domain_heatmap_ggplot()`),
+adjustment-shift dumbbells (`phv_adjustment_shift_ggplot()`), age-sex
+pyramids (`phv_sex_age_ggplot()`), and seriousness/outcome breakdowns
+(`phv_seriousness_ggplot()`):
+
+```{r gallery-demo, fig.width=7, fig.height=4.5}
+phv_sex_age_ggplot(d, drugs = c("aspirin", "ibuprofen"))
+phv_seriousness_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+phv_adjustment_shift_ggplot(adj)
 ```
 
 ## Multi-database download and cleaning

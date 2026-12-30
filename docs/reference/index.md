@@ -215,10 +215,17 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
 
 ## Plotting
 
+- [`phv_plot_gallery()`](https://vanhungtran.github.io/adrReport/reference/phv_plot_gallery.md)
+  : Build a complete gallery of all applicable plots for a
+  phv_analysis() result
+
 - [`phv_report_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_report_ggplot.md)
   :
 
   Forest plot of a signal metric from `signal_detection`
+
+- [`phv_volcano_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_volcano_ggplot.md)
+  : Pharmacovigilance volcano plot (log2 ROR vs -log10 p-value)
 
 - [`phv_ror_modes_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_ror_modes_ggplot.md)
   : Forest plot comparing classical (all-drugs) vs. active-comparator
@@ -226,6 +233,25 @@ Regenerate AD manuscript figures/tables from an ideaB results pack.
 
 - [`phv_crossdb_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_crossdb_ggplot.md)
   : Cross-database signal comparison forest plot
+
+- [`phv_crossdb_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_crossdb_heatmap_ggplot.md)
+  : Cross-database ROR heatmap
+
+- [`phv_concordance_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_concordance_ggplot.md)
+  : Cross-database signal concordance tile plot
+
+- [`phv_class_domain_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_class_domain_heatmap_ggplot.md)
+  : Drug x clinical event domain ROR heatmap
+
+- [`phv_adjustment_shift_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_adjustment_shift_ggplot.md)
+  : Adjustment-shift dumbbell plot (Crude ROR -\> Covariate-adjusted
+  ROR)
+
+- [`phv_sex_age_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_sex_age_ggplot.md)
+  : Age-group x sex population pyramid by drug
+
+- [`phv_seriousness_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_seriousness_ggplot.md)
+  : Seriousness and clinical outcome composition stacked bar chart
 
 - [`phv_count_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_count_ggplot.md)
   : Bar chart of case counts by drug for the disease of interest

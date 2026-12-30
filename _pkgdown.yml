@@ -129,9 +129,17 @@ reference:
 
 - title: Plotting
   contents:
+  - phv_plot_gallery
   - phv_report_ggplot
+  - phv_volcano_ggplot
   - phv_ror_modes_ggplot
   - phv_crossdb_ggplot
+  - phv_crossdb_heatmap_ggplot
+  - phv_concordance_ggplot
+  - phv_class_domain_heatmap_ggplot
+  - phv_adjustment_shift_ggplot
+  - phv_sex_age_ggplot
+  - phv_seriousness_ggplot
   - phv_count_ggplot
   - phv_sensitivity_ggplot
   - phv_calendar_ggplot

@@ -256,6 +256,13 @@ if (!is.null(res$covariate_table) && nrow(res$covariate_table$table1) > 0) {
 }
 ```
 
+```{r baseline-sex-age-seriousness, fig.height=4.4}
+tryCatch(print(phv_sex_age_ggplot(res$data, drugs = params$drugs)),
+         error = function(e) NULL)
+tryCatch(print(phv_seriousness_ggplot(res$data, drugs = params$drugs)),
+         error = function(e) NULL)
+```
+
 Sex, age group, seriousness, reporter type, region, and route mix for the
 screened drugs (generic stand-in for the manuscript baseline composite).
 
@@ -495,11 +502,15 @@ multivariable logistic regression (`method = "logistic"`) or Mantel-Haenszel
 stratified pooling (`method = "mh"`), alongside the crude ROR for direct
 comparison.
 
-```{r adjusted-ror, fig.height=4.8, fig.cap="Crude vs. covariate-adjusted ROR"}
+```{r adjusted-ror, fig.height=4.8, fig.cap="Crude vs. covariate-adjusted ROR and adjustment shift"}
 if (!is.null(res$adjusted_signals) && nrow(res$adjusted_signals) > 0) {
   tryCatch(
     print(phv_adjusted_ggplot(res$adjusted_signals)),
     error = function(e) cat("Adjusted ROR plot unavailable: ", conditionMessage(e), "\n")
+  )
+  tryCatch(
+    print(phv_adjustment_shift_ggplot(res$adjusted_signals)),
+    error = function(e) NULL
   )
   acols <- intersect(c("drug", "event", "a", "b", "c", "d",
                        "crude_ror", "crude_lower", "crude_upper",
@@ -549,12 +560,16 @@ within each database** (never naively pooled without accounting for registry
 differences) and summarized by cross-database concordance (`All`, `Partial`,
 or `None`).
 
-```{r cross-database, fig.height=5.2, fig.cap="Cross-database ROR comparison across selected registries"}
+```{r cross-database, fig.height=5.2, fig.cap="Cross-database ROR forest, heatmap, and concordance across selected registries"}
 if (!is.null(res$cross_database) && nrow(res$cross_database$signals) > 0) {
   tryCatch(
     print(phv_crossdb_ggplot(res$cross_database, metric = "ror")),
     error = function(e) cat("Cross-database plot unavailable: ", conditionMessage(e), "\n")
   )
+  tryCatch(print(phv_crossdb_heatmap_ggplot(res$cross_database, metric = "ror")),
+           error = function(e) NULL)
+  tryCatch(print(phv_concordance_ggplot(res$cross_database)),
+           error = function(e) NULL)
   knitr::kable(res$cross_database$concordance, digits = 2, format = "html", align = "c",
                caption = "Cross-database signal concordance summary.")
   xcols <- intersect(c("database", "drug", "event", "a", "b", "c", "d",
@@ -569,8 +584,10 @@ if (!is.null(res$cross_database) && nrow(res$cross_database$signals) > 0) {
 
 ### 4.3 Clinical event group (safety domain) signals
 
-```{r group-signals}
+```{r group-signals, fig.height=5.0, fig.cap="Drug x adverse event domain ROR atlas"}
 if (!is.null(res$group_signals) && nrow(res$group_signals) > 0) {
+  tryCatch(print(phv_class_domain_heatmap_ggplot(res$group_signals, metric = "ror")),
+           error = function(e) NULL)
   gs <- res$group_signals
   gcols <- intersect(c("drug", "event", "a", "b", "c", "d", "reporting_proportion",
                        "ror", "ror_lower", "ror_upper", "ror_q", "robust", "signal"),

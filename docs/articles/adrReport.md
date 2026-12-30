@@ -375,6 +375,57 @@ phv_crossdb_ggplot(res_all$cross_database, metric = "ror")
 
 ![](adrReport_files/figure-html/crossdb-live-1.png)
 
+``` r
+
+phv_crossdb_heatmap_ggplot(res_all$cross_database, metric = "ror")
+```
+
+![](adrReport_files/figure-html/crossdb-live-2.png)
+
+``` r
+
+phv_concordance_ggplot(res_all$cross_database)
+```
+
+![](adrReport_files/figure-html/crossdb-live-3.png)
+
+### Full publication plot gallery (`phv_plot_gallery()`)
+
+[`phv_plot_gallery()`](https://vanhungtran.github.io/adrReport/reference/phv_plot_gallery.md)
+builds all applicable figures for any
+[`phv_analysis()`](https://vanhungtran.github.io/adrReport/reference/phv_analysis.md)
+result in one call — including volcano plots
+([`phv_volcano_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_volcano_ggplot.md)),
+drug × adverse-event-domain heatmaps
+([`phv_class_domain_heatmap_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_class_domain_heatmap_ggplot.md)),
+adjustment-shift dumbbells
+([`phv_adjustment_shift_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_adjustment_shift_ggplot.md)),
+age-sex pyramids
+([`phv_sex_age_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_sex_age_ggplot.md)),
+and seriousness/outcome breakdowns
+([`phv_seriousness_ggplot()`](https://vanhungtran.github.io/adrReport/reference/phv_seriousness_ggplot.md)):
+
+``` r
+
+phv_sex_age_ggplot(d, drugs = c("aspirin", "ibuprofen"))
+```
+
+![](adrReport_files/figure-html/gallery-demo-1.png)
+
+``` r
+
+phv_seriousness_ggplot(d, drugs = c("aspirin", "ibuprofen", "warfarin"))
+```
+
+![](adrReport_files/figure-html/gallery-demo-2.png)
+
+``` r
+
+phv_adjustment_shift_ggplot(adj)
+```
+
+![](adrReport_files/figure-html/gallery-demo-3.png)
+
 ### Multi-database download and cleaning
 
 `adrReport` supports downloading, cleaning, and harmonizing four major
@@ -487,13 +538,13 @@ sessionInfo()
 ##  [1] gtable_0.3.6       jsonlite_2.0.0     dplyr_1.2.1        compiler_4.6.1    
 ##  [5] tidyselect_1.2.1   stringr_1.6.0      jquerylib_0.1.4    systemfonts_1.3.2 
 ##  [9] scales_1.4.0       textshaping_1.0.5  yaml_2.3.12        fastmap_1.2.0     
-## [13] ggplot2_4.0.3      R6_2.6.1           generics_0.1.4     knitr_1.51        
-## [17] htmlwidgets_1.6.4  tibble_3.3.1       desc_1.4.3         bslib_0.12.0      
-## [21] pillar_1.11.1      RColorBrewer_1.1-3 rlang_1.3.0        stringi_1.8.9     
-## [25] cachem_1.1.0       xfun_0.60          fs_2.1.0           sass_0.4.10       
-## [29] S7_0.2.2           otel_0.2.0         cli_3.6.6          pkgdown_2.2.1     
-## [33] withr_3.0.3        magrittr_2.0.5     digest_0.6.39      grid_4.6.1        
-## [37] lifecycle_1.0.5    vctrs_0.7.3        evaluate_1.0.5     glue_1.8.1        
-## [41] farver_2.1.2       ragg_1.5.2         rmarkdown_2.31     tools_4.6.1       
-## [45] pkgconfig_2.0.3    htmltools_0.5.9
+## [13] ggplot2_4.0.3      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+## [17] knitr_1.51         htmlwidgets_1.6.4  tibble_3.3.1       desc_1.4.3        
+## [21] bslib_0.12.0       pillar_1.11.1      RColorBrewer_1.1-3 rlang_1.3.0       
+## [25] stringi_1.8.9      cachem_1.1.0       xfun_0.60          fs_2.1.0          
+## [29] sass_0.4.10        S7_0.2.2           otel_0.2.0         cli_3.6.6         
+## [33] pkgdown_2.2.1      withr_3.0.3        magrittr_2.0.5     digest_0.6.39     
+## [37] grid_4.6.1         lifecycle_1.0.5    vctrs_0.7.3        evaluate_1.0.5    
+## [41] glue_1.8.1         farver_2.1.2       ragg_1.5.2         rmarkdown_2.31    
+## [45] tools_4.6.1        pkgconfig_2.0.3    htmltools_0.5.9
 ```
